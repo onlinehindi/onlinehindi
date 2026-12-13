@@ -1,0 +1,5 @@
+---
+import r from '../data/rates.json';
+---
+{r.items.length > 0 && <aside class="rates"><h4>💹 आज के भाव</h4><div class="rl">{r.items.map(i => <div class="ri"><span>{i.n}</span><b>{i.v}</b></div>)}</div>
+<small>अपडेट: {r.updated}। सोना-चांदी अंतरराष्ट्रीय भाव से निकाले गए अनुमान हैं; ज्वेलर का भाव (टैक्स सहित) अलग होगा।</small></aside>}

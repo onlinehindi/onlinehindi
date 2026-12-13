@@ -1,0 +1,1 @@
+{"name":"hindi-news","type":"module","scripts":{"dev":"astro dev","build":"astro build","fetch":"node scripts/fetch-news.mjs"},"dependencies":{"astro":"^4.16.0","@astrojs/sitemap":"^3.2.0"}}

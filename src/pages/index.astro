@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import Cards from '../components/Cards.astro'; import Rates from '../components/Rates.astro'; import data from '../data/news.json';
+---
+<Base>
+<div class="wrap"><div>
+<a class="rf" href="/rashifal">🔮 आज का राशिफल देखें →</a>
+<input id="q" placeholder="🔍 खबर खोजें…" oninput="document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.includes(this.value)?'':'none')">
+{data.length === 0 && <p class="empty">खबरें जल्द आएंगी। GitHub → Actions → fetch-news चलाएं।</p>}
+<div class="sh"><h2>🔥 ताज़ा खबर</h2></div>
+<Cards items={data.slice(0, 30)} hero={true} />
+</div><Rates /></div>
+</Base>

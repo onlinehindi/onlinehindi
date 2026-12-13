@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+export const getStaticPaths = () => {
+  const S = 'OnlineHindi', E = 'contact@onlinehindi.in';
+  const P = {
+    about: ['About Us', `${S} एक हिंदी समाचार एग्रीगेटर है। हम खबरों की हेडलाइन और छोटा सारांश स्रोत के क्रेडिट और लिंक के साथ दिखाते हैं।`],
+    contact: ['Contact', `संपर्क: ${E}`],
+    privacy: ['Privacy Policy', 'हम Google Analytics और Google AdSense (कुकीज़ के साथ) का उपयोग कर सकते हैं। हम व्यक्तिगत जानकारी बेचते नहीं हैं। Google की नीति: policies.google.com/technologies/ads'],
+    disclaimer: ['Disclaimer', 'खबरें तृतीय-पक्ष स्रोतों से ली जाती हैं और AI की मदद से सरल हिंदी में दोबारा लिखी जाती हैं। चित्र AI से बने प्रतीकात्मक चित्र हैं। हम सटीकता की गारंटी नहीं देते। मूल खबर के लिए स्रोत लिंक देखें। छवियां केवल प्रतीकात्मक हैं।'],
+    dmca: ['DMCA / Takedown', `किसी सामग्री पर आपत्ति हो तो ${E} पर URL और प्रमाण भेजें। हम 48 घंटे में हटा देंगे।`],
+    terms: ['Terms of Use', 'साइट का उपयोग करके आप इन शर्तों से सहमत होते हैं। सामग्री का पुनः-उपयोग मूल स्रोत की अनुमति के बिना न करें।'] };
+  return Object.entries(P).map(([k, v]) => ({ params: { page: k }, props: { t: v[0], b: v[1] } }));
+};
+const { t, b } = Astro.props;
+---
+<Base title={t}><h1>{t}</h1><p>{b}</p></Base>

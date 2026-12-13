@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'; import Cards from '../../components/Cards.astro'; import data from '../../data/news.json'; import { CATS } from '../../cats.js';
+export const getStaticPaths = () => CATS.filter(c => c.s !== 'latest').map(c => ({ params: { slug: c.s }, props: { c } }));
+const { c } = Astro.props;
+const items = data.filter(n => n.cat === c.k);
+---
+<Base title={`${c.h} समाचार`}><div class="sh"><h2>{c.e} {c.h}</h2></div>
+{items.length === 0 ? <p class="empty">इस श्रेणी की खबरें जल्द आएंगी।</p> : <Cards items={items} hero={true} />}</Base>

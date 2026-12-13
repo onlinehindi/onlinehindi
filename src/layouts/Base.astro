@@ -1,0 +1,77 @@
+---
+import data from '../data/news.json'; import { CATS } from '../cats.js'; import ads from '../data/ads.json'; import Ad from '../components/Ad.astro';
+const { title, desc = 'OnlineHindi पर पाएं देश, दिल्ली-NCR, सरकारी योजना व जॉब्स, टेक, मनोरंजन और खेल की ताज़ा हिंदी खबरें। तेज़ खबर, सीधी बात।' } = Astro.props;
+const full = title ? `${title} | OnlineHindi` : 'OnlineHindi – तेज़ खबर, सीधी बात';
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site);
+const nav = [{ h: 'ताज़ा खबर', u: '/' }, ...CATS.filter(c => c.s !== 'latest').map(c => ({ h: c.h, u: `/category/${c.s}` }))];
+const on = u => u === '/' ? path === '/' : path.startsWith(u);
+const year = new Date().getFullYear();
+---
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d90429">
+<title>{full}</title><meta name="description" content={desc}><link rel="canonical" href={url}>
+<meta property="og:site_name" content="OnlineHindi"><meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content="website"><meta property="og:locale" content="hi_IN">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Google Analytics snippet yahan paste karo -->
+{ads.enabled && ads.client && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.client}`} crossorigin="anonymous"></script>}
+<style is:global>
+:root{--bg:#f4f5f8;--fg:#14161a;--card:#fff;--mut:#5f6673;--ac:#d90429;--br:#0000001a}
+[data-t=dark]{--bg:#0e1013;--fg:#eceef2;--card:#171a1f;--mut:#9aa3b2;--br:#ffffff1f}
+*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;font-family:'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%}h2,h3,p,a,span{overflow-wrap:anywhere}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--br)}
+.hw{max-width:1280px;margin:auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.lg{display:flex;flex-direction:column;line-height:1.1}.l1{font-size:28px;font-weight:800;letter-spacing:-.5px}.l1 span{color:var(--fg)}.l1 em{color:var(--ac);font-style:normal}.lg small{font-size:12px;color:var(--mut);margin-top:3px}
+#tg{min-width:44px;min-height:44px;border-radius:99px;border:1px solid var(--br);background:var(--bg);font-size:20px;cursor:pointer}
+nav{border-top:1px solid var(--br)}.nw{max-width:1280px;margin:auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nw::-webkit-scrollbar{display:none}
+.nw a{flex:none;scroll-snap-align:start;padding:8px 16px;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap}.nw a:hover{background:var(--bg)}.nw a.on{background:var(--ac);color:#fff}
+.tick{display:flex;background:#d90429;color:#fff;font-size:14px}.tick b{flex:none;background:#8d0b1c;padding:8px 14px;position:relative;z-index:1}
+.tw{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center}.tw span{display:inline-block;padding-left:100%;animation:m 80s linear infinite;will-change:transform}.tick:hover span{animation-play-state:paused}
+@keyframes m{to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.tw{overflow-x:auto}.tw span{animation:none;padding-left:0}}
+main{max-width:1280px;margin:auto;padding:16px}
+input{width:100%;padding:12px 16px;font:inherit;font-size:16px;border:1px solid var(--br);border-radius:12px;background:var(--card);color:var(--fg);margin:8px 0}
+.rf{display:block;background:linear-gradient(90deg,#6741d9,#c2255c);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;border-left:5px solid var(--ac);padding-left:10px}.sh h2{margin:0;font-size:21px}.sm{color:var(--mut);font-size:13px}
+.wrap{display:grid;gap:16px}.wrap>div{min-width:0}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--br);display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0002}
+.im{position:relative}.im img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#8883}
+.chip{position:absolute;left:10px;top:10px;background:#000b;color:#fff;font-size:12px;padding:2px 10px;border-radius:99px}.chip:empty{display:none}
+.ai{position:absolute;right:10px;bottom:10px;background:#fffc;color:#000;font-size:11px;padding:1px 8px;border-radius:99px}
+.bd{padding:12px 14px;display:flex;flex-direction:column;flex:1}.bd h3{margin:0 0 6px;font-size:18px;line-height:1.4}.bd p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.ft{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:auto}.ft a{color:var(--ac)}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bt button{flex:1 1 auto;min-height:44px;padding:0 12px;border:1px solid var(--br);background:var(--bg);color:var(--fg);border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.bt .wa{background:#25d366;color:#fff;border:0}.bt button.on{background:var(--ac);color:#fff}
+.hero .card:first-child{grid-column:1/-1}
+@media(min-width:700px){.hero .card:first-child{display:grid;grid-template-columns:1.2fr 1fr}.hero .card:first-child h3{font-size:26px}.hero .card:first-child .bd{padding:20px;justify-content:center}}
+.rates{order:-1;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:12px}.rates h4{margin:0 0 8px}
+.rl{display:flex;gap:8px;overflow-x:auto}.ri{flex:none;background:var(--bg);border-radius:10px;padding:6px 12px;font-size:13px;display:flex;flex-direction:column}.ri b{color:var(--ac);font-size:15px}.rates small{display:block;margin-top:6px;color:var(--mut);font-size:11px}
+@media(min-width:900px){.wrap{grid-template-columns:1fr 260px}.rates{order:0;position:sticky;top:130px;align-self:start}.rl{flex-direction:column}.ri{flex-direction:row;justify-content:space-between;gap:10px}}
+.ad{margin:16px 0;text-align:center;min-height:100px;overflow:hidden}.ad small{display:block;font-size:11px;color:var(--mut)}.adw{grid-column:1/-1}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+footer{padding:24px 16px;text-align:center;font-size:13px;color:var(--mut)}footer a{margin:0 8px;color:var(--ac);display:inline-block;padding:6px 0}
+</style></head><body>
+<div class="top">
+<header class="hw"><a href="/" class="lg"><span class="l1"><span>Online</span><em>Hindi</em></span><small>तेज़ खबर, सीधी बात</small></a><button id="tg" aria-label="डार्क या लाइट मोड">🌓</button></header>
+<nav><div class="nw">{nav.map(n => <a href={n.u} class={on(n.u) ? 'on' : ''}>{n.h}</a>)}</div></nav>
+</div>
+<div class="tick"><b>🔴 BREAKING</b><div class="tw"><span>{data.slice(0, 8).map(n => n.title).join('   •   ') || 'OnlineHindi में आपका स्वागत है'}</span></div></div>
+<main><Ad slot="top" /><slot /><Ad slot="bottom" /></main>
+<footer>{['about','contact','privacy','disclaimer','dmca','terms'].map(p => <a href={`/${p}`}>{p}</a>)}<a href="/rashifal">राशिफल</a>
+<p>खबरें AI की मदद से सरल हिंदी में लिखी जाती हैं। मूल स्रोत का लिंक हर खबर पर है।</p><p>© {year} OnlineHindi. सर्वाधिकार सुरक्षित।</p></footer>
+<script is:inline>
+const r=document.documentElement,s=localStorage.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.t=s;
+document.getElementById('tg').onclick=()=>{r.dataset.t=localStorage.t=r.dataset.t=='dark'?'light':'dark'};
+const AU='🔊 खबर सुनें';
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a,c=b.closest('.card');
+  if(k==='wa')window.open('https://wa.me/?text='+encodeURIComponent(c.dataset.t+'\n\nOnlineHindi: '+location.origin+'/'),'_blank');
+  if(k==='cp'){const l=location.origin+location.pathname+'#'+c.id;const ok=()=>{b.textContent='✅ कॉपी हुआ';setTimeout(()=>b.textContent='🔗 लिंक कॉपी',1500)};
+    (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(ok).catch(()=>{prompt('लिंक कॉपी करें:',l)})}
+  if(k==='au'){const S=window.speechSynthesis;if(!S){alert('आपका ब्राउज़र ऑडियो सपोर्ट नहीं करता');return}
+    const was=b.classList.contains('on');S.cancel();document.querySelectorAll('[data-a=au]').forEach(x=>{x.classList.remove('on');x.textContent=AU});if(was)return;
+    const u=new SpeechSynthesisUtterance(c.dataset.t+'। '+c.dataset.s);u.lang='hi-IN';const v=S.getVoices().find(v=>v.lang.toLowerCase().startsWith('hi'));if(v)u.voice=v;
+    u.onend=u.onerror=()=>{b.classList.remove('on');b.textContent=AU};b.classList.add('on');b.textContent='⏹ रोकें';S.speak(u)}
+});
+</script></body></html>
