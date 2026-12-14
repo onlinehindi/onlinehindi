@@ -29,7 +29,8 @@ const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</$
 const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const stripSource = s => String(s || '')
   .replace(/\s*(?:पूरी\s*)?खबर\s*स्रोत\s*पर\s*पढ\S*/g, '')
-  .replace(/\b(amar\s*ujala|aaj\s*tak|bbc\s*hindi|ndtv\s*india|ndtv|live\s*hindustan|navbharat\s*times|zeenews|abp\s*news)\b/gi, '')
+  .replace(/\b(amar\s*ujala|aaj\s*tak|bbc\s*hindi|ndtv\s*india|ndtv|live\s*hindustan|navbharat\s*times|zeenews|abp\s*news|dainik\s*bhaskar|jagran)\b/gi, '')
+  .replace(/(अमर\s*उजाला|आज\s*तक|बीबीसी\s*हिंदी|एनडीटीवी|लाइव\s*हिंदुस्तान|नवभारत\s*टाइम्स|दैनिक\s*भास्कर|दैनिक\s*जागरण|जी\s*न्यूज़|एबीपी\s*न्यूज़)/g, '')
   .trim();
 
 // Preserve old items cleanly

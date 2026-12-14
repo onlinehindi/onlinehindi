@@ -39,7 +39,7 @@ const today = d.date || '';
   </div>
 )}
 
-<div class="sh" style="margin-top:28px"><h2>📜 आज का इतिहास (On This Day)</h2><span class="sm">Wikipedia</span></div>
+<div class="sh" style="margin-top:28px"><h2>📜 आज का इतिहास (On This Day)</h2><span class="sm">📅 {today || 'आज'}</span></div>
 {history.length === 0 ? (
   <p class="empty">ऐतिहासिक जानकारी अगले डेली अपडेट में दिखेगी।</p>
 ) : (
