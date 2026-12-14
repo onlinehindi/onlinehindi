@@ -1,12 +1,38 @@
 ---
-import Base from '../layouts/Base.astro'; import Cards from '../components/Cards.astro'; import Rates from '../components/Rates.astro'; import data from '../data/news.json';
+import Base from '../layouts/Base.astro'; import Cards from '../components/Cards.astro'; import Rates from '../components/Rates.astro';
+import { items, newsPath } from '../lib/news.js'; import { CATS } from '../cats.js';
+const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
+const idx = items.map(n => ({ t: n.title, u: newsPath(n), c: lab[n.cat] || '' }));
+const J = o => JSON.stringify(o).replace(/</g, '\\u003c');
+const site = Astro.site.href;
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'OnlineHindi', url: site, inLanguage: 'hi',
+  potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: site + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }];
 ---
-<Base>
+<Base jsonld={jsonld}>
 <div class="wrap"><div>
-<a class="rf" href="/rashifal">🔮 आज का राशिफल देखें →</a>
-<input id="q" placeholder="🔍 खबर खोजें…" oninput="document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.includes(this.value)?'':'none')">
-{data.length === 0 && <p class="empty">खबरें जल्द आएंगी। GitHub → Actions → fetch-news चलाएं।</p>}
-<div class="sh"><h2>🔥 ताज़ा खबर</h2></div>
-<Cards items={data.slice(0, 30)} hero={true} />
+<a class="rf" href="/rashifal/">🔮 आज का राशिफल देखें →</a>
+<input id="q" type="search" placeholder="🔍 खबर खोजें…" autocomplete="off" aria-label="खबर खोजें">
+<div id="sr" hidden></div>
+{items.length === 0 && <p class="empty">खबरें जल्द आएंगी। GitHub → Actions → fetch-news चलाएं।</p>}
+<div class="sh"><h1>🔥 ताज़ा खबर – देश-दुनिया की हिंदी खबरें</h1></div>
+<Cards items={items.slice(0, 30)} hero={true} />
 </div><Rates /></div>
+<script is:inline type="application/json" id="sx" set:html={J(idx)}></script>
+<script is:inline>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('sr'),dj=document.getElementById('sx');if(!q||!box||!dj)return;
+var D=[];try{D=JSON.parse(dj.textContent)}catch(e){}
+function nm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu,' ').replace(/\s+/g,' ').trim()}
+D.forEach(function(d){d.n=nm(d.t+' '+d.c)});
+var t;
+function run(){var v=nm(q.value);box.textContent='';
+ if(!v){box.hidden=true;return}
+ var w=v.split(' '),r=D.filter(function(d){return w.every(function(x){return d.n.indexOf(x)>-1})}).slice(0,20);
+ box.hidden=false;
+ if(!r.length){var p=document.createElement('p');p.textContent='कोई खबर नहीं मिली';box.appendChild(p);return}
+ r.forEach(function(d){var a=document.createElement('a');a.href=d.u;a.textContent=d.t+(d.c?'  ·  '+d.c:'');box.appendChild(a)})}
+q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,150)});
+var m=location.search.match(/[?&]q=([^&]*)/);if(m){try{q.value=decodeURIComponent(m[1].replace(/\+/g,' '));run()}catch(e){}}
+})();
+</script>
 </Base>

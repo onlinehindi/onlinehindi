@@ -1,13 +1,14 @@
 ---
-import { CATS, ago, host } from '../cats.js';
+import { CATS, fmtIST } from '../cats.js';
+import { newsPath, imgSized } from '../lib/news.js';
 import Ad from './Ad.astro';
+import Share from './Share.astro';
 const { items, hero = false } = Astro.props;
-const h = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
+const lab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
 ---
 <div class={hero ? 'grid hero' : 'grid'}>{items.map((n, i) => (<>
-<article class="card" id={n.id} data-t={n.title} data-s={n.summary}>
-<div class="im"><img src={n.img} alt={n.title} loading="lazy" width="640" height="360" onerror="this.onerror=null;this.src='/placeholder.svg'"><span class="chip">{h[n.cat] || ''}</span>{n.ai && <span class="ai">AI चित्र</span>}</div>
-<div class="bd"><h3>{n.title}</h3>{n.summary && <p>{n.summary}</p>}
-<div class="ft"><a href={n.url} target="_blank" rel="nofollow noopener">🔗 {n.source}{host(n.sourceUrl) ? ` (${host(n.sourceUrl)})` : ''} ↗</a><span>{ago(n.date)}</span></div>
-<div class="bt"><button class="wa" data-a="wa">WhatsApp पर शेयर</button><button data-a="cp">🔗 लिंक कॉपी</button><button data-a="au">🔊 खबर सुनें</button></div></div></article>
+<article class="card" id={n.slug}>
+<div class="im"><img src={imgSized(n.img, 600, 340) || '/placeholder.svg'} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror="this.onerror=null;this.src='/placeholder.svg'"><span class="chip">{lab[n.cat] || ''}</span></div>
+<div class="bd"><h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>{n.summary && <p>{n.summary}</p>}
+<div class="ft"><time datetime={n.date}>🕒 {fmtIST(n.date)}</time><Share title={n.title} path={newsPath(n)} /></div></div></article>
 {(i + 1) % 6 === 0 && <Ad slot="feed" />}</>))}</div>

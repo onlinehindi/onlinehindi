@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro'; import d from '../data/rashifal.json';
 const S = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
 ---
 <Base title="आज का राशिफल" desc="12 राशियों का आज का राशिफल सरल हिंदी में।">
-<div class="sh"><h2>🔮 आज का राशिफल</h2><span class="sm">{d.date}</span></div>
+<div class="sh"><h1>🔮 आज का राशिफल</h1><span class="sm">{d.date}</span></div>
 {d.items.length === 0 ? <p class="empty">राशिफल जल्द आएगा।</p> : <div class="grid">{d.items.map((x, i) => (
-<article class="card"><div class="bd"><h3>{S[i]} {x.rashi}</h3><p>{x.text}</p><div class="ft"><span>🎨 {x.color}</span><span>🔢 {x.number}</span></div></div></article>))}</div>}
+<article class="card"><div class="bd"><h2>{S[i]} {x.rashi}</h2><p>{x.text}</p><div class="ft"><span>🎨 {x.color}</span><span>🔢 {x.number}</span></div></div></article>))}</div>}
 <p class="empty">यह राशिफल AI से बना सामान्य राशिफल है, केवल मनोरंजन के लिए। कोई बड़ा फैसला इसके आधार पर न लें।</p>
 </Base>

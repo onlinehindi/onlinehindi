@@ -1,6 +1,6 @@
 // Free, no-key APIs: open.er-api.com (currency), api.gold-api.com (gold/silver/BTC), Yahoo chart (Sensex/Nifty/Crude - unofficial, optional)
 import fs from 'fs';
-const j = async u => { try { return await (await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' } })).json(); } catch { return null; } };
+const j = async u => { try { return await (await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) })).json(); } catch { return null; } };
 const [fx, au, ag, btc] = await Promise.all(['https://open.er-api.com/v6/latest/USD', 'https://api.gold-api.com/price/XAU', 'https://api.gold-api.com/price/XAG', 'https://api.gold-api.com/price/BTC'].map(j));
 const r = fx?.rates, u = r?.INR, items = [];
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');

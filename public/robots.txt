@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onlinehindi-three.vercel.app/sitemap.xml
