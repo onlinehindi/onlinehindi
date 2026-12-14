@@ -4,6 +4,8 @@ const fail = m => { console.error('::error::AUTO-TEST FAIL: ' + m); process.exit
 const rd = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
 
 const sm = rd('dist/sitemap.xml'); if (!sm || !sm.includes('<urlset')) fail('dist/sitemap.xml missing/invalid');
+const nsm = rd('dist/news-sitemap.xml'); if (!nsm || !nsm.includes('<urlset')) fail('dist/news-sitemap.xml missing/invalid');
+const sj = rd('dist/search.json'); if (!sj || !sj.startsWith('[')) fail('dist/search.json missing/invalid');
 const rs = rd('dist/rss.xml'); if (!rs || !rs.includes('<rss')) fail('dist/rss.xml missing/invalid');
 const robots = rd('dist/robots.txt') || ''; if (!/Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/.test(robots)) fail('robots.txt me sitemap declared nahi');
 

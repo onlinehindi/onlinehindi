@@ -6,17 +6,19 @@ import Ad from './Ad.astro';
 
 const { items, showAds = true, hiddenAfter = 999 } = Astro.props;
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
+const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
 ---
 <div class="grid">
 {items.map((n, i) => {
   const fb = catCover(n.cat);
   const src = coverImg(n, 600, 340);
   const isHidden = i >= hiddenAfter;
+  const accent = col[n.cat] || '#d90429';
   return (<>
-    <article class="card" id={n.slug} hidden={isHidden} data-card-item>
+    <article class="card" id={n.slug} hidden={isHidden} data-card-item style={`border-top:3px solid ${accent}`}>
       <div class="im">
         <img src={src} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror={`this.onerror=null;this.src='${fb}'`}>
-        <span class="chip">{lab[n.cat] || ''}</span>
+        <span class="chip" style={`background:${accent}`}>{lab[n.cat] || ''}</span>
       </div>
       <div class="bd">
         <h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>

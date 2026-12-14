@@ -22,11 +22,11 @@ export function normalize(raw) {
     const id = String(r.id || '').replace(/[^a-zA-Z0-9]/g, '');
     if (!r.title || !id || !CATS.some(c => c.k === cat && c.k !== 'Latest')) continue;
     const slug = String(r.slug || id).replace(/[^a-zA-Z0-9-]/g, '') || id;
-    const tk = norm(r.title);
-    if (seenSlug.has(slug) || seenTitle.has(tk)) continue;
+    const title = clean(r.title);
+    const tk = norm(title);
+    if (!title || seenSlug.has(slug) || seenTitle.has(tk)) continue;
     seenSlug.add(slug); seenTitle.add(tk);
     const d = new Date(r.date);
-    const title = clean(r.title);
     const summary = clean(r.summary);
     const body = clean(r.body);
     const highlights = Array.isArray(r.highlights) ? r.highlights.map(clean).filter(Boolean).slice(0, 5) : [];

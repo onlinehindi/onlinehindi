@@ -13,12 +13,16 @@ export const getStaticPaths = () => items.map((n, i) => ({
 }));
 
 const { n, prev, next } = Astro.props;
+const GC_REPO = String(import.meta.env.PUBLIC_GISCUS_REPO || '');
+const GC_ID = String(import.meta.env.PUBLIC_GISCUS_REPO_ID || '');
+const GC_CAT = String(import.meta.env.PUBLIC_GISCUS_CAT_ID || '');
+const hasGiscus = !!(GC_REPO && GC_ID && GC_CAT);
 const c = CATS.find(x => x.k === n.cat);
 const site = Astro.site;
 const pageUrl = new URL(newsPath(n), site).href;
 const fbImg = catCover(n.cat);
 const artImg = coverImg(n, 900, 510);
-const ogImg = n.img ? coverImg(n, 1200, 630) : new URL('/og-image.png', site).href;
+const ogImg = new URL(n.img ? coverImg(n, 1200, 630) : '/og-image.png', site).href;
 const paras = (n.body || n.summary || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
 const isShort = !n.body || n.wc < 60;
 
@@ -110,6 +114,13 @@ const jsonld = [
 
   <!-- ADSENSE: in-article slot. ads.json में enabled:true करें और slots.article में slot id डालें -->
   <Ad slot="article" />
+
+  {hasGiscus && (
+    <section style="margin-top:24px;padding-top:18px;border-top:1px solid var(--br)">
+      <h2 style="font-size:18px;margin:0 0 12px">💬 पाठकों की राय</h2>
+      <script is:inline src="https://giscus.app/client.js" data-repo={GC_REPO} data-repo-id={GC_ID} data-category="General" data-category-id={GC_CAT} data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="hi" crossorigin="anonymous" async></script>
+    </section>
+  )}
 </article>
 
 {(prev || next) && (

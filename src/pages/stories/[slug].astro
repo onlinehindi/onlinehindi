@@ -23,6 +23,8 @@ const slides = [
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>{n.title} | वेब स्टोरी – OnlineHindi</title>
 <meta name="description" content={n.summary || n.title}>
+<meta property="og:title" content={n.title}>
+<meta property="og:image" content={new URL(n.img ? coverImg(n, 1200, 630) : '/og-image.png', Astro.site).href}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&display=swap" rel="stylesheet">
 <style>

@@ -1,22 +1,22 @@
 {
- "updated": "14/12/2026, 4:14:36 pm",
+ "updated": "14/12/2026, 4:46:38 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,539",
-   "raw": 109539,
+   "v": "₹1,09,671",
+   "raw": 109671,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,338",
-   "raw": 100338,
+   "v": "₹1,00,458",
+   "raw": 100458,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,26,692",
-   "raw": 126692,
+   "v": "₹1,27,308",
+   "raw": 127308,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,41,103",
+   "v": "₹43,35,357",
    "cat": "market"
   },
   {
@@ -63,42 +63,42 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 149,
+   "aqi": 148,
    "aqiText": "मध्यम"
   },
   {
    "city": "मुंबई",
    "temp": 28,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 92,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 98,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "लखनऊ",
-   "temp": 20,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 128,
+   "aqi": 129,
    "aqiText": "मध्यम"
   },
   {
    "city": "पटना",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 171,
+   "aqi": 169,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 21,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 87,
+   "aqi": 86,
    "aqiText": "संतोषजनक"
   },
   {
@@ -111,11 +111,11 @@
   }
  ],
  "cricket": [
-  "Karnataka 181/3 * v Tripura 292/9",
-  "Uttar Pradesh 273/9 v Bengal 189/4 *",
-  "Tamil Nadu 422/6 v Bihar 228/3 *",
-  "Haryana 191/2 * v Hyderabad (India) 283/10",
-  "Jammu &amp; Kashmir 244/6 * v Gujarat 414/6",
-  "Services 225/3 * v Mumbai 387/8"
+  "Karnataka 294/4 * v Tripura 292/9",
+  "Uttar Pradesh 273/9 v Bengal 219/7 *",
+  "Tamil Nadu 422/6 v Bihar 281/4 *",
+  "Haryana 232/4 * v Hyderabad (India) 283/10",
+  "Jammu & Kashmir 244/6 * v Gujarat 414/6",
+  "Services 252/5 * v Mumbai 387/8"
  ]
 }

@@ -5,6 +5,7 @@ import { CATS, CAT_ALIAS } from '../src/cats.js';
 const AI = process.env.GEMINI_KEY;
 const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
+const UNSPLASH = process.env.UNSPLASH_KEY || '';
 const PER_CAT = 3;
 const BACKFILL_MAX = 6;
 const DEADLINE = Date.now() + 16 * 60 * 1000;
@@ -28,7 +29,7 @@ const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</$
 const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const stripSource = s => String(s || '')
   .replace(/\s*(?:पूरी\s*)?खबर\s*स्रोत\s*पर\s*पढ\S*/g, '')
-  .replace(/\b(amar\s*ujala|aaj\s*tak|bbc\s*hindi|live\s*hindustan|navbharat\s*times|ndtv|zeenews|abp\s*news)\b/gi, '')
+  .replace(/\b(amar\s*ujala|aaj\s*tak|bbc\s*hindi|ndtv\s*india|ndtv|live\s*hindustan|navbharat\s*times|zeenews|abp\s*news)\b/gi, '')
   .trim();
 
 // Preserve old items cleanly
@@ -196,56 +197,101 @@ const backfillPrompt = (n, catName) => gemini(`तुम एक अनुभव�
 शीर्षक: ${n.title}
 सारांश: ${n.summary || n.title}`, 120);
 
-async function resolveImage(imgQuery) {
-  const q = String(imgQuery || '').trim();
-  if (q) {
+const BAD_IMG = /\.svg|flag|logo|icon|map|emblem|seal|locator|blank|coat_of_arms|signature|diagram|chart|graph/i;
+async function resolveImage(imgQuery, slug, catFallback = '') {
+  const queries = [String(imgQuery || '').trim(), String(catFallback || '').trim()].filter(Boolean);
+  let remoteUrl = '';
+  for (const q of queries) {
     // 1. Wikipedia (English then Hindi) pageimages - free, no key, watermark-free
     for (const lang of ['en', 'hi']) {
       try {
-        const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=3&prop=pageimages&pithumbsize=900&format=json`;
+        const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&pithumbsize=900&format=json`;
         const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
         const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
         for (const p of pages) {
           const src = p?.thumbnail?.source || '';
           const w = p?.thumbnail?.width || 0;
-          if (src && !/\.svg(\?|$)/i.test(src) && !/flag|logo|icon|map|emblem|seal/i.test(src) && w >= 350) return src;
+          if (src && !BAD_IMG.test(src) && w >= 350) { remoteUrl = src; break; }
         }
+        if (remoteUrl) break;
       } catch {}
     }
     // 2. Wikimedia Commons fallback
-    try {
-      const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&format=json`;
-      const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
-      const pages = Object.values(j?.query?.pages || {});
-      for (const p of pages) {
-        const ii = p?.imageinfo?.[0];
-        if (!ii) continue;
-        if (/^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !/logo|flag|icon|map|chart/i.test(ii.url || '')) {
-          return ii.thumburl || ii.url;
+    if (!remoteUrl) {
+      try {
+        const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&format=json`;
+        const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
+        const pages = Object.values(j?.query?.pages || {});
+        for (const p of pages) {
+          const ii = p?.imageinfo?.[0];
+          if (!ii) continue;
+          if (/^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(ii.url || '')) {
+            remoteUrl = ii.thumburl || ii.url; break;
+          }
         }
-      }
-    } catch {}
-    // 3. Optional free Pexels API if key provided
-    if (PEXELS) {
+      } catch {}
+    }
+    // 3. Optional free Pexels / Unsplash API if keys provided
+    if (!remoteUrl && PEXELS) {
       try {
         const j = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
           headers: { Authorization: PEXELS }, signal: AbortSignal.timeout(8000)
         })).json();
-        const photo = j?.photos?.[0]?.src?.large;
-        if (photo) return photo;
+        remoteUrl = j?.photos?.[0]?.src?.large || '';
       } catch {}
     }
+    if (!remoteUrl && UNSPLASH) {
+      try {
+        const j = await (await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
+          headers: { Authorization: `Client-ID ${UNSPLASH}` }, signal: AbortSignal.timeout(8000)
+        })).json();
+        remoteUrl = j?.results?.[0]?.urls?.regular || '';
+      } catch {}
+    }
+    if (remoteUrl) break;
+  }
+  if (remoteUrl && slug) {
+    const localPath = await selfHostWebp(remoteUrl, slug);
+    if (localPath) return localPath;
   }
   return ''; // Frontend cleanly uses watermark-free category SVG cover
 }
 
+let sharpMod = undefined;
+async function getSharp() {
+  if (sharpMod !== undefined) return sharpMod;
+  try { sharpMod = (await import('sharp')).default; } catch { sharpMod = null; }
+  return sharpMod;
+}
+
+async function selfHostWebp(remoteUrl, slug) {
+  try {
+    const res = await fetch(remoteUrl, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(12000) });
+    if (!res.ok) return '';
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 2000) return '';
+    fs.mkdirSync('public/img', { recursive: true });
+    const sh = await getSharp();
+    if (sh) {
+      await sh(buf).resize(800, 450, { fit: 'cover', position: 'attention' }).webp({ quality: 80 }).toFile(`public/img/${slug}.webp`);
+      return `/img/${slug}.webp`;
+    }
+    const ext = /png/i.test(res.headers.get('content-type') || '') ? 'png' : 'jpg';
+    fs.writeFileSync(`public/img/${slug}.${ext}`, buf);
+    return `/img/${slug}.${ext}`;
+  } catch {
+    return '';
+  }
+}
+
 // Fetch shared direct feeds once
-const [bbcItems, aajtakItems] = await Promise.all([
+const [bbcItems, aajtakItems, ndtvItems] = await Promise.all([
   fetchRss('https://feeds.bbci.co.uk/hindi/rss.xml', 25),
-  fetchRss('https://www.aajtak.in/rssfeeds/?id=home', 50)
+  fetchRss('https://www.aajtak.in/rssfeeds/?id=home', 50),
+  fetchRss('https://feeds.feedburner.com/ndtvkhabar-latest', 40)
 ]);
 const sharedByCat = {};
-for (const a of [...bbcItems, ...aajtakItems]) {
+for (const a of [...bbcItems, ...aajtakItems, ...ndtvItems]) {
   const k = classifyByUrlOrText(a.url, a.title) || 'Desh';
   (sharedByCat[k] ||= []).push(a);
 }
@@ -284,7 +330,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const b = stripSource(r.body);
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
-    const img = await resolveImage(r.imgQuery || c.k);
+    const img = await resolveImage(r.imgQuery || c.k, i, `${c.k} India`);
 
     seenId.add(i); seenR.add(rk); seenT.add(norm(t)); n++;
     fresh.push({
@@ -301,7 +347,7 @@ const catLabel = Object.fromEntries(CATS.map(c => [c.k, c.h]));
 const upgradedOld = [];
 for (const item of old) {
   const needsBody = !item.body || words(item.body) < 100;
-  const needsImg = item.img && item.img.includes('pollinations.ai');
+  const needsImg = item.img && (item.img.includes('pollinations.ai') || item.img.startsWith('http'));
   if ((AI || GROQ) && !stop && backfilled < BACKFILL_MAX && Date.now() < DEADLINE && aiFails < 4 && (needsBody || needsImg)) {
     if (needsBody) {
       await sleep(4200);
@@ -309,7 +355,11 @@ for (const item of old) {
       if (r) {
         aiFails = 0;
         backfilled++;
-        const img = needsImg ? await resolveImage(r.imgQuery || item.title) : item.img;
+        const img = needsImg
+          ? (item.img.startsWith('http') && !item.img.includes('pollinations.ai')
+              ? (await selfHostWebp(item.img, item.slug) || await resolveImage(r.imgQuery || item.title, item.slug))
+              : await resolveImage(r.imgQuery || item.title, item.slug))
+          : item.img;
         upgradedOld.push({
           ...item,
           title: stripSource(r.title || item.title),
@@ -325,7 +375,9 @@ for (const item of old) {
         aiFails++;
       }
     } else if (needsImg) {
-      const img = await resolveImage(item.title);
+      const img = (item.img.startsWith('http') && !item.img.includes('pollinations.ai'))
+        ? (await selfHostWebp(item.img, item.slug) || '')
+        : await resolveImage(item.title, item.slug);
       backfilled++;
       upgradedOld.push({ ...item, img });
       continue;
@@ -341,4 +393,14 @@ const out = [...fresh, ...upgradedOld]
 
 fs.writeFileSync(file, JSON.stringify(out, null, 1));
 try { fs.writeFileSync('.fresh.json', JSON.stringify(fresh.map(x => x.slug))); } catch {}
+// Prune orphaned self-hosted images for evicted articles
+try {
+  if (fs.existsSync('public/img')) {
+    const activeSlugs = new Set(out.map(x => x.slug));
+    for (const fn of fs.readdirSync('public/img')) {
+      const base = fn.replace(/\.[^.]+$/, '');
+      if (!activeSlugs.has(base)) fs.unlinkSync(`public/img/${fn}`);
+    }
+  }
+} catch {}
 console.log('saved', out.length, 'new', fresh.length, 'backfilled', backfilled);

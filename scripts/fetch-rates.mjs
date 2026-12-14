@@ -79,11 +79,12 @@ if (Array.isArray(wRes)) {
 }
 
 // Live Cricket Scores via free no-key Cricinfo RSS
+const dec = s => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
 const cricket = [];
 try {
   const rss = await (await fetch('https://static.cricinfo.com/rss/livescores.xml', { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(10000) })).text();
   const matches = [...rss.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)]
-    .map(m => m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/\s+/g, ' ').trim())
+    .map(m => dec(m[1]))
     .filter(t => t && !/cricinfo/i.test(t));
   // Prioritize India / IPL / major international or Indian domestic matches
   const sorted = [

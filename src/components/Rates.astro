@@ -8,47 +8,52 @@ const hasRates = Array.isArray(r.items) && r.items.length > 0;
 <aside class="sidecol">
 {(hasRates || cricket.length > 0 || weather.length > 0) && (
   <div class="rates" id="liveDash">
-    <h4><span>लाइव अपडेट</span><a href="/rates/" class="more-lnk">सभी देखें →</a></h4>
-    <div class="stabs" role="tablist" aria-label="लाइव अपडेट टैब">
-      {hasRates && <button type="button" class="stab on" data-st="mkt" role="tab">बाज़ार</button>}
-      {cricket.length > 0 && <button type="button" class={`stab ${!hasRates ? 'on' : ''}`} data-st="cric" role="tab">क्रिकेट</button>}
-      {weather.length > 0 && <button type="button" class="stab" data-st="wth" role="tab">मौसम</button>}
+    <div class="rates-hd">
+      <h4>लाइव डैशबोर्ड</h4>
+      <a href="/rates/">पूरा देखें →</a>
     </div>
-
-    {hasRates && (
-      <div data-sp="mkt">
-        <div class="rl">
-          {r.items.slice(0, 8).map(i => <div class="ri"><span>{i.n}</span><b>{i.v}</b></div>)}
-        </div>
-        <small>अपडेट: {r.updated} · <a href="/rates/" style="color:var(--ac);font-weight:700">सोना कैलकुलेटर →</a></small>
+    <div class="rates-bd">
+      <div class="stabs" role="tablist" aria-label="लाइव अपडेट टैब">
+        {hasRates && <button type="button" class="stab on" data-st="mkt" role="tab">बाज़ार</button>}
+        {cricket.length > 0 && <button type="button" class={`stab ${!hasRates ? 'on' : ''}`} data-st="cric" role="tab">क्रिकेट</button>}
+        {weather.length > 0 && <button type="button" class="stab" data-st="wth" role="tab">मौसम</button>}
       </div>
-    )}
 
-    {cricket.length > 0 && (
-      <div data-sp="cric" hidden={hasRates}>
-        <div style="display:grid;gap:7px">
-          {cricket.slice(0, 5).map(m => (
-            <div style="background:var(--bg);border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.45">🏏 {m}</div>
-          ))}
+      {hasRates && (
+        <div data-sp="mkt">
+          <div class="rl">
+            {r.items.slice(0, 8).map(i => <div class="ri"><span>{i.n}</span><b>{i.v}</b></div>)}
+          </div>
+          <small>अपडेट: {r.updated} · <a href="/rates/" style="color:var(--ac);font-weight:700">सोना कैलकुलेटर →</a></small>
         </div>
-      </div>
-    )}
+      )}
 
-    {weather.length > 0 && (
-      <div data-sp="wth" hidden>
-        <div class="wgrid">
-          {weather.slice(0, 6).map(w => (
-            <div class="wi">
-              <div>
-                <span>{w.icon} {w.city}</span>
-                {w.aqi !== null && <small style="margin:0;font-size:10.5px">AQI {w.aqi}</small>}
+      {cricket.length > 0 && (
+        <div data-sp="cric" hidden={hasRates}>
+          <div style="display:grid;gap:7px">
+            {cricket.slice(0, 5).map(m => (
+              <div style="background:var(--soft);border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.45">🏏 {m}</div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {weather.length > 0 && (
+        <div data-sp="wth" hidden>
+          <div class="wgrid">
+            {weather.slice(0, 6).map(w => (
+              <div class="wi">
+                <div>
+                  <span>{w.icon} {w.city}</span>
+                  {w.aqi !== null && <small style="margin:0;font-size:10.5px">AQI {w.aqi}</small>}
+                </div>
+                <b>{w.temp}°C</b>
               </div>
-              <b>{w.temp}°C</b>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    )}
+      )}
+    </div>
 
     <script is:inline>
     (function(){
@@ -66,15 +71,20 @@ const hasRates = Array.isArray(r.items) && r.items.length > 0;
 
 {rf.items?.length === 12 && (
   <div class="rates">
-    <h4><span>आज का राशिफल</span><a href="/rashifal/" class="more-lnk">सभी 12 →</a></h4>
-    <select id="qr" aria-label="अपनी राशि चुनें">
-      {rf.items.map((x, idx) => <option value={idx}>{x.rashi}</option>)}
-    </select>
-    <p id="qrt" style="font-size:13.5px;color:var(--mut);margin:10px 0 6px;line-height:1.6">{rf.items[0].text}</p>
-    <small id="qrm">शुभ रंग: {rf.items[0].color} · शुभ अंक: {rf.items[0].number}</small>
-    <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:13px;font-weight:700">🧠 आज का GK क्विज़</span>
-      <a href="/quiz/" class="more-lnk">खेलें →</a>
+    <div class="rates-hd" style="background:linear-gradient(135deg,#4c1d95,#9d174d)">
+      <h4>🔮 आज का राशिफल</h4>
+      <a href="/rashifal/">सभी 12 →</a>
+    </div>
+    <div class="rates-bd">
+      <select id="qr" aria-label="अपनी राशि चुनें">
+        {rf.items.map((x, idx) => <option value={idx}>{x.rashi}</option>)}
+      </select>
+      <p id="qrt" style="font-size:13.5px;color:var(--mut);margin:10px 0 6px;line-height:1.6">{rf.items[0].text}</p>
+      <small id="qrm">शुभ रंग: {rf.items[0].color} · शुभ अंक: {rf.items[0].number}</small>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;font-weight:700">🧠 आज का GK क्विज़</span>
+        <a href="/quiz/" class="more-lnk">खेलें →</a>
+      </div>
     </div>
     <script is:inline define:vars={{ rlist: rf.items }}>
     (function(){

@@ -8,6 +8,7 @@ import { catCover } from '../lib/normalize.js';
 import { CATS, fmtIST } from '../cats.js';
 
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
+const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
 const site = Astro.site.href;
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'WebSite', name: 'OnlineHindi', url: site, inLanguage: 'hi',
@@ -16,12 +17,12 @@ const jsonld = [{
 
 const lead = items[0];
 const topSide = items.slice(1, 6);
-const feedItems = items.slice(6, 24);
+const feedItems = items.slice(6, 15);
 const storyItems = items.slice(0, 7);
 const digestItems = items.slice(0, 10);
-const tabCats = CATS.filter(c => c.k !== 'Latest')
-  .map(c => ({ c, list: items.filter(n => n.cat === c.k).slice(0, 6) }))
-  .filter(x => x.list.length > 0);
+const tabCats = CATS.filter(c => c.k !== 'Latest' && items.some(n => n.cat === c.k));
+const firstTab = tabCats[0];
+const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0, 6) : [];
 ---
 <Base jsonld={jsonld}>
 <div class="wrap">
@@ -30,15 +31,15 @@ const tabCats = CATS.filter(c => c.k !== 'Latest')
 
   <div class="sh" style="margin-top:6px">
     <h1>प्रमुख खबरें</h1>
-    {digestItems.length > 0 && <button id="fbtn" class="ibtn" type="button" style="height:34px;font-size:13px">⚡ 1-मिनट बुलेटिन</button>}
+    {digestItems.length > 0 && <button id="fbtn" class="ibtn" type="button" style="height:34px;font-size:13px;background:var(--ac);color:#fff;border-color:var(--ac)">⚡ 1-मिनट बुलेटिन</button>}
   </div>
 
   {lead && (
     <section class="hero-sec" aria-label="मुख्य खबर">
-      <article class="card">
+      <article class="card hero-lead">
         <div class="im">
           <img src={coverImg(lead, 800, 450)} alt={lead.title} loading="eager" decoding="async" width="800" height="450" onerror={`this.onerror=null;this.src='${catCover(lead.cat)}'`}>
-          <span class="chip">{lab[lead.cat] || ''}</span>
+          <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
         </div>
         <div class="bd">
           <h2 style="font-size:22px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
@@ -52,16 +53,21 @@ const tabCats = CATS.filter(c => c.k !== 'Latest')
 
       {topSide.length > 0 && (
         <div class="hero-side">
-          <h3><span>बड़ी सुर्खियाँ</span><a href="/archive/" class="more-lnk">सभी ({items.length})</a></h3>
-          {topSide.map((n, i) => (
-            <div class="hitem">
-              <span class="hnum">{i + 1}</span>
-              <div>
-                <a href={newsPath(n)}>{n.title}</a>
-                <small>{lab[n.cat] || ''} · <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time></small>
+          <div class="hero-side-hd">
+            <h3>⚡ बड़ी सुर्खियाँ</h3>
+            <a href="/archive/" style="font-size:12px;color:#fca5a5;font-weight:700">सभी ({items.length}) →</a>
+          </div>
+          <div class="hero-side-bd">
+            {topSide.map((n, i) => (
+              <div class="hitem">
+                <span class="hnum">{i + 1}</span>
+                <div>
+                  <a href={newsPath(n)}>{n.title}</a>
+                  <small>{lab[n.cat] || ''} · <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time></small>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
     </section>
@@ -85,24 +91,22 @@ const tabCats = CATS.filter(c => c.k !== 'Latest')
   {feedItems.length > 0 && (
     <section aria-label="ताज़ा खबरें">
       <div class="sh"><h2>ताज़ा खबरें</h2><a class="more-lnk" href="/archive/">आर्काइव →</a></div>
-      <Cards items={feedItems} hiddenAfter={9} />
-      {feedItems.length > 9 && <button id="moreBtn" class="btn-more" type="button">और ताज़ा खबरें देखें ↓</button>}
+      <Cards items={feedItems} />
+      {items.length > 15 && <button id="moreBtn" class="btn-more" type="button">और ताज़ा खबरें लोड करें ↓</button>}
+      <div id="dynMore" class="grid" style="margin-top:16px"></div>
     </section>
   )}
 
   {tabCats.length > 0 && (
     <section id="catExplorer" aria-label="श्रेणी के अनुसार खबरें">
-      <div class="sh"><h2>श्रेणी के अनुसार पढ़ें</h2><a id="catAllLnk" class="more-lnk" href={catPath(tabCats[0].c)}>सभी देखें →</a></div>
+      <div class="sh"><h2>श्रेणी के अनुसार पढ़ें</h2><a id="catAllLnk" class="more-lnk" href={catPath(firstTab)}>सभी देखें →</a></div>
       <div class="ctabs" role="tablist">
-        {tabCats.map(({ c }, idx) => (
-          <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} data-ck={c.k} data-cu={catPath(c)} role="tab">{c.h}</button>
+        {tabCats.map((c, idx) => (
+          <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} data-ck={c.k} data-cu={catPath(c)} data-cc={c.c} role="tab">{c.h}</button>
         ))}
       </div>
-      {tabCats.map(({ c, list }, idx) => (
-        <div data-cp={c.k} hidden={idx !== 0}>
-          <Cards items={list} showAds={false} />
-        </div>
-      ))}
+      <div id="catStatic"><Cards items={firstTabList} showAds={false} /></div>
+      <div id="catDyn" class="grid" hidden></div>
     </section>
   )}
 </div>
@@ -114,7 +118,7 @@ const tabCats = CATS.filter(c => c.k !== 'Latest')
     <div class="fbox">
       <div class="fhead">
         <h3>⚡ 1-मिनट बुलेटिन (मुख्य खबरें)</h3>
-        <button id="fclose" class="ibtn" type="button" style="height:32px;padding:0 10px">✕</button>
+        <button id="fclose" class="hbtn" type="button" style="height:32px;padding:0 10px">✕</button>
       </div>
       <div class="flist">
         {digestItems.map((n, i) => (
@@ -130,29 +134,64 @@ const tabCats = CATS.filter(c => c.k !== 'Latest')
 
 <script is:inline>
 (function(){
-  var mb=document.getElementById('moreBtn');
-  if(mb){
+  var cache=null;
+  function getIdx(cb){
+    if(cache){cb(cache);return}
+    fetch('/search.json').then(function(r){return r.json()}).then(function(d){cache=d;cb(d)}).catch(function(){});
+  }
+  function mkCard(n,accent){
+    var c=accent||n.cc||'#d90429',fb=n.fb||'/placeholder.svg';
+    var art=document.createElement('article');art.className='card';art.style.borderTop='3px solid '+c;
+    var im=document.createElement('div');im.className='im';
+    var img=document.createElement('img');img.src=n.i||fb;img.alt=n.t;img.loading='lazy';img.width=600;img.height=340;
+    img.onerror=function(){this.onerror=null;this.src=fb};
+    var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
+    im.appendChild(img);im.appendChild(ch);
+    var bd=document.createElement('div');bd.className='bd';
+    var h2=document.createElement('h2');var a=document.createElement('a');a.className='cl';a.href=n.u;a.textContent=n.t;h2.appendChild(a);
+    bd.appendChild(h2);
+    if(n.s){var p=document.createElement('p');p.textContent=n.s;bd.appendChild(p)}
+    var ft=document.createElement('div');ft.className='ft';
+    var tm=document.createElement('span');tm.textContent=(n.r||1)+' मिनट पढ़ें';
+    ft.appendChild(tm);bd.appendChild(ft);
+    art.appendChild(im);art.appendChild(bd);
+    return art;
+  }
+
+  var mb=document.getElementById('moreBtn'),dm=document.getElementById('dynMore'),offset=15;
+  if(mb&&dm){
     mb.onclick=function(){
-      var hid=[].slice.call(document.querySelectorAll('[data-card-item][hidden]'));
-      hid.slice(0,9).forEach(function(el){el.hidden=false});
-      if(hid.length<=9){mb.textContent='सभी खबरें आर्काइव में देखें →';mb.onclick=function(){location.href='/archive/'}}
+      getIdx(function(all){
+        var slice=all.slice(offset,offset+9);
+        slice.forEach(function(n){dm.appendChild(mkCard(n))});
+        offset+=9;
+        if(offset>=all.length||offset>=42){mb.textContent='सभी खबरें आर्काइव में देखें →';mb.onclick=function(){location.href='/archive/'}}
+      });
     };
   }
-  var ce=document.getElementById('catExplorer'),cal=document.getElementById('catAllLnk');
-  if(ce){
+
+  var ce=document.getElementById('catExplorer'),cal=document.getElementById('catAllLnk'),cs=document.getElementById('catStatic'),cd=document.getElementById('catDyn');
+  if(ce&&cs&&cd){
+    var firstKey=ce.querySelector('[data-ck]')?.getAttribute('data-ck');
     ce.addEventListener('click',function(e){
       var b=e.target.closest('[data-ck]');if(!b)return;
-      var k=b.getAttribute('data-ck');
+      var k=b.getAttribute('data-ck'),cc=b.getAttribute('data-cc');
       if(cal)cal.href=b.getAttribute('data-cu')||'/';
       ce.querySelectorAll('[data-ck]').forEach(function(x){x.classList.toggle('on',x===b)});
-      ce.querySelectorAll('[data-cp]').forEach(function(p){p.hidden=p.getAttribute('data-cp')!==k});
+      if(k===firstKey){cs.hidden=false;cd.hidden=true;return}
+      getIdx(function(all){
+        cs.hidden=true;cd.hidden=false;cd.textContent='';
+        all.filter(function(n){return n.k===k}).slice(0,6).forEach(function(n){cd.appendChild(mkCard(n,cc))});
+      });
     });
   }
+
   var fb=document.getElementById('fbtn'),fm=document.getElementById('fmodal'),fc=document.getElementById('fclose');
   if(fb&&fm&&fc){
     fb.onclick=function(){fm.hidden=false};
     fc.onclick=function(){fm.hidden=true};
     fm.onclick=function(e){if(e.target===fm)fm.hidden=true};
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fm.hidden)fm.hidden=true});
   }
 })();
 </script>
