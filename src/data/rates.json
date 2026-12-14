@@ -1,22 +1,22 @@
 {
- "updated": "14/12/2026, 3:37:44 pm",
+ "updated": "14/12/2026, 4:14:36 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,805",
-   "raw": 109805,
+   "v": "₹1,09,539",
+   "raw": 109539,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,581",
-   "raw": 100581,
+   "v": "₹1,00,338",
+   "raw": 100338,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,446",
-   "raw": 127446,
+   "v": "₹1,26,692",
+   "raw": 126692,
    "cat": "bullion"
   },
   {
@@ -41,29 +41,29 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,38,541",
+   "v": "₹43,41,103",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "84,605.19",
+   "v": "84,602.55",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,885.85",
+   "v": "25,931.5",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$78.24",
+   "v": "$78.27",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 149,
@@ -71,7 +71,7 @@
   },
   {
    "city": "मुंबई",
-   "temp": 29,
+   "temp": 28,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 92,
@@ -87,7 +87,7 @@
   },
   {
    "city": "पटना",
-   "temp": 20,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 171,
@@ -103,7 +103,7 @@
   },
   {
    "city": "भोपाल",
-   "temp": 23,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 91,
@@ -112,10 +112,10 @@
  ],
  "cricket": [
   "Karnataka 181/3 * v Tripura 292/9",
-  "Uttar Pradesh 273/9 v Bengal 153/2 *",
-  "Tamil Nadu 422/6 v Bihar 160/1 *",
-  "Haryana 131/2 * v Hyderabad (India) 283/10",
-  "Jammu &amp; Kashmir 187/2 * v Gujarat 414/6",
-  "Services 137/2 * v Mumbai 387/8"
+  "Uttar Pradesh 273/9 v Bengal 189/4 *",
+  "Tamil Nadu 422/6 v Bihar 228/3 *",
+  "Haryana 191/2 * v Hyderabad (India) 283/10",
+  "Jammu &amp; Kashmir 244/6 * v Gujarat 414/6",
+  "Services 225/3 * v Mumbai 387/8"
  ]
 }
