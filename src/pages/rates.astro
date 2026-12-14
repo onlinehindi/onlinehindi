@@ -4,6 +4,7 @@ import r from '../data/rates.json';
 
 const items = Array.isArray(r.items) ? r.items : [];
 const weather = Array.isArray(r.weather) ? r.weather : [];
+const cricket = Array.isArray(r.cricket) ? r.cricket : [];
 const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
 ---
 <Base title="आज के ताज़ा भाव – सोना, चांदी, शेयर बाजार और मौसम" desc="आज का सोना 24K व 22K भाव, चांदी की कीमत, USD/EUR/AED रेट, सेंसेक्स, निफ्टी 50, बिटकॉइन और भारत के प्रमुख शहरों का मौसम।">
@@ -61,7 +62,7 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
   </section>
 )}
 
-<div id="weather" class="sh" style="margin-top:26px"><h2>🌤️ भारत के प्रमुख शहरों का मौसम</h2></div>
+<div id="weather" class="sh" style="margin-top:26px"><h2>🌤️ भारत के प्रमुख शहरों का मौसम व वायु गुणवत्ता (AQI)</h2></div>
 {weather.length === 0 ? (
   <p class="empty">मौसम डेटा जल्द अपडेट होगा।</p>
 ) : (
@@ -70,9 +71,22 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
       <div class="card" style="padding:16px;flex-direction:row;justify-content:space-between;align-items:center">
         <div>
           <strong style="font-size:18px">{w.city}</strong>
-          <div style="font-size:13.5px;color:var(--mut)">{w.label}</div>
+          <div style="font-size:13.5px;color:var(--mut)">{w.label}{w.aqi !== null ? ` · AQI ${w.aqi} (${w.aqiText})` : ''}</div>
         </div>
         <div style="font-size:24px;font-weight:800;color:var(--ac)">{w.icon} {w.temp}°C</div>
+      </div>
+    ))}
+  </div>
+)}
+
+<div id="cricket" class="sh" style="margin-top:26px"><h2>🏏 लाइव / ताज़ा क्रिकेट स्कोर</h2></div>
+{cricket.length === 0 ? (
+  <p class="empty">अभी कोई सक्रिय मैच डेटा उपलब्ध नहीं है।</p>
+) : (
+  <div class="grid">
+    {cricket.map(m => (
+      <div class="card" style="padding:16px">
+        <strong style="font-size:15.5px;line-height:1.5">🏏 {m}</strong>
       </div>
     ))}
   </div>

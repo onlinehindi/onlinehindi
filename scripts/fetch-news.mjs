@@ -3,6 +3,7 @@ import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
 
 const AI = process.env.GEMINI_KEY;
+const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
 const PER_CAT = 3;
 const BACKFILL_MAX = 6;
@@ -106,26 +107,48 @@ function parseGeminiJson(txt) {
 }
 
 async function gemini(prompt, minWords = 150) {
-  for (const m of MODELS) {
+  if (AI) {
+    for (const m of MODELS) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${AI}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          }),
+          signal: AbortSignal.timeout(45000)
+        });
+        if (res.status === 429 || res.status >= 500) { await sleep(6000); continue; }
+        if (!res.ok) { console.log('gemini', m, 'status', res.status); continue; }
+        const r = await res.json();
+        const rawText = r?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) continue;
+        const j = parseGeminiJson(rawText);
+        if (j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= minWords) return j;
+        console.log('gemini', m, 'weak output words:', words(j?.body));
+      } catch (e) { console.log('gemini', m, 'error', e.message); }
+    }
+  }
+  // Optional zero-interference Groq free fallback if GROQ_KEY secret is configured
+  if (GROQ) {
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${AI}`, {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ}` },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
+          model: 'llama-3.3-70b-versatile',
+          response_format: { type: 'json_object' },
+          messages: [{ role: 'user', content: prompt }]
         }),
         signal: AbortSignal.timeout(45000)
       });
-      if (res.status === 429 || res.status >= 500) { await sleep(6000); continue; }
-      if (!res.ok) { console.log('gemini', m, 'status', res.status); continue; }
-      const r = await res.json();
-      const rawText = r?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) continue;
-      const j = parseGeminiJson(rawText);
-      if (j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= minWords) return j;
-      console.log('gemini', m, 'weak output words:', words(j?.body));
-    } catch (e) { console.log('gemini', m, 'error', e.message); }
+      if (res.ok) {
+        const r = await res.json();
+        const j = parseGeminiJson(r?.choices?.[0]?.message?.content);
+        if (j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= minWords) return j;
+      }
+    } catch (e) { console.log('groq error', e.message); }
   }
   return null;
 }
@@ -249,7 +272,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const rk = norm(a.title), i = id(a.url || a.title);
     if (!a.title || seenId.has(i) || seenR.has(rk) || seenT.has(rk) || hidden.has(i)) continue;
 
-    if (!AI) continue; // Do not publish raw unrewritten scrapes without Gemini
+    if (AI || GROQ) { /* ok */ } else continue; // Do not publish raw unrewritten scrapes without AI
     const contextText = await extractArticleText(a.url, a.desc);
     await sleep(4200);
     const r = await rewrite(a, c, contextText);
@@ -279,7 +302,7 @@ const upgradedOld = [];
 for (const item of old) {
   const needsBody = !item.body || words(item.body) < 100;
   const needsImg = item.img && item.img.includes('pollinations.ai');
-  if (AI && !stop && backfilled < BACKFILL_MAX && Date.now() < DEADLINE && aiFails < 4 && (needsBody || needsImg)) {
+  if ((AI || GROQ) && !stop && backfilled < BACKFILL_MAX && Date.now() < DEADLINE && aiFails < 4 && (needsBody || needsImg)) {
     if (needsBody) {
       await sleep(4200);
       const r = await backfillPrompt(item, catLabel[item.cat] || item.cat);
@@ -317,4 +340,5 @@ const out = [...fresh, ...upgradedOld]
   .slice(0, 300);
 
 fs.writeFileSync(file, JSON.stringify(out, null, 1));
+try { fs.writeFileSync('.fresh.json', JSON.stringify(fresh.map(x => x.slug))); } catch {}
 console.log('saved', out.length, 'new', fresh.length, 'backfilled', backfilled);

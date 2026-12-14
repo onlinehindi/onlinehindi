@@ -8,9 +8,6 @@ import { catCover } from '../lib/normalize.js';
 import { CATS, fmtIST } from '../cats.js';
 
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
-const clab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
-const idx = items.map(n => ({ t: n.title, s: n.summary || '', u: newsPath(n), c: lab[n.cat] || '', g: (n.tags || []).join(' ') }));
-const J = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const site = Astro.site.href;
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'WebSite', name: 'OnlineHindi', url: site, inLanguage: 'hi',
@@ -18,54 +15,50 @@ const jsonld = [{
 }];
 
 const lead = items[0];
-const topSide = items.slice(1, 5);
-const feedItems = items.slice(5, 35);
-const spotlightCats = ['Desh', 'Duniya', 'Sarkari', 'Tech', 'Business', 'Manoranjan', 'Khel']
-  .map(k => ({ c: CATS.find(x => x.k === k), list: items.filter(n => n.cat === k).slice(0, 3) }))
-  .filter(x => x.c && x.list.length >= 2);
+const topSide = items.slice(1, 6);
+const feedItems = items.slice(6, 24);
+const storyItems = items.slice(0, 7);
+const digestItems = items.slice(0, 10);
+const tabCats = CATS.filter(c => c.k !== 'Latest')
+  .map(c => ({ c, list: items.filter(n => n.cat === c.k).slice(0, 6) }))
+  .filter(x => x.list.length > 0);
 ---
 <Base jsonld={jsonld}>
-<div class="qbar">
-  <a class="qpill rf" href="/rashifal/">🔮 आज का राशिफल & सुविचार</a>
-  <a class="qpill" href="/rates/">💹 सोना-चांदी & बाज़ार भाव</a>
-  <a class="qpill" href="/rates/#weather">🌤️ मौसम अपडेट</a>
-  <a class="qpill" href="/category/sarkari-yojana-jobs/">📋 सरकारी योजना & जॉब्स</a>
-  <a class="qpill" href="/archive/">📰 सभी खबरें ({items.length})</a>
-</div>
-
 <div class="wrap">
 <div>
-  <input id="q" type="search" placeholder="🔍 कोई भी खबर, विषय या श्रेणी खोजें…" autocomplete="off" aria-label="खबर खोजें">
-  <div id="sr" hidden></div>
-
   {items.length === 0 && <p class="empty">खबरें जल्द आएंगी। GitHub → Actions → fetch-news चलाएं।</p>}
 
-  <div class="sh"><h1>🔥 ताज़ा खबर – देश-दुनिया की हिंदी खबरें</h1><span class="sm">{items.length} खबरें</span></div>
+  <div class="sh" style="margin-top:6px">
+    <h1>प्रमुख खबरें</h1>
+    {digestItems.length > 0 && <button id="fbtn" class="ibtn" type="button" style="height:34px;font-size:13px">⚡ 1-मिनट बुलेटिन</button>}
+  </div>
 
   {lead && (
-    <section class="hero-sec" aria-label="प्रमुख खबरें">
+    <section class="hero-sec" aria-label="मुख्य खबर">
       <article class="card">
         <div class="im">
           <img src={coverImg(lead, 800, 450)} alt={lead.title} loading="eager" decoding="async" width="800" height="450" onerror={`this.onerror=null;this.src='${catCover(lead.cat)}'`}>
-          <span class="chip">{clab[lead.cat] || ''}</span>
-          <span class="rbadge">📖 {lead.readTime || 1} मिनट</span>
+          <span class="chip">{lab[lead.cat] || ''}</span>
         </div>
         <div class="bd">
-          <h2 style="font-size:22px;line-height:1.38"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
-          {lead.summary && <p style="-webkit-line-clamp:4;font-size:15px">{lead.summary}</p>}
-          <div class="ft"><time datetime={lead.date}>🕒 {fmtIST(lead.date)}</time><Share title={lead.title} path={newsPath(lead)} /></div>
+          <h2 style="font-size:22px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
+          {lead.summary && <p style="-webkit-line-clamp:3;font-size:15px">{lead.summary}</p>}
+          <div class="ft">
+            <time datetime={lead.date} data-rel="1">{fmtIST(lead.date)}</time>
+            <Share title={lead.title} path={newsPath(lead)} />
+          </div>
         </div>
       </article>
 
       {topSide.length > 0 && (
         <div class="hero-side">
-          <h3>⚡ बड़ी सुर्खियाँ</h3>
+          <h3><span>बड़ी सुर्खियाँ</span><a href="/archive/" class="more-lnk">सभी ({items.length})</a></h3>
           {topSide.map((n, i) => (
             <div class="hitem">
               <span class="hnum">{i + 1}</span>
               <div>
                 <a href={newsPath(n)}>{n.title}</a>
-                <small>{clab[n.cat] || ''} · {fmtIST(n.date)}</small>
+                <small>{lab[n.cat] || ''} · <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time></small>
               </div>
             </div>
           ))}
@@ -74,52 +67,92 @@ const spotlightCats = ['Desh', 'Duniya', 'Sarkari', 'Tech', 'Business', 'Manoran
     </section>
   )}
 
-  {feedItems.length > 0 && (
-    <>
-      <Cards items={feedItems} hiddenAfter={12} />
-      {feedItems.length > 12 && <button id="moreBtn" class="btn-more" type="button">और ताज़ा खबरें देखें ↓</button>}
-    </>
+  {storyItems.length > 0 && (
+    <section aria-label="वेब स्टोरीज़">
+      <div class="sh"><h2>वेब स्टोरीज़</h2><a class="more-lnk" href="/stories/">सभी देखें →</a></div>
+      <div class="sstrip">
+        {storyItems.map(n => (
+          <a class="scard" href={`/stories/${n.slug}/`}>
+            <img src={coverImg(n, 320, 520)} alt={n.title} loading="lazy" onerror={`this.onerror=null;this.src='${catCover(n.cat)}'`}>
+            <div class="ov"></div>
+            <h4>{n.title}</h4>
+          </a>
+        ))}
+      </div>
+    </section>
   )}
 
-  {spotlightCats.map(({ c, list }) => (
-    <section aria-label={c.h}>
-      <div class="sh"><h2>{c.e} {c.h}</h2><a class="more-lnk" href={catPath(c)}>सभी देखें →</a></div>
-      <Cards items={list} showAds={false} />
+  {feedItems.length > 0 && (
+    <section aria-label="ताज़ा खबरें">
+      <div class="sh"><h2>ताज़ा खबरें</h2><a class="more-lnk" href="/archive/">आर्काइव →</a></div>
+      <Cards items={feedItems} hiddenAfter={9} />
+      {feedItems.length > 9 && <button id="moreBtn" class="btn-more" type="button">और ताज़ा खबरें देखें ↓</button>}
     </section>
-  ))}
+  )}
+
+  {tabCats.length > 0 && (
+    <section id="catExplorer" aria-label="श्रेणी के अनुसार खबरें">
+      <div class="sh"><h2>श्रेणी के अनुसार पढ़ें</h2><a id="catAllLnk" class="more-lnk" href={catPath(tabCats[0].c)}>सभी देखें →</a></div>
+      <div class="ctabs" role="tablist">
+        {tabCats.map(({ c }, idx) => (
+          <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} data-ck={c.k} data-cu={catPath(c)} role="tab">{c.h}</button>
+        ))}
+      </div>
+      {tabCats.map(({ c, list }, idx) => (
+        <div data-cp={c.k} hidden={idx !== 0}>
+          <Cards items={list} showAds={false} />
+        </div>
+      ))}
+    </section>
+  )}
 </div>
 <Rates />
 </div>
 
-<script is:inline type="application/json" id="sx" set:html={J(idx)}></script>
+{digestItems.length > 0 && (
+  <div id="fmodal" class="fmodal" hidden role="dialog" aria-modal="true" aria-label="1-मिनट फटाफट बुलेटिन">
+    <div class="fbox">
+      <div class="fhead">
+        <h3>⚡ 1-मिनट बुलेटिन (मुख्य खबरें)</h3>
+        <button id="fclose" class="ibtn" type="button" style="height:32px;padding:0 10px">✕</button>
+      </div>
+      <div class="flist">
+        {digestItems.map((n, i) => (
+          <div class="fcard">
+            <a href={newsPath(n)}>{i + 1}. {n.title}</a>
+            <p>{n.summary || n.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
 <script is:inline>
 (function(){
-  var q=document.getElementById('q'),box=document.getElementById('sr'),dj=document.getElementById('sx');
-  if(q&&box&&dj){
-    var D=[];try{D=JSON.parse(dj.textContent)}catch(e){}
-    function nm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu,' ').replace(/\s+/g,' ').trim()}
-    D.forEach(function(d){d.n=nm(d.t+' '+d.s+' '+d.c+' '+d.g)});
-    var t;
-    function run(){
-      var v=nm(q.value);box.textContent='';
-      if(!v){box.hidden=true;return}
-      var w=v.split(' '),r=D.filter(function(d){return w.every(function(x){return d.n.indexOf(x)>-1})}).slice(0,25);
-      box.hidden=false;
-      if(!r.length){var p=document.createElement('p');p.textContent='कोई खबर नहीं मिली';box.appendChild(p);return}
-      r.forEach(function(d){var a=document.createElement('a');a.href=d.u;a.textContent=d.t+(d.c?'  ·  '+d.c:'');box.appendChild(a)})
-    }
-    q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,150)});
-    var m=location.search.match(/[?&]q=([^&]*)/);
-    if(m){try{q.value=decodeURIComponent(m[1].replace(/\+/g,' '));run()}catch(e){}}
-    if(location.search.indexOf('focus=search')>-1){q.focus()}
-  }
   var mb=document.getElementById('moreBtn');
   if(mb){
     mb.onclick=function(){
       var hid=[].slice.call(document.querySelectorAll('[data-card-item][hidden]'));
-      hid.slice(0,12).forEach(function(el){el.hidden=false});
-      if(hid.length<=12){mb.textContent='सभी खबरें आर्काइव में देखें →';mb.onclick=function(){location.href='/archive/'}}
-    }
+      hid.slice(0,9).forEach(function(el){el.hidden=false});
+      if(hid.length<=9){mb.textContent='सभी खबरें आर्काइव में देखें →';mb.onclick=function(){location.href='/archive/'}}
+    };
+  }
+  var ce=document.getElementById('catExplorer'),cal=document.getElementById('catAllLnk');
+  if(ce){
+    ce.addEventListener('click',function(e){
+      var b=e.target.closest('[data-ck]');if(!b)return;
+      var k=b.getAttribute('data-ck');
+      if(cal)cal.href=b.getAttribute('data-cu')||'/';
+      ce.querySelectorAll('[data-ck]').forEach(function(x){x.classList.toggle('on',x===b)});
+      ce.querySelectorAll('[data-cp]').forEach(function(p){p.hidden=p.getAttribute('data-cp')!==k});
+    });
+  }
+  var fb=document.getElementById('fbtn'),fm=document.getElementById('fmodal'),fc=document.getElementById('fclose');
+  if(fb&&fm&&fc){
+    fb.onclick=function(){fm.hidden=false};
+    fc.onclick=function(){fm.hidden=true};
+    fm.onclick=function(e){if(e.target===fm)fm.hidden=true};
   }
 })();
 </script>

@@ -81,6 +81,7 @@ const jsonld = [
         <button type="button" id="fm" title="अक्षर छोटे करें">अ-</button>
         <button type="button" id="fp" title="अक्षर बड़े करें">अ+</button>
       </div>
+      <button class="lt" id="sv" type="button" data-slug={n.slug} data-title={n.title} data-cat={`${c.e} ${c.h}`} data-url={newsPath(n)}>🔖 सेव करें</button>
       <button class="lt" id="lt" type="button" aria-label="खबर सुनें">🔊 खबर सुनें</button>
     </div>
   </div>
@@ -130,6 +131,20 @@ const jsonld = [
   var fm=document.getElementById('fm'),fp=document.getElementById('fp');
   if(fm)fm.onclick=function(){fs=Math.max(14,fs-1);applyFs()};
   if(fp)fp.onclick=function(){fs=Math.min(23,fs+1);applyFs()};
+
+  // Bookmark / Save for later
+  var sv=document.getElementById('sv');
+  if(sv){
+    function getSv(){try{return JSON.parse(localStorage.ohSaved||'[]')}catch(e){return[]}}
+    function paintSv(){var on=getSv().some(function(i){return i.s===sv.dataset.slug});sv.classList.toggle('on',on);sv.textContent=on?'✅ सेव्ड':'🔖 सेव करें'}
+    paintSv();
+    sv.onclick=function(){
+      var arr=getSv(),s=sv.dataset.slug,idx=arr.findIndex(function(i){return i.s===s});
+      if(idx>-1)arr.splice(idx,1);else arr.unshift({s:s,t:sv.dataset.title,c:sv.dataset.cat,u:sv.dataset.url});
+      try{localStorage.ohSaved=JSON.stringify(arr.slice(0,50))}catch(e){}
+      paintSv();
+    };
+  }
 
   // Text-to-speech reader
   var b=document.getElementById('lt'),x=document.getElementById('tx');

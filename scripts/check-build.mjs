@@ -7,7 +7,7 @@ const sm = rd('dist/sitemap.xml'); if (!sm || !sm.includes('<urlset')) fail('dis
 const rs = rd('dist/rss.xml'); if (!rs || !rs.includes('<rss')) fail('dist/rss.xml missing/invalid');
 const robots = rd('dist/robots.txt') || ''; if (!/Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/.test(robots)) fail('robots.txt me sitemap declared nahi');
 
-for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png', 'placeholder.svg', 'manifest.webmanifest', 'rates/index.html', 'archive/index.html', 'rashifal/index.html']) {
+for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png', 'placeholder.svg', 'manifest.webmanifest', 'rates/index.html', 'archive/index.html', 'rashifal/index.html', 'quiz/index.html', 'stories/index.html', 'saved/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt']) {
   if (!fs.existsSync('dist/' + f)) fail('dist/' + f + ' missing');
 }
 

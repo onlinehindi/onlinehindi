@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import d from '../data/rashifal.json';
+
+const quiz = Array.isArray(d.quiz) ? d.quiz : [];
+const history = Array.isArray(d.history) ? d.history : [];
+---
+<Base title="आज का GK क्विज़ और इतिहास" desc="रोज़ के 5 हिंदी सामान्य ज्ञान (GK) क्विज़ प्रश्न और आज के दिन का इतिहास – OnlineHindi पर।">
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>GK क्विज़ & इतिहास</span></nav>
+
+<div class="sh"><h1>🧠 आज का हिंदी GK क्विज़</h1><span class="sm">📅 {d.date || 'आज'}</span></div>
+{quiz.length === 0 ? (
+  <p class="empty">आज का क्विज़ जल्द अपडेट होगा।</p>
+) : (
+  <div id="qwrap" style="display:grid;gap:14px;max-width:860px">
+    {quiz.map((q, qi) => (
+      <div class="card" style="padding:16px" data-qi={qi} data-ans={q.ans}>
+        <h2 style="font-size:17.5px;margin:0 0 12px">Q{qi + 1}. {q.q}</h2>
+        <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+          {(q.opts || []).map((opt, oi) => (
+            <button type="button" class="ibtn" data-oi={oi} style="justify-content:flex-start;height:auto;padding:10px 14px;border-radius:12px;text-align:left">
+              {opt}
+            </button>
+          ))}
+        </div>
+        <p class="qexp" hidden style="margin:10px 0 0;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--bg)">
+          💡 {q.exp}
+        </p>
+      </div>
+    ))}
+    <div id="qscore" class="hlbox" style="margin-top:4px">
+      <h2>🏆 आपका स्कोर: <span id="sc">0</span> / {quiz.length}</h2>
+    </div>
+  </div>
+)}
+
+<div class="sh" style="margin-top:28px"><h2>📜 आज का इतिहास (On This Day)</h2><span class="sm">Wikipedia</span></div>
+{history.length === 0 ? (
+  <p class="empty">ऐतिहासिक जानकारी अगले डेली अपडेट में दिखेगी।</p>
+) : (
+  <div class="grid">
+    {history.map(h => (
+      <article class="card" style="padding:16px">
+        <span style="color:var(--ac);font-weight:800;font-size:18px">📅 {h.year}</span>
+        <p style="-webkit-line-clamp:unset;color:var(--fg);margin:8px 0 0">{h.event}</p>
+      </article>
+    ))}
+  </div>
+)}
+
+<script is:inline>
+(function(){
+  var w=document.getElementById('qwrap'),sc=document.getElementById('sc');
+  if(!w||!sc)return;
+  var score=0;
+  w.onclick=function(e){
+    var b=e.target.closest('[data-oi]');if(!b)return;
+    var card=b.closest('[data-qi]');if(!card||card.dataset.done)return;
+    card.dataset.done='1';
+    var ans=parseInt(card.dataset.ans,10),pick=parseInt(b.dataset.oi,10);
+    [].slice.call(card.querySelectorAll('[data-oi]')).forEach(function(btn,i){
+      btn.disabled=true;
+      if(i===ans){btn.style.background='#16a34a';btn.style.color='#fff';btn.style.borderColor='#16a34a'}
+      else if(i===pick){btn.style.background='#dc2626';btn.style.color='#fff';btn.style.borderColor='#dc2626'}
+    });
+    if(pick===ans){score++;sc.textContent=score}
+    var exp=card.querySelector('.qexp');if(exp)exp.hidden=false;
+  };
+})();
+</script>
+</Base>

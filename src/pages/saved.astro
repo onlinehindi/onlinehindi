@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="सेव की गई खबरें – बाद में पढ़ें" desc="आपकी सेव की गई पसंदीदा हिंदी खबरें।">
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>सेव की गई खबरें</span></nav>
+<div class="sh"><h1>🔖 सेव की गई खबरें</h1><button id="clr" class="more-lnk" type="button" style="border:0;cursor:pointer">सभी हटाएं</button></div>
+<div id="svList" class="grid"></div>
+<p id="svEmpty" class="empty" hidden>अभी कोई खबर सेव नहीं की गई है। किसी भी खबर पर <b>🔖 सेव करें</b> दबाएं।</p>
+<script is:inline>
+(function(){
+  var box=document.getElementById('svList'),emp=document.getElementById('svEmpty'),clr=document.getElementById('clr');
+  function load(){try{return JSON.parse(localStorage.ohSaved||'[]')}catch(e){return[]}}
+  function render(){
+    var arr=load();box.textContent='';
+    if(!arr.length){emp.hidden=false;clr.hidden=true;return}
+    emp.hidden=true;clr.hidden=false;
+    arr.forEach(function(x){
+      var c=document.createElement('article');c.className='card';c.style.padding='16px';
+      var h=document.createElement('h2');h.style.fontSize='17.5px';h.style.margin='0 0 8px';
+      var a=document.createElement('a');a.className='cl';a.href=x.u;a.textContent=x.t;
+      var s=document.createElement('small');s.style.color='var(--mut)';s.textContent=x.c||'';
+      h.appendChild(a);c.appendChild(s);c.appendChild(h);box.appendChild(c);
+    });
+  }
+  clr.onclick=function(){try{localStorage.removeItem('ohSaved')}catch(e){}render()};
+  render();
+})();
+</script>
+</Base>

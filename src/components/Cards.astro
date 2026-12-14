@@ -3,10 +3,9 @@ import { CATS, fmtIST } from '../cats.js';
 import { newsPath, coverImg } from '../lib/news.js';
 import { catCover } from '../lib/normalize.js';
 import Ad from './Ad.astro';
-import Share from './Share.astro';
 
 const { items, showAds = true, hiddenAfter = 999 } = Astro.props;
-const lab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
+const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
 ---
 <div class="grid">
 {items.map((n, i) => {
@@ -18,14 +17,13 @@ const lab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
       <div class="im">
         <img src={src} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror={`this.onerror=null;this.src='${fb}'`}>
         <span class="chip">{lab[n.cat] || ''}</span>
-        <span class="rbadge">📖 {n.readTime || 1} मिनट</span>
       </div>
       <div class="bd">
         <h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>
         {n.summary && <p>{n.summary}</p>}
         <div class="ft">
-          <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
-          <Share title={n.title} path={newsPath(n)} />
+          <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time>
+          <span>{n.readTime || 1} मिनट पढ़ें</span>
         </div>
       </div>
     </article>

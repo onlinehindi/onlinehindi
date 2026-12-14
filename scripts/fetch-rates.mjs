@@ -1,4 +1,4 @@
-// Free, no-key APIs: open.er-api.com (FX), api.gold-api.com (Gold/Silver/BTC), Yahoo Finance (Sensex/Nifty/Crude), Open-Meteo (India Weather)
+// Free, no-key APIs: open.er-api.com (FX), api.gold-api.com (Gold/Silver/BTC), Yahoo Finance (Sensex/Nifty/Crude), Open-Meteo (Weather + AQI), Cricinfo RSS (Cricket Scores)
 import fs from 'fs';
 
 const j = async u => {
@@ -39,7 +39,7 @@ for (const [s, n, p] of [['^BSESN', '📈 सेंसेक्स', ''], ['^NSE
   if (p0) items.push({ n, v: p + p0.toLocaleString('en-IN', { maximumFractionDigits: 2 }), cat: 'market' });
 }
 
-// Live Weather for 6 major Indian cities via Open-Meteo (free, no key)
+// Live Weather + AQI for 6 major Indian cities via Open-Meteo (100% free, no key)
 const CITIES = [
   ['दिल्ली', 28.6139, 77.2090],
   ['मुंबई', 19.0760, 72.8777],
@@ -48,29 +48,59 @@ const CITIES = [
   ['जयपुर', 26.9124, 75.7873],
   ['भोपाल', 23.2599, 77.4126]
 ];
+const lats = CITIES.map(c => c[1]).join(',');
+const lons = CITIES.map(c => c[2]).join(',');
 const WMO = c => c === 0 ? ['☀️', 'साफ़'] : c <= 3 ? ['⛅', 'हल्के बादल'] : c <= 48 ? ['🌫️', 'कोहरा/धुंध'] : c <= 67 ? ['🌧️', 'बारिश'] : c <= 82 ? ['🌦️', 'बौछारें'] : ['⛈️', 'आंधी/गरज'];
+const aqiLabel = a => a <= 50 ? 'अच्छा' : a <= 100 ? 'संतोषजनक' : a <= 150 ? 'मध्यम' : a <= 200 ? 'खराब' : 'बेहद खराब';
+
+const [wRes, aqRes] = await Promise.all([
+  j(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code`),
+  j(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&current=us_aqi,pm2_5`)
+]);
+
 const weather = [];
-const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${CITIES.map(c => c[1]).join(',')}&longitude=${CITIES.map(c => c[2]).join(',')}&current=temperature_2m,weather_code`;
-const wRes = await j(wUrl);
 if (Array.isArray(wRes)) {
   wRes.forEach((w, idx) => {
     const temp = w?.current?.temperature_2m;
     const code = w?.current?.weather_code ?? 0;
+    const aqi = aqRes?.[idx]?.current?.us_aqi;
     if (typeof temp === 'number') {
       const [icon, label] = WMO(code);
-      weather.push({ city: CITIES[idx][0], temp: Math.round(temp), icon, label });
+      weather.push({
+        city: CITIES[idx][0],
+        temp: Math.round(temp),
+        icon,
+        label,
+        aqi: typeof aqi === 'number' ? Math.round(aqi) : null,
+        aqiText: typeof aqi === 'number' ? aqiLabel(aqi) : ''
+      });
     }
   });
 }
 
+// Live Cricket Scores via free no-key Cricinfo RSS
+const cricket = [];
+try {
+  const rss = await (await fetch('https://static.cricinfo.com/rss/livescores.xml', { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(10000) })).text();
+  const matches = [...rss.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)]
+    .map(m => m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/\s+/g, ' ').trim())
+    .filter(t => t && !/cricinfo/i.test(t));
+  // Prioritize India / IPL / major international or Indian domestic matches
+  const sorted = [
+    ...matches.filter(t => /\b(India|IND|Mumbai|Delhi|Chennai|Bengaluru|Kolkata|Rajasthan|Hyderabad|Punjab|Gujarat|Lucknow|Uttar Pradesh|Bihar|Maharashtra|Karnataka|Bengal)\b/i.test(t)),
+    ...matches.filter(t => !/\b(India|IND|Mumbai|Delhi|Chennai|Bengaluru|Kolkata|Rajasthan|Hyderabad|Punjab|Gujarat|Lucknow|Uttar Pradesh|Bihar|Maharashtra|Karnataka|Bengal)\b/i.test(t))
+  ];
+  for (const s of sorted.slice(0, 6)) cricket.push(s);
+} catch {}
+
 const updated = new Date().toLocaleString('hi-IN', { timeZone: 'Asia/Kolkata' });
-if (items.length) {
-  let prev = {};
-  try { prev = JSON.parse(fs.readFileSync('src/data/rates.json', 'utf8')); } catch {}
-  fs.writeFileSync('src/data/rates.json', JSON.stringify({
-    updated,
-    items,
-    weather: weather.length ? weather : (prev.weather || [])
-  }, null, 1));
-}
-console.log('rates', items.length, 'weather', weather.length);
+let prev = {};
+try { prev = JSON.parse(fs.readFileSync('src/data/rates.json', 'utf8')); } catch {}
+fs.writeFileSync('src/data/rates.json', JSON.stringify({
+  updated,
+  items: items.length ? items : (prev.items || []),
+  weather: weather.length ? weather : (prev.weather || []),
+  cricket: cricket.length ? cricket : (prev.cricket || [])
+}, null, 1));
+
+console.log('rates', items.length, 'weather', weather.length, 'cricket', cricket.length);

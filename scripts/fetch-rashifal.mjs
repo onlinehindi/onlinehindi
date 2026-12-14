@@ -1,27 +1,50 @@
-// Daily rashifal + Panchang via Gemini (1 request/day). Runs inside the same workflow; skips if today's rich data already saved.
+// Daily Rashifal + Panchang + On This Day History (Wikipedia) + 5 Hindi GK Quiz questions (1 Gemini request/day).
 import fs from 'fs';
 
 const K = process.env.GEMINI_KEY;
 const f = 'src/data/rashifal.json';
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-let old = { date: '', items: [], panchang: null };
+let old = { date: '', items: [], panchang: null, history: [], quiz: [] };
 try { old = JSON.parse(fs.readFileSync(f, 'utf8')); } catch {}
-if (!K || (old.date === today && old.items?.length === 12 && old.panchang)) {
+if (!K || (old.date === today && old.items?.length === 12 && old.panchang && old.quiz?.length >= 3)) {
   console.log('rashifal skip');
   process.exit(0);
 }
+
+// Fetch free no-key Wikipedia "On This Day" events for today's date
+let wikiEvents = [];
+try {
+  const [, mm, dd] = today.split('-');
+  const w = await (await fetch(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/${mm}/${dd}`, {
+    headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' },
+    signal: AbortSignal.timeout(10000)
+  })).json();
+  wikiEvents = (w?.selected || []).slice(0, 6).map(e => `${e.year}: ${e.text}`);
+} catch {}
 
 const R = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुंभ', 'मीन'];
 const MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
 
 const prompt = `आज की तारीख ${today} है।
-1) इन 12 राशियों (${R.join(', ')}) का आज का सकारात्मक दैनिक राशिफल सरल हिंदी में लिखो (सिर्फ मनोरंजन के लिए)। हर राशि के लिए सामान्य राशिफल (35-45 शब्द), करियर, प्रेम/परिवार, स्वास्थ्य, शुभ रंग, शुभ अंक दो। स्वास्थ्य, मृत्यु, निवेश या कानूनी पक्की भविष्यवाणी मत करो।
-2) आज का सरल सुविचार और भारतीय दिन/महीने की सामान्य जानकारी दो।
+1) इन 12 राशियों (${R.join(', ')}) का सकारात्मक दैनिक राशिफल सरल हिंदी में लिखो (सिर्फ मनोरंजन के लिए)। हर राशि: सामान्य (35-45 शब्द), करियर, प्रेम/परिवार, स्वास्थ्य, शुभ रंग, शुभ अंक। स्वास्थ्य/मृत्यु/निवेश की पक्की भविष्यवाणी मत करो।
+2) आज का पंचांग/दिन और एक प्रेरक सुविचार लिखो।
+3) नीचे दी गई ऐतिहासिक घटनाओं में से 3 प्रमुख घटनाएं सरल हिंदी में "history" में लिखो (साल सहित)।
+4) भारत और विश्व से जुड़े 5 रोचक सामान्य ज्ञान (GK) बहुविकल्पीय प्रश्न सरल हिंदी में बनाओ।
+
+ऐतिहासिक तथ्य (${today}):
+${wikiEvents.join('\n') || 'आज का सामान्य इतिहास'}
+
 सिर्फ JSON object दो:
 {
   "panchang": { "din": "...", "suvichar": "...", "tips": "..." },
   "items": [
     { "rashi": "मेष", "text": "...", "career": "...", "love": "...", "health": "...", "color": "...", "number": "..." }
+  ],
+  "history": [
+    { "year": "19XX", "event": "..." }
+  ],
+  "quiz": [
+    { "q": "...", "opts": ["क", "ख", "ग", "घ"], "ans": 0, "exp": "..." }
   ]
 }`;
 
@@ -42,8 +65,14 @@ for (const m of MODELS) {
     const cleaned = raw.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
     const j = JSON.parse(cleaned);
     if (j && Array.isArray(j.items) && j.items.length === 12) {
-      fs.writeFileSync(f, JSON.stringify({ date: today, panchang: j.panchang || null, items: j.items }, null, 1));
-      console.log('rashifal saved via', m);
+      fs.writeFileSync(f, JSON.stringify({
+        date: today,
+        panchang: j.panchang || null,
+        items: j.items,
+        history: Array.isArray(j.history) ? j.history.slice(0, 4) : [],
+        quiz: Array.isArray(j.quiz) ? j.quiz.slice(0, 5) : []
+      }, null, 1));
+      console.log('rashifal+quiz+history saved via', m);
       process.exit(0);
     }
   } catch (e) { console.error('rashifal', m, e.message); }
