@@ -1,14 +1,35 @@
 ---
 import { CATS, fmtIST } from '../cats.js';
-import { newsPath, imgSized } from '../lib/news.js';
+import { newsPath, coverImg } from '../lib/news.js';
+import { catCover } from '../lib/normalize.js';
 import Ad from './Ad.astro';
 import Share from './Share.astro';
-const { items, hero = false } = Astro.props;
+
+const { items, showAds = true, hiddenAfter = 999 } = Astro.props;
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
 ---
-<div class={hero ? 'grid hero' : 'grid'}>{items.map((n, i) => (<>
-<article class="card" id={n.slug}>
-<div class="im"><img src={imgSized(n.img, 600, 340) || '/placeholder.svg'} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror="this.onerror=null;this.src='/placeholder.svg'"><span class="chip">{lab[n.cat] || ''}</span></div>
-<div class="bd"><h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>{n.summary && <p>{n.summary}</p>}
-<div class="ft"><time datetime={n.date}>🕒 {fmtIST(n.date)}</time><Share title={n.title} path={newsPath(n)} /></div></div></article>
-{(i + 1) % 6 === 0 && <Ad slot="feed" />}</>))}</div>
+<div class="grid">
+{items.map((n, i) => {
+  const fb = catCover(n.cat);
+  const src = coverImg(n, 600, 340);
+  const isHidden = i >= hiddenAfter;
+  return (<>
+    <article class="card" id={n.slug} hidden={isHidden} data-card-item>
+      <div class="im">
+        <img src={src} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror={`this.onerror=null;this.src='${fb}'`}>
+        <span class="chip">{lab[n.cat] || ''}</span>
+        <span class="rbadge">📖 {n.readTime || 1} मिनट</span>
+      </div>
+      <div class="bd">
+        <h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>
+        {n.summary && <p>{n.summary}</p>}
+        <div class="ft">
+          <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
+          <Share title={n.title} path={newsPath(n)} />
+        </div>
+      </div>
+    </article>
+    {showAds && (i + 1) % 6 === 0 && !isHidden && <Ad slot="feed" />}
+  </>);
+})}
+</div>

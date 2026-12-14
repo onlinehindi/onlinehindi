@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import r from '../data/rates.json';
+
+const items = Array.isArray(r.items) ? r.items : [];
+const weather = Array.isArray(r.weather) ? r.weather : [];
+const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
+---
+<Base title="आज के ताज़ा भाव – सोना, चांदी, शेयर बाजार और मौसम" desc="आज का सोना 24K व 22K भाव, चांदी की कीमत, USD/EUR/AED रेट, सेंसेक्स, निफ्टी 50, बिटकॉइन और भारत के प्रमुख शहरों का मौसम।">
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>बाज़ार भाव & मौसम</span></nav>
+<div class="sh"><h1>💹 आज के ताज़ा बाज़ार भाव</h1><span class="sm">अपडेट: {r.updated || 'जल्द'}</span></div>
+
+{items.length === 0 ? (
+  <p class="empty">भाव जल्द अपडेट होंगे।</p>
+) : (
+  <div class="grid">
+    {items.map(i => (
+      <div class="card" style="padding:16px">
+        <span style="font-size:14px;color:var(--mut);font-weight:600">{i.n}</span>
+        <strong style="font-size:24px;color:var(--ac);margin-top:6px">{i.v}</strong>
+      </div>
+    ))}
+  </div>
+)}
+
+{g24 > 0 && (
+  <section class="stat" style="max-width:100%;margin-top:22px">
+    <h2>🧮 सोना कीमत कैलकुलेटर (अनुमानित)</h2>
+    <p style="font-size:14px;color:var(--mut);margin-top:0">ग्राम और कैरेट चुनकर आज के अनुमानित दाम जानें (GST व मेकिंग चार्ज अलग होंगे):</p>
+    <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end">
+      <div>
+        <label for="gw" style="display:block;font-size:13px;font-weight:700;margin-bottom:4px">वज़न (ग्राम में)</label>
+        <input id="gw" type="number" min="1" max="1000" value="10" style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--br);background:var(--bg);color:var(--fg);font:inherit">
+      </div>
+      <div>
+        <label for="gk" style="display:block;font-size:13px;font-weight:700;margin-bottom:4px">शुद्धता (कैरेट)</label>
+        <select id="gk">
+          <option value="1">24 कैरेट (99.9%)</option>
+          <option value="0.916" selected>22 कैरेट (91.6% ज्वेलरी)</option>
+          <option value="0.75">18 कैरेट (75%)</option>
+        </select>
+      </div>
+      <div style="background:var(--bg);padding:12px 16px;border-radius:12px;border:1px solid var(--br)">
+        <small style="display:block;color:var(--mut);font-size:12px">अनुमानित कीमत</small>
+        <strong id="gout" style="font-size:22px;color:var(--ac)">₹{Math.round(g24 * 0.916).toLocaleString('en-IN')}</strong>
+      </div>
+    </div>
+    <script is:inline define:vars={{ g24 }}>
+    (function(){
+      var w=document.getElementById('gw'),k=document.getElementById('gk'),o=document.getElementById('gout');
+      if(!w||!k||!o)return;
+      function calc(){
+        var grams=Math.max(0,parseFloat(w.value)||0);
+        var purity=parseFloat(k.value)||1;
+        var price=Math.round((g24/10)*grams*purity);
+        o.textContent='₹'+price.toLocaleString('en-IN');
+      }
+      w.oninput=calc;k.onchange=calc;
+    })();
+    </script>
+  </section>
+)}
+
+<div id="weather" class="sh" style="margin-top:26px"><h2>🌤️ भारत के प्रमुख शहरों का मौसम</h2></div>
+{weather.length === 0 ? (
+  <p class="empty">मौसम डेटा जल्द अपडेट होगा।</p>
+) : (
+  <div class="grid">
+    {weather.map(w => (
+      <div class="card" style="padding:16px;flex-direction:row;justify-content:space-between;align-items:center">
+        <div>
+          <strong style="font-size:18px">{w.city}</strong>
+          <div style="font-size:13.5px;color:var(--mut)">{w.label}</div>
+        </div>
+        <div style="font-size:24px;font-weight:800;color:var(--ac)">{w.icon} {w.temp}°C</div>
+      </div>
+    ))}
+  </div>
+)}
+<p class="empty">नोट: सोना-चांदी के दाम अंतरराष्ट्रीय बाज़ार और USD-INR दर से निकाले गए अनुमान हैं; स्थानीय सर्राफा व GST दरें अलग हो सकती हैं।</p>
+</Base>

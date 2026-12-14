@@ -1,41 +1,155 @@
 ---
-import Base from '../../layouts/Base.astro'; import Cards from '../../components/Cards.astro'; import Share from '../../components/Share.astro'; import Ad from '../../components/Ad.astro';
-import { items, newsPath, catPath, imgSized } from '../../lib/news.js'; import { CATS, fmtIST } from '../../cats.js';
-export const getStaticPaths = () => items.map(n => ({ params: { slug: n.slug }, props: { n } }));
-const { n } = Astro.props;
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import Share from '../../components/Share.astro';
+import Ad from '../../components/Ad.astro';
+import { items, newsPath, catPath, coverImg } from '../../lib/news.js';
+import { catCover } from '../../lib/normalize.js';
+import { CATS, fmtIST } from '../../cats.js';
+
+export const getStaticPaths = () => items.map((n, i) => ({
+  params: { slug: n.slug },
+  props: { n, prev: items[i + 1] || null, next: items[i - 1] || null }
+}));
+
+const { n, prev, next } = Astro.props;
 const c = CATS.find(x => x.k === n.cat);
 const site = Astro.site;
 const pageUrl = new URL(newsPath(n), site).href;
-const ogImg = n.img ? imgSized(n.img, 1200, 630) : new URL('/og-image.png', site).href;
+const fbImg = catCover(n.cat);
+const artImg = coverImg(n, 900, 510);
+const ogImg = n.img ? coverImg(n, 1200, 630) : new URL('/og-image.png', site).href;
 const paras = (n.body || n.summary || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
-const rel = [...items.filter(x => x.cat === n.cat && x.slug !== n.slug), ...items.filter(x => x.cat !== n.cat && x.slug !== n.slug)].slice(0, 4);
+const isShort = !n.body || n.wc < 60;
+
+// Smart related stories: same category or overlapping tags first
+const nTags = new Set(n.tags || []);
+const rel = items
+  .filter(x => x.slug !== n.slug)
+  .sort((a, b) => {
+    const sa = (a.cat === n.cat ? 3 : 0) + (a.tags || []).filter(t => nTags.has(t)).length;
+    const sb = (b.cat === n.cat ? 3 : 0) + (b.tags || []).filter(t => nTags.has(t)).length;
+    return sb - sa || b.date.localeCompare(a.date);
+  })
+  .slice(0, 6);
+
 const jsonld = [
-  { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title.slice(0, 110), description: n.summary || n.title, image: [ogImg], datePublished: n.date, dateModified: n.date, inLanguage: 'hi',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl }, author: { '@type': 'Organization', name: 'OnlineHindi', url: site.href },
-    publisher: { '@type': 'Organization', name: 'OnlineHindi', logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href } } },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'होम', item: site.href },
-    { '@type': 'ListItem', position: 2, name: c.h, item: new URL(catPath(c), site).href },
-    { '@type': 'ListItem', position: 3, name: n.title, item: pageUrl }] }];
+  {
+    '@context': 'https://schema.org', '@type': 'NewsArticle',
+    headline: n.title.slice(0, 110),
+    description: n.summary || n.title,
+    articleBody: paras.join('\n\n'),
+    wordCount: n.wc,
+    articleSection: c.h,
+    keywords: (n.tags || []).join(', '),
+    image: [ogImg], datePublished: n.date, dateModified: n.date, inLanguage: 'hi',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    author: { '@type': 'Organization', name: 'OnlineHindi', url: site.href },
+    publisher: { '@type': 'Organization', name: 'OnlineHindi', logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href } }
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'होम', item: site.href },
+      { '@type': 'ListItem', position: 2, name: c.h, item: new URL(catPath(c), site).href },
+      { '@type': 'ListItem', position: 3, name: n.title, item: pageUrl }
+    ]
+  }
+];
 ---
-<Base title={n.title} desc={n.summary || n.title} image={ogImg} ogType="article" jsonld={jsonld}>
-<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><a href={catPath(c)}>{c.h}</a><span>›</span><span>{n.title}</span></nav>
+<Base title={n.title} desc={n.summary || n.title} image={ogImg} ogType="article" jsonld={jsonld} progress={true}>
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><a href={catPath(c)}>{c.e} {c.h}</a><span>›</span><span>{n.title}</span></nav>
+
 <article class="art">
-<h1>{n.title}</h1>
-<div class="meta"><time datetime={n.date}>🕒 {fmtIST(n.date)}</time><span>{c.e} {c.h}</span></div>
-<div class="hi"><img src={imgSized(n.img, 600, 340) || '/placeholder.svg'} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror="this.onerror=null;this.src='/placeholder.svg'"></div>
-<div class="meta" style="margin-top:12px"><Share title={n.title} path={newsPath(n)} /><button class="lt" id="lt" type="button" aria-label="खबर सुनें">🔊 खबर सुनें</button></div>
-<div class="tx" id="tx" data-title={n.title}>{paras.length ? paras.map(p => <p>{p}</p>) : <p>इस खबर का विवरण जल्द अपडेट किया जाएगा।</p>}</div>
-<!-- ADSENSE: in-article slot. ads.json में enabled:true करें और slots.article में slot id डालें -->
-<Ad slot="article" />
+  <h1>{n.title}</h1>
+  <div class="meta">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
+      <a href={catPath(c)} style="background:var(--soft);padding:3px 10px;border-radius:99px;font-weight:700">{c.e} {c.h}</a>
+      <span>📖 {n.readTime || 1} मिनट पढ़ें</span>
+    </div>
+  </div>
+
+  <div class="hi">
+    <img src={artImg} alt={n.title} loading="eager" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
+  </div>
+
+  <div class="meta" style="margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--br)">
+    <Share title={n.title} path={newsPath(n)} />
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div class="fctl" aria-label="फ़ॉन्ट आकार">
+        <button type="button" id="fm" title="अक्षर छोटे करें">अ-</button>
+        <button type="button" id="fp" title="अक्षर बड़े करें">अ+</button>
+      </div>
+      <button class="lt" id="lt" type="button" aria-label="खबर सुनें">🔊 खबर सुनें</button>
+    </div>
+  </div>
+
+  {n.highlights?.length > 0 && (
+    <div class="hlbox">
+      <h2>📌 खबर की मुख्य बातें</h2>
+      <ul>{n.highlights.map(h => <li>{h}</li>)}</ul>
+    </div>
+  )}
+
+  <div class="tx" id="tx" data-title={n.title}>
+    {paras.length ? paras.map(p => <p>{p}</p>) : <p>इस खबर का विवरण जल्द अपडेट किया जाएगा।</p>}
+    {isShort && (
+      <p style="font-size:14px;color:var(--mut);background:var(--bg);padding:10px 14px;border-radius:10px">
+        ℹ️ यह संक्षिप्त बुलेटिन रिपोर्ट है। अगले ऑटो-अपडेट में इसका विस्तृत विश्लेषण जोड़ दिया जाएगा।
+      </p>
+    )}
+  </div>
+
+  {n.tags?.length > 0 && (
+    <div class="tags" aria-label="संबंधित विषय">
+      {n.tags.map(t => <a class="tag" href={`/?q=${encodeURIComponent(t)}`}>#{t}</a>)}
+    </div>
+  )}
+
+  <!-- ADSENSE: in-article slot. ads.json में enabled:true करें और slots.article में slot id डालें -->
+  <Ad slot="article" />
 </article>
-<div class="sh"><h2>📰 संबंधित खबरें</h2></div>
+
+{(prev || next) && (
+  <div class="npnav">
+    {next ? <a class="npcard" href={newsPath(next)}><small>⬅️ नई खबर</small><b>{next.title}</b></a> : <div />}
+    {prev && <a class="npcard" href={newsPath(prev)}><small>पिछली खबर ➡️</small><b>{prev.title}</b></a>}
+  </div>
+)}
+
+<div class="sh" style="max-width:1280px;margin:26px auto 12px"><h2>📰 संबंधित खबरें</h2><a class="more-lnk" href={catPath(c)}>और {c.h} खबरें →</a></div>
 {rel.length > 0 && <Cards items={rel} />}
+
 <script is:inline>
-(function(){var b=document.getElementById('lt'),x=document.getElementById('tx');if(!b||!x)return;
-var S=window.speechSynthesis;if(!S){b.hidden=true;return}
-b.onclick=function(){var was=b.classList.contains('on');S.cancel();b.classList.remove('on');b.textContent='🔊 खबर सुनें';if(was)return;
- var u=new SpeechSynthesisUtterance(x.dataset.title+'। '+x.innerText);u.lang='hi-IN';var v=S.getVoices().find(function(v){return v.lang.toLowerCase().indexOf('hi')===0});if(v)u.voice=v;
- u.onend=u.onerror=function(){b.classList.remove('on');b.textContent='🔊 खबर सुनें'};b.classList.add('on');b.textContent='⏹ रोकें';S.speak(u)}})();
+(function(){
+  // Font size control
+  var fs=17;try{fs=parseInt(localStorage.fs,10)||17}catch(e){}
+  function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.fs=fs}catch(e){}}
+  applyFs();
+  var fm=document.getElementById('fm'),fp=document.getElementById('fp');
+  if(fm)fm.onclick=function(){fs=Math.max(14,fs-1);applyFs()};
+  if(fp)fp.onclick=function(){fs=Math.min(23,fs+1);applyFs()};
+
+  // Text-to-speech reader
+  var b=document.getElementById('lt'),x=document.getElementById('tx');
+  if(!b||!x)return;
+  var S=window.speechSynthesis;
+  if(!S){b.hidden=true;return}
+  b.onclick=function(){
+    var was=b.classList.contains('on');
+    S.cancel();b.classList.remove('on');b.textContent='🔊 खबर सुनें';
+    if(was)return;
+    var hl=document.querySelector('.hlbox');
+    var txt=x.dataset.title+'। '+(hl?hl.innerText+'। ':'')+x.innerText;
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang='hi-IN';u.rate=0.98;
+    var v=S.getVoices().find(function(v){return v.lang.toLowerCase().indexOf('hi')===0});
+    if(v)u.voice=v;
+    u.onend=u.onerror=function(){b.classList.remove('on');b.textContent='🔊 खबर सुनें'};
+    b.classList.add('on');b.textContent='⏹ रोकें';
+    S.speak(u);
+  };
+})();
 </script>
 </Base>

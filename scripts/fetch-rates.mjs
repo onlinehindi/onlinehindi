@@ -1,20 +1,76 @@
-// Free, no-key APIs: open.er-api.com (currency), api.gold-api.com (gold/silver/BTC), Yahoo chart (Sensex/Nifty/Crude - unofficial, optional)
+// Free, no-key APIs: open.er-api.com (FX), api.gold-api.com (Gold/Silver/BTC), Yahoo Finance (Sensex/Nifty/Crude), Open-Meteo (India Weather)
 import fs from 'fs';
-const j = async u => { try { return await (await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) })).json(); } catch { return null; } };
-const [fx, au, ag, btc] = await Promise.all(['https://open.er-api.com/v6/latest/USD', 'https://api.gold-api.com/price/XAU', 'https://api.gold-api.com/price/XAG', 'https://api.gold-api.com/price/BTC'].map(j));
+
+const j = async u => {
+  try { return await (await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) })).json(); }
+  catch { return null; }
+};
+
+const [fx, au, ag, btc] = await Promise.all([
+  'https://open.er-api.com/v6/latest/USD',
+  'https://api.gold-api.com/price/XAU',
+  'https://api.gold-api.com/price/XAG',
+  'https://api.gold-api.com/price/BTC'
+].map(j));
+
 const r = fx?.rates, u = r?.INR, items = [];
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
-if (u && au?.price) items.push({ n: '🥇 सोना (10 ग्राम)', v: inr(au.price * u / 31.1035 * 10) });
-if (u && ag?.price) items.push({ n: '🥈 चांदी (1 किलो)', v: inr(ag.price * u / 31.1035 * 1000) });
-if (u) {
-  items.push({ n: '💵 USD → INR', v: '₹' + u.toFixed(2) });
-  for (const [c, e] of [['EUR', '💶'], ['GBP', '💷'], ['AED', '🇦🇪']]) if (r[c]) items.push({ n: `${e} ${c} → INR`, v: '₹' + (u / r[c]).toFixed(2) });
+
+if (u && au?.price) {
+  const g24 = au.price * u / 31.1035 * 10;
+  items.push({ n: '🥇 सोना 24K (10 ग्राम)', v: inr(g24), raw: Math.round(g24), cat: 'bullion' });
+  items.push({ n: '🏅 सोना 22K (10 ग्राम)', v: inr(g24 * 0.916), raw: Math.round(g24 * 0.916), cat: 'bullion' });
 }
-if (u && btc?.price) items.push({ n: '₿ बिटकॉइन', v: inr(btc.price * u) });
+if (u && ag?.price) {
+  const s1k = ag.price * u / 31.1035 * 1000;
+  items.push({ n: '🥈 चांदी (1 किलो)', v: inr(s1k), raw: Math.round(s1k), cat: 'bullion' });
+}
+if (u) {
+  items.push({ n: '💵 USD → INR', v: '₹' + u.toFixed(2), cat: 'fx' });
+  for (const [c, e] of [['EUR', '💶'], ['GBP', '💷'], ['AED', '🇦🇪']]) {
+    if (r[c]) items.push({ n: `${e} ${c} → INR`, v: '₹' + (u / r[c]).toFixed(2), cat: 'fx' });
+  }
+}
+if (u && btc?.price) items.push({ n: '₿ बिटकॉइन', v: inr(btc.price * u), cat: 'market' });
+
 for (const [s, n, p] of [['^BSESN', '📈 सेंसेक्स', ''], ['^NSEI', '📈 निफ्टी 50', ''], ['CL=F', '🛢️ क्रूड ऑयल', '$']]) {
   const d = await j(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1d&range=1d`);
   const p0 = d?.chart?.result?.[0]?.meta?.regularMarketPrice;
-  if (p0) items.push({ n, v: p + p0.toLocaleString('en-IN', { maximumFractionDigits: 2 }) });
+  if (p0) items.push({ n, v: p + p0.toLocaleString('en-IN', { maximumFractionDigits: 2 }), cat: 'market' });
 }
-if (items.length) fs.writeFileSync('src/data/rates.json', JSON.stringify({ updated: new Date().toLocaleString('hi-IN', { timeZone: 'Asia/Kolkata' }), items }, null, 1));
-console.log('rates', items.length);
+
+// Live Weather for 6 major Indian cities via Open-Meteo (free, no key)
+const CITIES = [
+  ['दिल्ली', 28.6139, 77.2090],
+  ['मुंबई', 19.0760, 72.8777],
+  ['लखनऊ', 26.8467, 80.9462],
+  ['पटना', 25.5941, 85.1376],
+  ['जयपुर', 26.9124, 75.7873],
+  ['भोपाल', 23.2599, 77.4126]
+];
+const WMO = c => c === 0 ? ['☀️', 'साफ़'] : c <= 3 ? ['⛅', 'हल्के बादल'] : c <= 48 ? ['🌫️', 'कोहरा/धुंध'] : c <= 67 ? ['🌧️', 'बारिश'] : c <= 82 ? ['🌦️', 'बौछारें'] : ['⛈️', 'आंधी/गरज'];
+const weather = [];
+const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${CITIES.map(c => c[1]).join(',')}&longitude=${CITIES.map(c => c[2]).join(',')}&current=temperature_2m,weather_code`;
+const wRes = await j(wUrl);
+if (Array.isArray(wRes)) {
+  wRes.forEach((w, idx) => {
+    const temp = w?.current?.temperature_2m;
+    const code = w?.current?.weather_code ?? 0;
+    if (typeof temp === 'number') {
+      const [icon, label] = WMO(code);
+      weather.push({ city: CITIES[idx][0], temp: Math.round(temp), icon, label });
+    }
+  });
+}
+
+const updated = new Date().toLocaleString('hi-IN', { timeZone: 'Asia/Kolkata' });
+if (items.length) {
+  let prev = {};
+  try { prev = JSON.parse(fs.readFileSync('src/data/rates.json', 'utf8')); } catch {}
+  fs.writeFileSync('src/data/rates.json', JSON.stringify({
+    updated,
+    items,
+    weather: weather.length ? weather : (prev.weather || [])
+  }, null, 1));
+}
+console.log('rates', items.length, 'weather', weather.length);

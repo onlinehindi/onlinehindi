@@ -1,8 +1,39 @@
 ---
-import Base from '../../layouts/Base.astro'; import Cards from '../../components/Cards.astro'; import { items } from '../../lib/news.js'; import { CATS } from '../../cats.js';
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import Rates from '../../components/Rates.astro';
+import { items } from '../../lib/news.js';
+import { CATS } from '../../cats.js';
+
 export const getStaticPaths = () => CATS.filter(c => c.s !== 'latest').map(c => ({ params: { slug: c.s }, props: { c } }));
+
 const { c } = Astro.props;
 const list = items.filter(n => n.cat === c.k);
 ---
-<Base title={`${c.h} समाचार`} desc={`${c.h} की ताज़ा हिंदी खबरें – OnlineHindi पर।`}><div class="sh"><h1>{c.e} {c.h}</h1></div>
-{list.length === 0 ? <p class="empty">इस श्रेणी की खबरें जल्द आएंगी।</p> : <Cards items={list} hero={true} />}</Base>
+<Base title={`${c.h} समाचार`} desc={`${c.h} की ताज़ा और विस्तृत हिंदी खबरें – OnlineHindi पर।`}>
+<div class="wrap">
+<div>
+  <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
+  <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
+  {list.length === 0 ? (
+    <p class="empty">इस श्रेणी की खबरें जल्द आएंगी।</p>
+  ) : (
+    <>
+      <Cards items={list} hiddenAfter={15} />
+      {list.length > 15 && <button id="catMore" class="btn-more" type="button">और {c.h} खबरें देखें ↓</button>}
+    </>
+  )}
+</div>
+<Rates />
+</div>
+<script is:inline>
+(function(){
+  var b=document.getElementById('catMore');if(!b)return;
+  b.onclick=function(){
+    var hid=[].slice.call(document.querySelectorAll('[data-card-item][hidden]'));
+    hid.slice(0,15).forEach(function(el){el.hidden=false});
+    if(hid.length<=15)b.remove();
+  };
+})();
+</script>
+</Base>

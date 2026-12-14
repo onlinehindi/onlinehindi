@@ -1,5 +1,45 @@
 ---
 import r from '../data/rates.json';
+import rf from '../data/rashifal.json';
+const weather = Array.isArray(r.weather) ? r.weather : [];
 ---
-{r.items.length > 0 && <aside class="rates"><h4>💹 आज के भाव</h4><div class="rl">{r.items.map(i => <div class="ri"><span>{i.n}</span><b>{i.v}</b></div>)}</div>
-<small>अपडेट: {r.updated}। सोना-चांदी अंतरराष्ट्रीय भाव से निकाले गए अनुमान हैं; ज्वेलर का भाव (टैक्स सहित) अलग होगा।</small></aside>}
+<aside class="sidecol">
+{r.items?.length > 0 && (
+  <div class="rates">
+    <h4><span>💹 आज के भाव</span><a href="/rates/" class="more-lnk">कैलकुलेटर →</a></h4>
+    <div class="rl">
+      {r.items.map(i => <div class="ri"><span>{i.n}</span><b>{i.v}</b></div>)}
+    </div>
+    <small>अपडेट: {r.updated}। सोना-चांदी अंतरराष्ट्रीय भाव से अनुमानित हैं।</small>
+  </div>
+)}
+
+{weather.length > 0 && (
+  <div class="rates">
+    <h4><span>🌤️ प्रमुख शहरों का मौसम</span><a href="/rates/#weather" class="more-lnk">देखें</a></h4>
+    <div class="wgrid">
+      {weather.slice(0, 6).map(w => (
+        <div class="wi"><span>{w.icon} {w.city}</span><b>{w.temp}°C</b></div>
+      ))}
+    </div>
+  </div>
+)}
+
+{rf.items?.length === 12 && (
+  <div class="rates">
+    <h4><span>🔮 आज का राशिफल</span><a href="/rashifal/" class="more-lnk">सभी 12 →</a></h4>
+    <select id="qr" aria-label="अपनी राशि चुनें">
+      {rf.items.map((x, idx) => <option value={idx}>{x.rashi}</option>)}
+    </select>
+    <p id="qrt" style="font-size:13.5px;color:var(--mut);margin:10px 0 6px;line-height:1.6">{rf.items[0].text}</p>
+    <small id="qrm">🎨 शुभ रंग: {rf.items[0].color} · 🔢 अंक: {rf.items[0].number}</small>
+    <script is:inline define:vars={{ rlist: rf.items }}>
+    (function(){
+      var s=document.getElementById('qr'),t=document.getElementById('qrt'),m=document.getElementById('qrm');
+      if(!s||!t||!m)return;
+      s.onchange=function(){var x=rlist[s.value];if(!x)return;t.textContent=x.text;m.textContent='🎨 शुभ रंग: '+x.color+' · 🔢 अंक: '+x.number};
+    })();
+    </script>
+  </div>
+)}
+</aside>

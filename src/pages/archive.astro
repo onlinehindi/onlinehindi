@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Cards from '../components/Cards.astro';
+import { items } from '../lib/news.js';
+import { CATS } from '../cats.js';
+
+const cats = CATS.filter(c => c.k !== 'Latest');
+---
+<Base title="सभी खबरें – न्यूज़ आर्काइव" desc="OnlineHindi पर प्रकाशित सभी ताज़ा और पुरानी हिंदी खबरें श्रेणी के अनुसार देखें।">
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>सभी खबरें</span></nav>
+<div class="sh"><h1>📰 न्यूज़ आर्काइव (सभी खबरें)</h1><span class="sm">कुल {items.length} खबरें</span></div>
+
+<div class="qbar" id="af" aria-label="श्रेणी फ़िल्टर">
+  <button class="qpill" data-cat="ALL" style="cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)">सभी ({items.length})</button>
+  {cats.map(c => {
+    const cnt = items.filter(n => n.cat === c.k).length;
+    return cnt > 0 ? <button class="qpill" data-cat={c.k} style="cursor:pointer">{c.e} {c.h} ({cnt})</button> : null;
+  })}
+</div>
+
+{items.length === 0 ? (
+  <p class="empty">अभी कोई खबर उपलब्ध नहीं है।</p>
+) : (
+  <div id="archList">
+    <div class="grid">
+      {items.map(n => {
+        const c = cats.find(x => x.k === n.cat);
+        return (
+          <article class="card" data-c={n.cat}>
+            <div class="bd">
+              <small style="color:var(--ac);font-weight:700;margin-bottom:4px">{c ? `${c.e} ${c.h}` : n.cat} · 📖 {n.readTime || 1} मिनट</small>
+              <h2><a class="cl" href={`/news/${n.slug}/`}>{n.title}</a></h2>
+              {n.summary && <p>{n.summary}</p>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+<script is:inline>
+(function(){
+  var bar=document.getElementById('af');if(!bar)return;
+  var cards=[].slice.call(document.querySelectorAll('#archList [data-c]'));
+  bar.onclick=function(e){
+    var b=e.target.closest('[data-cat]');if(!b)return;
+    var cat=b.getAttribute('data-cat');
+    [].slice.call(bar.querySelectorAll('[data-cat]')).forEach(function(x){
+      var on=x===b;
+      x.style.background=on?'var(--ac)':'var(--card)';
+      x.style.color=on?'#fff':'var(--fg)';
+    });
+    cards.forEach(function(el){el.hidden=(cat!=='ALL'&&el.getAttribute('data-c')!==cat)});
+  };
+})();
+</script>
+</Base>
