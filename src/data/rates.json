@@ -1,22 +1,22 @@
 {
- "updated": "14/12/2026, 4:46:38 pm",
+ "updated": "14/12/2026, 7:03:51 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,671",
-   "raw": 109671,
+   "v": "₹1,10,252",
+   "raw": 110252,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,458",
-   "raw": 100458,
+   "v": "₹1,00,991",
+   "raw": 100991,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,308",
-   "raw": 127308,
+   "v": "₹1,28,606",
+   "raw": 128606,
    "cat": "bullion"
   },
   {
@@ -41,12 +41,12 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,35,357",
+   "v": "₹43,42,660",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "84,602.55",
+   "v": "84,350.42",
    "cat": "market"
   },
   {
@@ -56,66 +56,66 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$78.27",
+   "v": "$77.81",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 148,
+   "aqi": 145,
    "aqiText": "मध्यम"
   },
   {
    "city": "मुंबई",
-   "temp": 28,
+   "temp": 26,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 98,
-   "aqiText": "संतोषजनक"
+   "aqi": 128,
+   "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 19,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 129,
+   "aqi": 130,
    "aqiText": "मध्यम"
   },
   {
    "city": "पटना",
-   "temp": 18,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 169,
+   "aqi": 165,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 20,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 86,
+   "aqi": 85,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 22,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 91,
+   "aqi": 90,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
   "Karnataka 294/4 * v Tripura 292/9",
-  "Uttar Pradesh 273/9 v Bengal 219/7 *",
-  "Tamil Nadu 422/6 v Bihar 281/4 *",
-  "Haryana 232/4 * v Hyderabad (India) 283/10",
-  "Jammu & Kashmir 244/6 * v Gujarat 414/6",
-  "Services 252/5 * v Mumbai 387/8"
+  "Uttar Pradesh 273/9 v Bengal 238/10 *",
+  "Tamil Nadu 422/6 v Bihar 418/8 *",
+  "Haryana 279/8 * v Hyderabad (India) 283/10",
+  "Jammu & Kashmir 290/10 * v Gujarat 414/6",
+  "Services 285/8 * v Mumbai 387/8"
  ]
 }
