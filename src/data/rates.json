@@ -1,22 +1,22 @@
 {
- "updated": "14/12/2026, 11:49:11 pm",
+ "updated": "15/12/2026, 12:39:48 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,982",
-   "raw": 108982,
+   "v": "₹1,09,009",
+   "raw": 109009,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,828",
-   "raw": 99828,
+   "v": "₹99,852",
+   "raw": 99852,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,24,933",
-   "raw": 124933,
+   "v": "₹1,25,257",
+   "raw": 125257,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,05,249",
+   "v": "₹43,18,885",
    "cat": "market"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$77.84",
+   "v": "$77.93",
    "cat": "market"
   }
  ],
@@ -66,12 +66,12 @@
    "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 133,
+   "aqi": 131,
    "aqiText": "मध्यम"
   },
   {
    "city": "मुंबई",
-   "temp": 24,
+   "temp": 23,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 99,
@@ -90,15 +90,15 @@
    "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 152,
-   "aqiText": "खराब"
+   "aqi": 149,
+   "aqiText": "मध्यम"
   },
   {
    "city": "जयपुर",
    "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 88,
+   "aqi": 89,
    "aqiText": "संतोषजनक"
   },
   {
@@ -111,11 +111,11 @@
   }
  ],
  "cricket": [
-  "Karnataka 294/4 * v Tripura 292/9",
-  "Uttar Pradesh 273/9 v Bengal 238/10 *",
-  "Tamil Nadu 422/6 v Bihar 418/8 *",
-  "Haryana 279/8 * v Hyderabad (India) 283/10",
-  "Jammu & Kashmir 290/10 * v Gujarat 414/6",
-  "Services 285/8 * v Mumbai 387/8"
+  "India A Women 368/9 v England A Women 147/10 *",
+  "Delhi Superheros 75/10 * v Majhi Mumbai 77/7",
+  "Ahmedabad Lions v Falcon Risers Hyderabad",
+  "Peshawar Region Blues 115/10 v Sialkot Region Blues 248/10 & 155/7 *",
+  "United Arab Emirates Women Under-19s 27/10 * v Sri Lanka Women Under-19s 116/7",
+  "Bangladesh Women Under-19s 86/4 * v Nepal Women Under-19s 85/9"
  ]
 }
