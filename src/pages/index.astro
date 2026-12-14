@@ -38,8 +38,9 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     <section class="hero-sec" aria-label="मुख्य खबर">
       <article class="card hero-lead">
         <div class="im">
-          <img src={coverImg(lead, 800, 450)} alt={lead.title} loading="eager" decoding="async" width="800" height="450" onerror={`this.onerror=null;this.src='${catCover(lead.cat)}'`}>
+          <img src={coverImg(lead, 800, 450)} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror={`this.onerror=null;this.src='${catCover(lead.cat)}'`}>
           <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
+          {lead.aiImg && <span class="aibadge">AI image</span>}
         </div>
         <div class="bd">
           <h2 style="font-size:22px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
@@ -147,6 +148,7 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     img.onerror=function(){this.onerror=null;this.src=fb};
     var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
     im.appendChild(img);im.appendChild(ch);
+    if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI image';im.appendChild(ab)}
     var bd=document.createElement('div');bd.className='bd';
     var h2=document.createElement('h2');var a=document.createElement('a');a.className='cl';a.href=n.u;a.textContent=n.t;h2.appendChild(a);
     bd.appendChild(h2);

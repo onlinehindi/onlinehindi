@@ -16,7 +16,8 @@ export const GET = () => {
     g: (n.tags || []).join(' '),
     d: n.date,
     r: n.readTime || 1,
-    i: coverImg(n, 600, 340)
+    i: coverImg(n, 600, 340),
+    a: n.aiImg ? 1 : 0
   }));
   return new Response(JSON.stringify(data), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' }

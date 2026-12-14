@@ -75,7 +75,8 @@ const jsonld = [
   </div>
 
   <div class="hi">
-    <img src={artImg} alt={n.title} loading="eager" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
+    <img src={artImg} alt={n.title} loading="eager" fetchpriority="high" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
+    {n.aiImg && <span class="aibadge">AI image</span>}
   </div>
 
   <div class="meta" style="margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--br)">

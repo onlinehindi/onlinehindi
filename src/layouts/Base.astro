@@ -108,9 +108,11 @@ input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14
 .card{position:relative;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--br);box-shadow:0 2px 10px rgba(15,23,42,.04);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;min-width:0}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,42,.1)}
 .cl::after{content:'';position:absolute;inset:0;z-index:1}
-.im{position:relative;aspect-ratio:600/340;background:var(--soft);overflow:hidden}
+.im{position:relative;aspect-ratio:600/340;background:linear-gradient(90deg,var(--soft) 25%,rgba(148,163,184,.22) 50%,var(--soft) 75%);background-size:200% 100%;animation:sk 1.4s linear infinite;overflow:hidden}
+@keyframes sk{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.im,.art .hi{animation:none}}
 .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}.card:hover .im img{transform:scale(1.03)}
 .chip{position:absolute;left:10px;top:10px;background:var(--ac);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:calc(100% - 20px)}.chip:empty{display:none}
+.aibadge{position:absolute;right:10px;bottom:10px;background:rgba(17,24,39,.78);color:#e2e8f0;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px}
 .bd{padding:14px 16px;display:flex;flex-direction:column;flex:1;min-width:0}
 .bd h2,.bd h3{margin:0 0 8px;font-size:17px;line-height:1.45;font-weight:700}
 .bd p{margin:0 0 12px;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
@@ -144,7 +146,7 @@ input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14
 /* Share Buttons */
 .sr{display:flex;gap:7px;position:relative;z-index:2}
 .sb{width:34px;height:34px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;padding:0;transition:.15s}.sb:hover{transform:scale(1.07)}
-.sb.wa{background:#25d366}.sb.tg{background:#229ed9}.sb.x{background:#111827}.sb.cp{background:var(--soft);color:var(--fg);border:1px solid var(--br)}.sb.ok{background:#16a34a;color:#fff}
+.sb.wa{background:#25d366}.sb.tg{background:#229ed9}.sb.fb{background:#1877f2}.sb.x{background:#111827}.sb.cp{background:var(--soft);color:var(--fg);border:1px solid var(--br)}.sb.ok{background:#16a34a;color:#fff}
 
 /* Consolidated Sidebar with Dark Accent Header */
 .sidecol{display:flex;flex-direction:column;gap:16px}
@@ -176,7 +178,7 @@ input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14
 .art{max-width:780px;margin:auto;background:var(--card);border:1px solid var(--br);border-top:4px solid var(--ac);border-radius:16px;padding:22px;overflow:hidden;box-shadow:0 4px 20px rgba(15,23,42,.06)}
 .art h1{font-size:clamp(22px,3.1vw,29px);line-height:1.4;margin:6px 0 12px;font-weight:800}
 .art .meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;margin:10px 0 14px}
-.art .hi{aspect-ratio:600/340;border-radius:12px;overflow:hidden;background:var(--soft)}.art .hi img{width:100%;height:100%;object-fit:cover;display:block}
+.art .hi{position:relative;aspect-ratio:600/340;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,var(--soft) 25%,rgba(148,163,184,.22) 50%,var(--soft) 75%);background-size:200% 100%;animation:sk 1.4s linear infinite}.art .hi img{width:100%;height:100%;object-fit:cover;display:block}
 .hlbox{background:var(--tint);border-left:4px solid var(--ac);border-radius:12px;padding:14px 16px;margin:18px 0}
 .hlbox h2{margin:0 0 8px;font-size:16px;font-weight:800}.hlbox ul{margin:0;padding-left:18px}.hlbox li{margin:6px 0;font-size:15px;line-height:1.65}
 .art .tx p{font-size:var(--fs);line-height:1.95;margin:16px 0}
@@ -209,7 +211,7 @@ footer a{color:#f8fafc;font-weight:600;padding:4px 0}footer a:hover{color:#fca5a
 <a href="/" class="lg"><span class="l1"><span>Online</span><em>Hindi</em></span><small>तेज़ खबर, सीधी बात</small></a>
 <div class="hact">
 <button id="sbtn" class="hbtn" type="button" aria-label="खबर खोजें">🔍 खोजें</button>
-<button id="tg" class="hbtn" type="button" aria-label="डार्क या लाइट मोड" title="थीम बदलें">🌓</button>
+<button id="tg" class="hbtn" type="button" aria-label="थीम बदलें" title="थीम बदलें">🌓</button>
 </div>
 </header>
 <div id="sbar" hidden>

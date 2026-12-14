@@ -1,25 +1,31 @@
-// Multi-source Hindi RSS + full article extraction -> Gemini writes 300-450w Hindi article + highlights -> Watermark-free Wikimedia/Pexels image
+// Free Hindi News Pipeline: Source-mapped + Batch-AI categories -> 48h Jaccard dedupe -> Fact-checked AI rewrite (150-200w) -> Self-hosted WebP images
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
+import { endAtSentence } from '../src/lib/normalize.js';
+import { jaccard, isSaleOrAd } from './clean-news.mjs';
 
-const AI = process.env.GEMINI_KEY;
+const AI = process.env.GEMINI_KEY || '';
 const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
 const UNSPLASH = process.env.UNSPLASH_KEY || '';
 const PER_CAT = 3;
-const BACKFILL_MAX = 6;
+const BACKFILL_MAX = 4;
+const MAX_AI_CALLS = 28; // Hard per-run cap so free-tier quotas are never exceeded
 const DEADLINE = Date.now() + 16 * 60 * 1000;
-let aiFails = 0;
+let aiCalls = 0;
+let geminiBlocked = false;
 
-// Free-tier compatible Flash models (do NOT pass temperature/top_p for 3.6+/3.8 compatibility)
 const MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
 const file = 'src/data/news.json';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
+const SLUG_TO_CAT = Object.fromEntries(CATS.filter(c => c.k !== 'Latest').map(c => [c.s, c]));
+const ALLOWED_SLUGS = Object.keys(SLUG_TO_CAT);
+
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const hidden = new Set(readJson('src/data/hidden.json', []));
 const norm = s => String(s || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, '');
-const id = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+const id = s => [...String(s || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const dec = s => String(s || '')
   .replace(/<!\[CDATA\[|\]\]>/g, '')
@@ -33,29 +39,29 @@ const stripSource = s => String(s || '')
   .replace(/(अमर\s*उजाला|आज\s*तक|बीबीसी\s*हिंदी|एनडीटीवी|लाइव\s*हिंदुस्तान|नवभारत\s*टाइम्स|दैनिक\s*भास्कर|दैनिक\s*जागरण|जी\s*न्यूज़|एबीपी\s*न्यूज़)/g, '')
   .trim();
 
-// Preserve old items cleanly
 const old = readJson(file, []).map(n => {
   const { url, source, sourceUrl, ...rest } = n;
   const cat = CAT_ALIAS[rest.cat] || rest.cat;
   return { ...rest, cat, slug: rest.slug || rest.id };
 }).filter(n => n.id && n.title && CATS.some(c => c.k === n.cat && c.k !== 'Latest'));
 
-function classifyByUrlOrText(url, title) {
-  const u = (url || '').toLowerCase();
-  if (u.includes('/delhi') || u.includes('/ncr') || /दिल्ली|नोएडा|गाज़ियाबाद|गुरुग्राम|फरीदाबाद/.test(title)) return 'Delhi';
-  if (u.includes('/world') || u.includes('/international')) return 'Duniya';
-  if (u.includes('/jobs') || u.includes('/education') || /सरकारी योजना|भर्ती|नौकरी|रिजल्ट|एडमिट कार्ड/.test(title)) return 'Sarkari';
-  if (u.includes('/technology') || u.includes('/tech')) return 'Tech';
-  if (u.includes('/auto')) return 'Auto';
-  if (u.includes('/business') || u.includes('/markets')) return 'Business';
-  if (u.includes('/entertainment') || u.includes('/bollywood')) return 'Manoranjan';
-  if (u.includes('/sports') || u.includes('/cricket')) return 'Khel';
-  if (u.includes('/religion') || u.includes('/spirituality') || u.includes('/astrology')) return 'Dharm';
-  if (u.includes('/india')) return 'Desh';
+// Map source feed URL path or RSS <category> tag directly to the fixed 10 slugs (no brittle keyword guessing)
+function mapSourceCategory(url, rssCats = []) {
+  const joined = `${url || ''} ${rssCats.join(' ')}`.toLowerCase();
+  if (/\/delhi(-ncr)?\/|delhi[\s-]*ncr|दिल्ली-एनसीआर/.test(joined)) return 'delhi-ncr';
+  if (/\/world\/|\/international\/|\bworld\b|दुनिया|विदेश/.test(joined)) return 'duniya';
+  if (/\/jobs\/|\/education\/|sarkari|सरकारी|नौकरी|जॉब्स|भर्ती/.test(joined)) return 'sarkari-yojana-jobs';
+  if (/\/technology\/|\/tech\/|\btechnology\b|\btech\b|टेक्नोलॉजी|गैजेट/.test(joined)) return 'technology';
+  if (/\/auto(mobiles)?\/|\bautomobile|\bauto\b|ऑटोमोबाइल/.test(joined)) return 'automobile';
+  if (/\/business\/|\/markets\/|\bbusiness\b|\bmarkets?\b|बिज़नेस|कारोबार/.test(joined)) return 'business';
+  if (/\/entertainment\/|\/bollywood\/|\bentertainment\b|मनोरंजन|बॉलीवुड/.test(joined)) return 'manoranjan';
+  if (/\/sports\/|\/cricket\/|\bsports?\b|\bcricket\b|खेल|क्रिकेट/.test(joined)) return 'khel';
+  if (/\/religion\/|\/spirituality\/|\/astrology\/|धर्म|राशिफल|ज्योतिष/.test(joined)) return 'dharm-rashifal';
+  if (/\/india(-news)?\/|\/national\/|\bindia\b|\bnational\b|देश|भारत/.test(joined)) return 'desh';
   return '';
 }
 
-async function fetchRss(u, limit = 15) {
+async function fetchRss(u, limit = 15, forcedSlug = '') {
   if (!u) return [];
   try {
     const x = await (await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) })).text();
@@ -68,8 +74,10 @@ async function fetchRss(u, limit = 15) {
       const d = new Date(tag(i, 'pubDate'));
       const rawDesc = tag(i, 'description').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const link = tag(i, 'link');
-      return { title: t, url: link, desc: rawDesc, date: (d.getTime() ? d : new Date()).toISOString() };
-    }).filter(a => a.title && a.url);
+      const rssCats = [...i.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map(cm => dec(cm[1]));
+      const catSlug = forcedSlug || mapSourceCategory(link, rssCats);
+      return { title: t, url: link, desc: rawDesc, date: (d.getTime() ? d : new Date()).toISOString(), catSlug };
+    }).filter(a => a.title && a.url && !isSaleOrAd(a.title, a.desc));
   } catch (e) { console.log('feed error', u.slice(0, 50), e.message); return []; }
 }
 
@@ -77,20 +85,16 @@ async function extractArticleText(url, fallbackDesc = '') {
   if (!url || url.includes('news.google.com')) return fallbackDesc;
   try {
     const html = await (await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'hi-IN,hi;q=0.9,en;q=0.8' }, signal: AbortSignal.timeout(12000) })).text();
-    // 1. Try JSON-LD articleBody
-    const ldMatches = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-    for (const m of ldMatches) {
+    for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
         const parsed = JSON.parse(m[1]);
-        const list = Array.isArray(parsed) ? parsed : [parsed];
-        for (const item of list) {
+        for (const item of (Array.isArray(parsed) ? parsed : [parsed])) {
           if (item?.articleBody && String(item.articleBody).length > 200) {
             return dec(String(item.articleBody).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').slice(0, 3200);
           }
         }
       } catch {}
     }
-    // 2. Fallback: extract clean Hindi <p> tags
     const cleaned = html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -103,137 +107,158 @@ async function extractArticleText(url, fallbackDesc = '') {
   return fallbackDesc;
 }
 
-function parseGeminiJson(txt) {
+function parseAiJson(txt) {
   const cleaned = String(txt || '').trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
   return JSON.parse(cleaned);
 }
 
-async function gemini(prompt, minWords = 150) {
-  if (AI) {
+// Unified free-tier AI caller with exponential backoff on 429, Groq fallback, and per-run cap
+async function callAiJson(prompt, validator) {
+  if (aiCalls >= MAX_AI_CALLS) return null;
+  aiCalls++;
+
+  if (AI && !geminiBlocked) {
     for (const m of MODELS) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${AI}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            }),
+            signal: AbortSignal.timeout(45000)
+          });
+          if (res.status === 429 || res.status >= 500) {
+            const backoff = 3000 * Math.pow(2, attempt); // 3s, then 6s
+            console.log('gemini', m, 'status', res.status, 'backoff', backoff);
+            await sleep(backoff);
+            if (attempt === 1 && res.status === 429 && m === MODELS[MODELS.length - 1]) geminiBlocked = true;
+            continue;
+          }
+          if (!res.ok) { console.log('gemini', m, 'status', res.status); break; }
+          const r = await res.json();
+          const j = parseAiJson(r?.candidates?.[0]?.content?.parts?.[0]?.text);
+          if (validator(j)) return j;
+          break;
+        } catch (e) { console.log('gemini', m, 'err', e.message); }
+      }
+    }
+  }
+
+  if (GROQ) {
+    for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${AI}`, {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ}` },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json' }
+            model: 'llama-3.3-70b-versatile',
+            response_format: { type: 'json_object' },
+            messages: [{ role: 'user', content: prompt }]
           }),
           signal: AbortSignal.timeout(45000)
         });
-        if (res.status === 429 || res.status >= 500) { await sleep(6000); continue; }
-        if (!res.ok) { console.log('gemini', m, 'status', res.status); continue; }
+        if (res.status === 429 || res.status >= 500) { await sleep(3000 * Math.pow(2, attempt)); continue; }
+        if (!res.ok) break;
         const r = await res.json();
-        const rawText = r?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) continue;
-        const j = parseGeminiJson(rawText);
-        if (j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= minWords) return j;
-        console.log('gemini', m, 'weak output words:', words(j?.body));
-      } catch (e) { console.log('gemini', m, 'error', e.message); }
+        const j = parseAiJson(r?.choices?.[0]?.message?.content);
+        if (validator(j)) return j;
+        break;
+      } catch (e) { console.log('groq err', e.message); }
     }
-  }
-  // Optional zero-interference Groq free fallback if GROQ_KEY secret is configured
-  if (GROQ) {
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ}` },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          response_format: { type: 'json_object' },
-          messages: [{ role: 'user', content: prompt }]
-        }),
-        signal: AbortSignal.timeout(45000)
-      });
-      if (res.ok) {
-        const r = await res.json();
-        const j = parseGeminiJson(r?.choices?.[0]?.message?.content);
-        if (j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= minWords) return j;
-      }
-    } catch (e) { console.log('groq error', e.message); }
   }
   return null;
 }
 
-const rewrite = (a, c, contextText) => gemini(`तुम एक अनुभवी हिंदी समाचार संपादक हो। नीचे श्रेणी, खबर की हेडलाइन और वास्तविक समाचार तथ्य दिए गए हैं।
-इन तथ्यों के आधार पर एक बिल्कुल नया, मौलिक, विस्तृत और पठनीय हिंदी समाचार लेख लिखो।
+// Batch classify uncategorized headlines in ONE single request to save free quota
+async function batchClassify(items) {
+  if (!items.length || (!AI && !GROQ) || aiCalls >= MAX_AI_CALLS) return {};
+  const list = items.slice(0, 30).map((it, idx) => `${idx}: ${it.title}`).join('\n');
+  const res = await callAiJson(
+    `Classify each Hindi news headline into EXACTLY ONE category slug from this fixed list:
+${ALLOWED_SLUGS.join(', ')}
+Note: automobile = cars/bikes/EVs/traffic; technology = phones/AI/apps/cyber; business = markets/economy/banks; sarkari-yojana-jobs = govt schemes/exams/jobs.
+Return JSON object mapping index string to slug, e.g. {"0":"desh","1":"khel"}:
+${list}`,
+    j => j && typeof j === 'object'
+  );
+  const out = {};
+  if (res) {
+    for (const [k, v] of Object.entries(res)) {
+      const idx = Number(k);
+      if (Number.isInteger(idx) && ALLOWED_SLUGS.includes(v) && items[idx]) out[items[idx].url] = v;
+    }
+  }
+  return out;
+}
 
-सिर्फ JSON दो (कोई अतिरिक्त टेक्स्ट नहीं):
+const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभवी हिंदी समाचार संपादक हो। नीचे श्रेणी, हेडलाइन और समाचार तथ्य दिए गए हैं।
+केवल JSON दो:
 {
   "title": "...",
   "summary": "...",
   "highlights": ["...", "...", "..."],
   "body": "...",
   "tags": ["...", "...", "..."],
-  "imgQuery": "..."
+  "imgQuery": "...",
+  "isRealEvent": true,
+  "isBreaking": false
 }
 
-नियम:
-- title: आकर्षक और सरल हिंदी शीर्षक (90 अक्षर तक)। किसी वेबसाइट, चैनल या अखबार का नाम न हो।
-- summary: 30-45 शब्दों का सटीक सारांश (होमपेज कार्ड के लिए)।
-- highlights: 3 या 4 छोटे, सटीक बुलेट पॉइंट (प्रत्येक 10-18 शब्द) जो खबर की मुख्य बातें बताएं।
-- body: **300 से 450 शब्दों** का पूरा, विस्तृत हिंदी समाचार लेख। 4 से 5 छोटे अनुच्छेदों में लिखो, प्रत्येक अनुच्छेद एक खाली लाइन ("\\n\\n") से अलग हो। इसमें घटना का पूरा विवरण, प्रमुख बिंदु, पृष्ठभूमि और आम लोगों/क्षेत्र पर इसका असर स्पष्ट लिखो।
-- भाषा सरल, स्वाभाविक और पत्रकारिता की शैली में हो; किसी स्रोत के वाक्य हूबहू कॉपी मत करो।
-- कोई नया नाम, आंकड़ा, तारीख या दावा खुद मत गढ़ो — केवल दिए गए विवरण और पक्की सामान्य पृष्ठभूमि का उपयोग करो।
-- किसी वेबसाइट, अखबार, चैनल या स्रोत का नाम/लिंक कभी मत लिखो।
-- tags: 3-4 छोटे हिंदी टैग (बिना # के), जैसे ["क्रिकेट", "टीम इंडिया", "बीसीसीआई"]।
-- imgQuery: मुख्य व्यक्ति, स्थान, कंपनी या विषय के 2-4 सरल अंग्रेज़ी शब्द (Wikipedia/फोटो खोजने के लिए), जैसे "IndiGo Airbus A320" या "Govinda Indian actor" या "Reserve Bank of India".
+कड़े नियम:
+- title: स्पष्ट सरल हिंदी शीर्षक (90 अक्षर तक)। किसी वेबसाइट, चैनल या अखबार का नाम न हो।
+- summary: 2 पूर्ण वाक्य (30-45 शब्द), हमेशा पूर्ण विराम (।) पर समाप्त हो, बीच में "..." न हो।
+- highlights: 3 सटीक मुख्य बिंदु (प्रत्येक में ठोस तथ्य)।
+- body: 150-220 शब्दों का सरल हिंदी समाचार लेख, 3-4 अनुच्छेद ("\\n\\n" से अलग)। कम से कम 3 ठोस तथ्य (नाम, संख्या, स्थान, तारीख या निर्णय) शामिल करो।
+- "जानकारी सामने आई है", "चर्चा का विषय बना है", "देखें पूरी जानकारी" जैसे खाली/अस्पष्ट वाक्य बिल्कुल मत लिखो।
+- मूल शब्दों में दोबारा लिखो (कॉपी-पेस्ट नहीं), कोई नया तथ्य मत गढ़ो, और किसी स्रोत वेबसाइट/अखबार का नाम या लिंक कभी मत लिखो।
+- tags: 3 छोटे हिंदी टैग (बिना # के)।
+- isRealEvent: true अगर यह किसी असली व्यक्ति, स्थान या वास्तविक घटना की खबर है; false केवल अगर यह कोई सामान्य/काल्पनिक विषय (जैसे सामान्य टेक टिप्स, राशिफल/अमूर्त बिज़नेस गाइड) है।
+- isBreaking: true केवल बड़ी राष्ट्रीय/अंतरराष्ट्रीय ब्रेकिंग या आपातकालीन खबर हो, वरना false।
+- imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 सरल अंग्रेज़ी शब्द (फोटो खोजने के लिए)।
 
 श्रेणी: ${c.h}
 हेडलाइन: ${a.title}
-समाचार तथ्य:
-${contextText || a.desc || a.title}`, 150);
-
-const backfillPrompt = (n, catName) => gemini(`तुम एक अनुभवी हिंदी समाचार संपादक हो। नीचे एक प्रकाशित खबर का शीर्षक और संक्षिप्त सारांश दिया है। पाठकों के लिए इसे एक पूर्ण, संदर्भ-समृद्ध 220-320 शब्दों के हिंदी समाचार लेख में विस्तारित करो।
-केवल JSON दो:
-{"title":"...","summary":"...","highlights":["...","...","..."],"body":"...","tags":["...","..."],"imgQuery":"..."}
-नियम:
-- title: मूल शीर्षक जैसा ही स्पष्ट हिंदी शीर्षक (90 अक्षर तक)।
-- summary: 30-45 शब्दों का सारांश।
-- highlights: 3 मुख्य बुलेट पॉइंट।
-- body: 220-320 शब्दों का 3-4 अनुच्छेदों का पूरा लेख ("\\n\\n" से अलग)। इसमें दी गई जानकारी का स्पष्ट विश्लेषण, विश्वसनीय सामान्य पृष्ठभूमि और संदर्भ जोड़ो। कोई झूठा आंकड़ा, तारीख या मनगढ़ंत बयान न जोड़ो। किसी स्रोत/वेबसाइट का नाम न लिखो।
-- tags: 3 हिंदी टैग (बिना # के)।
-- imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 अंग्रेज़ी कीवर्ड (जैसे "Govinda actor" या "Delhi Metro")।
-श्रेणी: ${catName}
-शीर्षक: ${n.title}
-सारांश: ${n.summary || n.title}`, 120);
+तथ्य:
+${contextText}`, j => j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= 120);
 
 const BAD_IMG = /\.svg|flag|logo|icon|map|emblem|seal|locator|blank|coat_of_arms|signature|diagram|chart|graph/i;
-async function resolveImage(imgQuery, slug, catFallback = '') {
-  const queries = [String(imgQuery || '').trim(), String(catFallback || '').trim()].filter(Boolean);
+
+let sharpMod = undefined;
+async function getSharp() {
+  if (sharpMod !== undefined) return sharpMod;
+  try { sharpMod = (await import('sharp')).default; } catch { sharpMod = null; }
+  return sharpMod;
+}
+
+async function selfHostWebp(remoteUrl, slug) {
+  try {
+    const res = await fetch(remoteUrl, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) return '';
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 2000) return '';
+    fs.mkdirSync('public/img', { recursive: true });
+    const sh = await getSharp();
+    if (sh) {
+      await sh(buf).resize(800, 450, { fit: 'cover', position: 'attention' }).webp({ quality: 80 }).toFile(`public/img/${slug}.webp`);
+      return `/img/${slug}.webp`;
+    }
+    const ext = /png/i.test(res.headers.get('content-type') || '') ? 'png' : 'jpg';
+    fs.writeFileSync(`public/img/${slug}.${ext}`, buf);
+    return `/img/${slug}.${ext}`;
+  } catch { return ''; }
+}
+
+async function resolveImage(imgQuery, slug, isRealEvent = true) {
+  const q = String(imgQuery || '').trim();
   let remoteUrl = '';
-  for (const q of queries) {
-    // 1. Wikipedia (English then Hindi) pageimages - free, no key, watermark-free
-    for (const lang of ['en', 'hi']) {
-      try {
-        const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&pithumbsize=900&format=json`;
-        const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
-        const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
-        for (const p of pages) {
-          const src = p?.thumbnail?.source || '';
-          const w = p?.thumbnail?.width || 0;
-          if (src && !BAD_IMG.test(src) && w >= 350) { remoteUrl = src; break; }
-        }
-        if (remoteUrl) break;
-      } catch {}
-    }
-    // 2. Wikimedia Commons fallback
-    if (!remoteUrl) {
-      try {
-        const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&format=json`;
-        const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
-        const pages = Object.values(j?.query?.pages || {});
-        for (const p of pages) {
-          const ii = p?.imageinfo?.[0];
-          if (!ii) continue;
-          if (/^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(ii.url || '')) {
-            remoteUrl = ii.thumburl || ii.url; break;
-          }
-        }
-      } catch {}
-    }
-    // 3. Optional free Pexels / Unsplash API if keys provided
-    if (!remoteUrl && PEXELS) {
+  let aiImg = false;
+
+  if (q) {
+    // 1. Free real stock photos (Pexels / Unsplash if keys provided, plus Wikipedia/Wikimedia)
+    if (PEXELS) {
       try {
         const j = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
           headers: { Authorization: PEXELS }, signal: AbortSignal.timeout(8000)
@@ -249,142 +274,130 @@ async function resolveImage(imgQuery, slug, catFallback = '') {
         remoteUrl = j?.results?.[0]?.urls?.regular || '';
       } catch {}
     }
-    if (remoteUrl) break;
+    if (!remoteUrl) {
+      for (const lang of ['en', 'hi']) {
+        try {
+          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&pithumbsize=900&format=json`;
+          const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
+          const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+          for (const p of pages) {
+            const src = p?.thumbnail?.source || '';
+            if (src && !BAD_IMG.test(src) && (p?.thumbnail?.width || 0) >= 350) { remoteUrl = src; break; }
+          }
+          if (remoteUrl) break;
+        } catch {}
+      }
+    }
+    if (!remoteUrl) {
+      try {
+        const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&format=json`;
+        const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
+        for (const p of Object.values(j?.query?.pages || {})) {
+          const ii = p?.imageinfo?.[0];
+          if (ii && /^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(ii.url || '')) {
+            remoteUrl = ii.thumburl || ii.url; break;
+          }
+        }
+      } catch {}
+    }
+    // 2. Pollinations ONLY for generic non-real-event illustrations (downloaded locally as WebP, never hotlinked)
+    if (!remoteUrl && isRealEvent === false) {
+      remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(q + ', clean editorial illustration, no text')}?width=800&height=450&nologo=true&seed=${parseInt(slug, 36) % 9999}`;
+      aiImg = true;
+    }
   }
+
   if (remoteUrl && slug) {
     const localPath = await selfHostWebp(remoteUrl, slug);
-    if (localPath) return localPath;
+    if (localPath) return { img: localPath, aiImg };
   }
-  return ''; // Frontend cleanly uses watermark-free category SVG cover
+  return { img: '', aiImg: false };
 }
 
-let sharpMod = undefined;
-async function getSharp() {
-  if (sharpMod !== undefined) return sharpMod;
-  try { sharpMod = (await import('sharp')).default; } catch { sharpMod = null; }
-  return sharpMod;
-}
-
-async function selfHostWebp(remoteUrl, slug) {
-  try {
-    const res = await fetch(remoteUrl, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(12000) });
-    if (!res.ok) return '';
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 2000) return '';
-    fs.mkdirSync('public/img', { recursive: true });
-    const sh = await getSharp();
-    if (sh) {
-      await sh(buf).resize(800, 450, { fit: 'cover', position: 'attention' }).webp({ quality: 80 }).toFile(`public/img/${slug}.webp`);
-      return `/img/${slug}.webp`;
-    }
-    const ext = /png/i.test(res.headers.get('content-type') || '') ? 'png' : 'jpg';
-    fs.writeFileSync(`public/img/${slug}.${ext}`, buf);
-    return `/img/${slug}.${ext}`;
-  } catch {
-    return '';
-  }
-}
-
-// Fetch shared direct feeds once
+// 1. Fetch source-mapped category feeds + shared direct feeds
+const directFeeds = await Promise.all(
+  CATS.filter(c => c.au).map(c => fetchRss(c.au, 12, c.s))
+);
 const [bbcItems, aajtakItems, ndtvItems] = await Promise.all([
   fetchRss('https://feeds.bbci.co.uk/hindi/rss.xml', 25),
   fetchRss('https://www.aajtak.in/rssfeeds/?id=home', 50),
   fetchRss('https://feeds.feedburner.com/ndtvkhabar-latest', 40)
 ]);
-const sharedByCat = {};
-for (const a of [...bbcItems, ...aajtakItems, ...ndtvItems]) {
-  const k = classifyByUrlOrText(a.url, a.title) || 'Desh';
-  (sharedByCat[k] ||= []).push(a);
+
+const allShared = [...bbcItems, ...aajtakItems, ...ndtvItems];
+const needClassify = allShared.filter(a => !a.catSlug);
+const batchMap = await batchClassify(needClassify);
+
+const bySlug = {};
+for (const c of ALLOWED_SLUGS) bySlug[c] = [];
+for (const a of [...directFeeds.flat(), ...allShared]) {
+  const s = a.catSlug || batchMap[a.url] || '';
+  if (s && bySlug[s]) bySlug[s].push(a);
 }
 
+// Google News fallback per category only if direct pools are thin
+for (const c of CATS.filter(x => x.u && bySlug[x.s].length < 4)) {
+  const g = await fetchRss(c.u, 8, c.s);
+  bySlug[c.s].push(...g);
+}
+
+const cutoff48h = Date.now() - 48 * 3600 * 1000;
+const recent48h = old.filter(n => (new Date(n.date).getTime() || 0) >= cutoff48h);
+const seenUrlKey = new Set(old.map(n => n.urlKey || n.id));
 const seenT = new Set(old.map(n => norm(n.title)));
-const seenR = new Set(old.map(n => n.rk).filter(Boolean));
-const seenId = new Set(old.map(n => n.id));
 const fresh = [];
 let stop = false;
 
 for (const c of CATS.filter(x => x.k !== 'Latest')) {
   if (stop) break;
-  const direct = await fetchRss(c.au, 12);
-  const shared = sharedByCat[c.k] || [];
-  const gnews = await fetchRss(c.u, 8);
-  // Prefer rich direct-article sources first, then Google News fallback
-  const candidates = [...direct, ...shared, ...gnews];
   let n = 0;
-
-  for (const a of candidates) {
+  for (const a of (bySlug[c.s] || [])) {
     if (n >= PER_CAT) break;
-    if (Date.now() > DEADLINE) { console.log('time limit reached, saving progress'); stop = true; break; }
-    if (AI && aiFails >= 4) { console.log('Gemini quota/failures reached, stopping new fetches'); stop = true; break; }
-    const rk = norm(a.title), i = id(a.url || a.title);
-    if (!a.title || seenId.has(i) || seenR.has(rk) || seenT.has(rk) || hidden.has(i)) continue;
+    if (Date.now() > DEADLINE || aiCalls >= MAX_AI_CALLS) { stop = true; break; }
+    const uKey = id(a.url);
+    const rk = norm(a.title);
+    if (!a.title || seenUrlKey.has(uKey) || seenT.has(rk) || hidden.has(uKey)) continue;
 
-    if (AI || GROQ) { /* ok */ } else continue; // Do not publish raw unrewritten scrapes without AI
+    // 48h Jaccard fuzzy duplicate check (threshold 0.6)
+    const isFuzzyDup = [...recent48h, ...fresh].some(ex => jaccard(a.title, ex.title) >= 0.6);
+    if (isFuzzyDup) continue;
+
+    if (!AI && !GROQ) continue;
     const contextText = await extractArticleText(a.url, a.desc);
-    await sleep(4200);
+    // Skip articles with too little source detail
+    if (String(contextText || '').trim().length < 180) continue;
+
+    await sleep(3500);
     const r = await rewrite(a, c, contextText);
-    if (!r) { aiFails++; console.log('skip (AI failed):', a.title.slice(0, 40)); continue; }
-    aiFails = 0;
+    if (!r) { console.log('skip (AI failed):', a.title.slice(0, 40)); continue; }
 
     const t = stripSource(r.title || a.title);
-    const s = stripSource(r.summary);
+    const s = endAtSentence(stripSource(r.summary), 48);
     const b = stripSource(r.body);
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
-    const img = await resolveImage(r.imgQuery || c.k, i, `${c.k} India`);
+    const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false);
 
-    seenId.add(i); seenR.add(rk); seenT.add(norm(t)); n++;
+    seenUrlKey.add(uKey); seenT.add(norm(t)); n++;
     fresh.push({
-      id: i, slug: i, rk, title: t, summary: s, highlights: hl, body: b, tags,
-      cat: c.k, date: a.date, ai: true, img
+      id: uKey, slug: uKey, urlKey: uKey, rk, title: t, summary: s, highlights: hl, body: b, tags,
+      cat: c.k, date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
     });
-    console.log(`+ [${c.k}] (${words(b)}w) ${t.slice(0, 50)}`);
+    console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);
   }
 }
 
-// Backfill legacy short articles or pollinations-watermarked images so existing homepage articles also become rich
+// Self-host legacy remote images without touching valid content
 let backfilled = 0;
-const catLabel = Object.fromEntries(CATS.map(c => [c.k, c.h]));
 const upgradedOld = [];
 for (const item of old) {
-  const needsBody = !item.body || words(item.body) < 100;
-  const needsImg = item.img && (item.img.includes('pollinations.ai') || item.img.startsWith('http'));
-  if ((AI || GROQ) && !stop && backfilled < BACKFILL_MAX && Date.now() < DEADLINE && aiFails < 4 && (needsBody || needsImg)) {
-    if (needsBody) {
-      await sleep(4200);
-      const r = await backfillPrompt(item, catLabel[item.cat] || item.cat);
-      if (r) {
-        aiFails = 0;
-        backfilled++;
-        const img = needsImg
-          ? (item.img.startsWith('http') && !item.img.includes('pollinations.ai')
-              ? (await selfHostWebp(item.img, item.slug) || await resolveImage(r.imgQuery || item.title, item.slug))
-              : await resolveImage(r.imgQuery || item.title, item.slug))
-          : item.img;
-        upgradedOld.push({
-          ...item,
-          title: stripSource(r.title || item.title),
-          summary: stripSource(r.summary || item.summary),
-          highlights: Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : (item.highlights || []),
-          body: stripSource(r.body),
-          tags: Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : (item.tags || []),
-          img, ai: true
-        });
-        console.log(`~ backfilled (${words(r.body)}w): ${item.title.slice(0, 45)}`);
-        continue;
-      } else {
-        aiFails++;
-      }
-    } else if (needsImg) {
-      const img = (item.img.startsWith('http') && !item.img.includes('pollinations.ai'))
-        ? (await selfHostWebp(item.img, item.slug) || '')
-        : await resolveImage(item.title, item.slug);
-      backfilled++;
-      upgradedOld.push({ ...item, img });
-      continue;
-    }
+  if (backfilled < BACKFILL_MAX && item.img && item.img.startsWith('http') && !item.img.includes('pollinations.ai')) {
+    const localPath = await selfHostWebp(item.img, item.slug);
+    backfilled++;
+    upgradedOld.push({ ...item, img: localPath || '' });
+  } else {
+    upgradedOld.push({ ...item, summary: endAtSentence(item.summary, 48) });
   }
-  upgradedOld.push(item);
 }
 
 const out = [...fresh, ...upgradedOld]
@@ -394,14 +407,12 @@ const out = [...fresh, ...upgradedOld]
 
 fs.writeFileSync(file, JSON.stringify(out, null, 1));
 try { fs.writeFileSync('.fresh.json', JSON.stringify(fresh.map(x => x.slug))); } catch {}
-// Prune orphaned self-hosted images for evicted articles
 try {
   if (fs.existsSync('public/img')) {
     const activeSlugs = new Set(out.map(x => x.slug));
     for (const fn of fs.readdirSync('public/img')) {
-      const base = fn.replace(/\.[^.]+$/, '');
-      if (!activeSlugs.has(base)) fs.unlinkSync(`public/img/${fn}`);
+      if (!activeSlugs.has(fn.replace(/\.[^.]+$/, ''))) fs.unlinkSync(`public/img/${fn}`);
     }
   }
 } catch {}
-console.log('saved', out.length, 'new', fresh.length, 'backfilled', backfilled);
+console.log('saved', out.length, 'new', fresh.length, 'aiCalls', aiCalls);

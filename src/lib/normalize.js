@@ -1,12 +1,23 @@
-// Pure function (no JSON/Astro imports) so Node can test it. Used by every page.
+// Pure function (no JSON/Astro imports) so Node can test it. Used by every page and clean-news.
 import { CATS, CAT_ALIAS } from '../cats.js';
 
 const norm = s => String(s || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 const clean = s => String(s || '')
   .replace(/\s*(?:पूरी\s*)?खबर\s*स्रोत\s*पर\s*पढ\S*/g, '')
+  .replace(/(?:जानकारी\s*सामने\s*आई\s*है|बड़ी\s*खबर\s*सामने\s*आ\s*रही\s*है)[।.]?/g, '')
   .replace(/[ \t]+\n/g, '\n')
   .trim();
 const wordCount = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+
+export function endAtSentence(text, maxWords = 0) {
+  const s = clean(text).replace(/\.\.\.+|…+$/g, '').trim();
+  if (!s) return '';
+  const words = s.split(/\s+/);
+  const clipped = maxWords > 0 && words.length > maxWords ? words.slice(0, maxWords).join(' ') : s;
+  const lastEnd = Math.max(clipped.lastIndexOf('।'), clipped.lastIndexOf('.'), clipped.lastIndexOf('?'), clipped.lastIndexOf('!'));
+  if (lastEnd > 10) return clipped.slice(0, lastEnd + 1).trim();
+  return /[.।?!]$/.test(s) ? s : s + '।';
+}
 
 export const sized = (u, w, h) => !u ? '' : String(u).replace(/width=\d+/, 'width=' + w).replace(/height=\d+/, 'height=' + h);
 
@@ -27,19 +38,19 @@ export function normalize(raw) {
     if (!title || seenSlug.has(slug) || seenTitle.has(tk)) continue;
     seenSlug.add(slug); seenTitle.add(tk);
     const d = new Date(r.date);
-    const summary = clean(r.summary);
+    const summary = endAtSentence(r.summary, 48);
     const body = clean(r.body);
     const highlights = Array.isArray(r.highlights) ? r.highlights.map(clean).filter(Boolean).slice(0, 5) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 6) : [];
     const wc = wordCount(body || summary);
     const readTime = Math.max(1, Math.ceil(wc / 180));
     const rawImg = String(r.img || '');
-    // Ignore legacy watermarked pollinations URLs in favor of clean category cover if needed, or keep valid photos
+    // Never hotlink pollinations.ai at page load; only keep self-hosted or valid stock URLs
     const img = rawImg.includes('pollinations.ai') ? '' : rawImg;
     out.push({
       id, slug, title, summary, highlights, body, tags, wc, readTime, cat,
       date: (isNaN(d.getTime()) ? new Date(0) : d).toISOString(),
-      img, ai: !!r.ai
+      img, ai: !!r.ai, aiImg: !!r.aiImg, is_breaking: !!r.is_breaking
     });
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));
