@@ -1,22 +1,22 @@
 {
- "updated": "16/12/2026, 12:33:28 am",
+ "updated": "16/12/2026, 3:28:13 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,10,177",
-   "raw": 110177,
+   "v": "₹1,09,908",
+   "raw": 109908,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,922",
-   "raw": 100922,
+   "v": "₹1,00,676",
+   "raw": 100676,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,714",
-   "raw": 127714,
+   "v": "₹1,27,158",
+   "raw": 127158,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,79,919",
+   "v": "₹41,70,988",
    "cat": "market"
   },
   {
@@ -56,66 +56,66 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$75.72",
+   "v": "$76.07",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 12,
+   "temp": 11,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 165,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "मुंबई",
+   "temp": 22,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 143,
+   "aqiText": "मध्यम"
+  },
+  {
+   "city": "लखनऊ",
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 164,
    "aqiText": "खराब"
   },
   {
-   "city": "मुंबई",
-   "temp": 24,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 130,
-   "aqiText": "मध्यम"
-  },
-  {
-   "city": "लखनऊ",
+   "city": "पटना",
    "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 155,
-   "aqiText": "खराब"
-  },
-  {
-   "city": "पटना",
-   "temp": 13,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 159,
+   "aqi": 165,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 12,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 101,
+   "aqi": 106,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 14,
+   "temp": 13,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 91,
+   "aqi": 93,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "India Women Under-19s 182/4 v Thailand Women Under-19s 78/8 *",
-  "Ahmedabad Lions 133/1 v Falcon Risers Hyderabad 134/5 *",
   "Karnataka v Bengal",
   "Uttar Pradesh v Keralam",
   "Baroda v Bihar",
-  "Gujarat v Saurashtra"
+  "Gujarat v Saurashtra",
+  "Jammu & Kashmir v Mumbai",
+  "Services v Hyderabad (India)"
  ]
 }
