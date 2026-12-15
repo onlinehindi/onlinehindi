@@ -80,7 +80,7 @@ const jsonld = [
   </div>
 
   <div class="meta" style="margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--br)">
-    <Share title={n.title} path={newsPath(n)} />
+    <Share title={n.title} path={newsPath(n)} prominent={true} />
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="fctl" aria-label="फ़ॉन्ट आकार">
         <button type="button" id="fm" title="अक्षर छोटे करें">अ-</button>
@@ -112,6 +112,11 @@ const jsonld = [
       {n.tags.map(t => <a class="tag" href={`/?q=${encodeURIComponent(t)}`}>#{t}</a>)}
     </div>
   )}
+
+  <div style="margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+    <strong style="font-size:14px">यह खबर दोस्तों के साथ शेयर करें:</strong>
+    <Share title={n.title} path={newsPath(n)} prominent={true} />
+  </div>
 
   <!-- ADSENSE: in-article slot. ads.json में enabled:true करें और slots.article में slot id डालें -->
   <Ad slot="article" />

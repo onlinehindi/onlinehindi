@@ -9,7 +9,7 @@ const sj = rd('dist/search.json'); if (!sj || !sj.startsWith('[')) fail('dist/se
 const rs = rd('dist/rss.xml'); if (!rs || !rs.includes('<rss')) fail('dist/rss.xml missing/invalid');
 const robots = rd('dist/robots.txt') || ''; if (!/Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/.test(robots)) fail('robots.txt me sitemap declared nahi');
 
-for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png', 'placeholder.svg', 'manifest.webmanifest', 'rates/index.html', 'archive/index.html', 'rashifal/index.html', 'quiz/index.html', 'stories/index.html', 'saved/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt']) {
+for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png', 'placeholder.svg', 'manifest.webmanifest', 'rates/index.html', 'archive/index.html', 'rashifal/index.html', 'quiz/index.html', 'quiz/daily/index.html', 'stories/index.html', 'saved/index.html', 'contact/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt']) {
   if (!fs.existsSync('dist/' + f)) fail('dist/' + f + ' missing');
 }
 
@@ -27,4 +27,22 @@ const art = rd(`dist/news/${dirs[0]}/index.html`);
 for (const k of ['property="og:title"', 'property="og:image"', 'twitter:card" content="summary_large_image"', '"NewsArticle"']) {
   if (!art.includes(k)) fail('article page me missing: ' + k);
 }
-console.log(`AUTO-TEST OK: ${dirs.length} article pages, ${links.length} homepage links verified`);
+
+// Verify Web Stories section & individual story decks
+const stIndex = rd('dist/stories/index.html') || fail('dist/stories/index.html missing');
+const stLinks = [...new Set([...stIndex.matchAll(/href="\/stories\/([^"\/]+)\/"/g)].map(m => m[1]))];
+if (!stLinks.length) fail('dist/stories/index.html me ek bhi story link nahi');
+for (const sl of stLinks) {
+  const sp = rd(`dist/stories/${sl}/index.html`);
+  if (!sp) fail(`broken story page -> /stories/${sl}/`);
+  if (!/^<!doctype html>/i.test(sp.trim())) fail(`/stories/${sl}/ missing <!doctype html>`);
+  if (!sp.includes('class="slide') || !sp.includes('class="cta"')) fail(`/stories/${sl}/ missing slide/cta markup`);
+}
+
+// Verify Contact & Daily GK Quiz upgrades
+const ct = rd('dist/contact/index.html') || fail('dist/contact/index.html missing');
+if (!ct.includes('formsubmit.co') || !ct.includes('name="_honey"')) fail('contact form/honeypot missing');
+const dq = rd('dist/quiz/daily/index.html') || fail('dist/quiz/daily/index.html missing');
+if (!dq.includes('en.wikipedia.org/api/rest_v1/page/random/summary')) fail('daily quiz wikipedia API missing');
+
+console.log(`AUTO-TEST OK: ${dirs.length} article pages, ${links.length} homepage links, ${stLinks.length} story decks verified`);

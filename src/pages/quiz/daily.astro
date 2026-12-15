@@ -1,0 +1,181 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="डेली GK फ़ैक्ट क्विज़ — रैंडम जनरल नॉलेज प्रश्न" desc="हर बार नए रैंडम सामान्य ज्ञान (GK) प्रश्न और रोचक तथ्य खेलें।">
+<nav class="bc" aria-label="breadcrumb">
+  <a href="/">होम</a><span>›</span><a href="/quiz/">क्विज़</a><span>›</span><span>डेली GK क्विज़</span>
+</nav>
+
+<div class="sh">
+  <h1>🧠 डेली रैंडम GK फ़ैक्ट क्विज़</h1>
+  <a href="/quiz/" class="more-lnk">स्टैटिक GK क्विज़ →</a>
+</div>
+
+<section class="stat" style="max-width:760px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <span id="dqScore" style="font-size:14px;font-weight:700;color:var(--ac)">स्कोर: 0 / 0</span>
+    <button id="dqNext" type="button" style="border:0;border-radius:10px;padding:9px 16px;background:var(--ac);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer">
+      🔄 नया प्रश्न लोड करें
+    </button>
+  </div>
+
+  <div id="dqStatus" style="font-size:14px;color:var(--mut);margin-bottom:10px">रोचक तथ्य लोड हो रहा है...</div>
+  <h2 id="dqQ" style="margin:0 0 12px;font-size:19px;line-height:1.5"></h2>
+  <p id="dqClue" style="background:var(--soft);border-left:4px solid var(--ac);padding:12px 14px;border-radius:8px;font-size:15px;line-height:1.7;margin:0 0 16px"></p>
+
+  <div id="dqOpts" style="display:grid;gap:10px"></div>
+
+  <div id="dqAnsBox" hidden style="margin-top:16px;padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--br)">
+    <strong id="dqVerdict" style="display:block;font-size:15px;margin-bottom:6px"></strong>
+    <p id="dqFact" style="margin:0;font-size:14px;line-height:1.65;color:var(--mut)"></p>
+  </div>
+</section>
+
+<script is:inline>
+(function(){
+  var WIKI_API = 'https://en.wikipedia.org/api/rest_v1/page/random/summary';
+  var FALLBACK = [
+    {
+      title: 'ISRO',
+      clue: 'भारत की राष्ट्रीय अंतरिक्ष एजेंसी कौन सी है जिसका मुख्यालय बेंगलुरु में स्थित है और जिसने चंद्रयान-3 व मंगलयान मिशन पूरे किए?',
+      fact: 'Indian Space Research Organisation (ISRO) की स्थापना 15 अगस्त 1969 को हुई थी।',
+      distractors: ['DRDO', 'BARC', 'HAL']
+    },
+    {
+      title: 'Photosynthesis',
+      clue: 'वह जैविक प्रक्रिया क्या कहलाती है जिसमें हरे पौधे सूर्य के प्रकाश की मदद से कार्बन डाइऑक्साइड और पानी से भोजन बनाते हैं?',
+      fact: 'प्रकाश संश्लेषण (Photosynthesis) के दौरान पौधे ऑक्सीजन मुक्त करते हैं जो जीवन के लिए आवश्यक है।',
+      distractors: ['Respiration', 'Transpiration', 'Fermentation']
+    },
+    {
+      title: 'Jaipur',
+      clue: 'राजस्थान की राजधानी और भारत का वह ऐतिहासिक शहर कौन सा है जिसे अपनी गुलाबी वास्तुकला के कारण "Pink City" कहा जाता है?',
+      fact: 'जयपुर की स्थापना 1727 में महाराजा सवाई जय सिंह द्वितीय ने की थी।',
+      distractors: ['Udaipur', 'Jodhpur', 'Bikaner']
+    }
+  ];
+
+  var score = 0, total = 0, locked = false, fbIdx = 0;
+  var elScore = document.getElementById('dqScore');
+  var elStatus = document.getElementById('dqStatus');
+  var elQ = document.getElementById('dqQ');
+  var elClue = document.getElementById('dqClue');
+  var elOpts = document.getElementById('dqOpts');
+  var elAns = document.getElementById('dqAnsBox');
+  var elVerd = document.getElementById('dqVerdict');
+  var elFact = document.getElementById('dqFact');
+  var btnNext = document.getElementById('dqNext');
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function maskTitle(text, title) {
+    if (!text || !title) return text;
+    var cleanTitle = title.replace(/\s*\([^)]*\)\s*/g, '').trim();
+    var out = text;
+    if (cleanTitle.length >= 2) {
+      out = out.replace(new RegExp(escapeRegExp(cleanTitle), 'gi'), '______');
+    }
+    return out;
+  }
+
+  function renderQuestion(qObj) {
+    locked = false;
+    elAns.hidden = true;
+    elQ.textContent = qObj.question;
+    elClue.textContent = qObj.clue;
+    elOpts.textContent = '';
+
+    qObj.options.forEach(function(opt) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = opt;
+      b.style.cssText = 'text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--br);background:var(--bg);color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer';
+      b.onclick = function() {
+        if (locked) return;
+        locked = true;
+        total++;
+        var ok = opt === qObj.answer;
+        if (ok) score++;
+        elScore.textContent = 'स्कोर: ' + score + ' / ' + total;
+
+        Array.prototype.forEach.call(elOpts.children, function(btn) {
+          btn.disabled = true;
+          if (btn.textContent === qObj.answer) {
+            btn.style.background = '#dcfce7';
+            btn.style.borderColor = '#16a34a';
+            btn.style.color = '#14532d';
+          } else if (btn === b && !ok) {
+            btn.style.background = '#fee2e2';
+            btn.style.borderColor = '#dc2626';
+            btn.style.color = '#7f1d1d';
+          }
+        });
+
+        elVerd.textContent = ok ? '✅ बिल्कुल सही जवाब!' : '❌ गलत जवाब — सही उत्तर: ' + qObj.answer;
+        elFact.textContent = qObj.fact;
+        elAns.hidden = false;
+      };
+      elOpts.appendChild(b);
+    });
+  }
+
+  async function loadQuiz() {
+    elStatus.textContent = 'नया GK प्रश्न तैयार हो रहा है...';
+    btnNext.disabled = true;
+    try {
+      var reqs = [0, 1, 2, 3].map(function() {
+        return fetch(WIKI_API, { cache: 'no-store' }).then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+      });
+      var results = await Promise.all(reqs);
+      var valid = results.filter(function(x) { return x && x.title && x.extract && x.extract.length > 40; });
+      if (valid.length < 4) throw new Error('Insufficient data');
+
+      // Pick entry whose extract best masks cleanly
+      valid.sort(function(a, b) { return (b.extract || '').length - (a.extract || '').length; });
+      var target = valid[0];
+      var distractors = valid.slice(1, 4).map(function(x) { return x.title; });
+      var clueText = maskTitle(target.extract, target.title);
+      if (clueText.length > 260) clueText = clueText.slice(0, 257).trim() + '...';
+
+      elStatus.textContent = 'लाइव जनरल नॉलेज (Wikipedia Random Fact)';
+      renderQuestion({
+        question: 'नीचे दिया गया तथ्य किस विषय / नाम से संबंधित है?',
+        clue: (target.description ? '[' + target.description + '] ' : '') + clueText,
+        answer: target.title,
+        options: shuffle([target.title].concat(distractors)),
+        fact: target.extract
+      });
+    } catch (e) {
+      var fb = FALLBACK[fbIdx % FALLBACK.length];
+      fbIdx++;
+      elStatus.textContent = 'ऑफ़लाइन बैकअप GK प्रश्न (नेटवर्क उपलब्ध न होने पर)';
+      renderQuestion({
+        question: 'सही विकल्प चुनें:',
+        clue: fb.clue,
+        answer: fb.title,
+        options: shuffle([fb.title].concat(fb.distractors)),
+        fact: fb.fact
+      });
+    } finally {
+      btnNext.disabled = false;
+    }
+  }
+
+  btnNext.onclick = loadQuiz;
+  loadQuiz();
+})();
+</script>
+</Base>

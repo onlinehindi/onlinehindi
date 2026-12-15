@@ -9,14 +9,14 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
 ---
 <Base title="आज के ताज़ा भाव – सोना, चांदी, शेयर बाजार और मौसम" desc="आज का सोना 24K व 22K भाव, चांदी की कीमत, USD/EUR/AED रेट, सेंसेक्स, निफ्टी 50, बिटकॉइन और भारत के प्रमुख शहरों का मौसम।">
 <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>बाज़ार भाव & मौसम</span></nav>
-<div class="sh"><h1>💹 आज के ताज़ा बाज़ार भाव</h1><span class="sm">अपडेट: {r.updated || 'जल्द'}</span></div>
+<div class="sh"><h1>💹 आज के ताज़ा बाज़ार भाव</h1><span class="sm" id="ratesUpd">अपडेट: {r.updated || 'जल्द'}</span></div>
 
 {items.length === 0 ? (
   <p class="empty">भाव जल्द अपडेट होंगे।</p>
 ) : (
-  <div class="grid">
+  <div class="grid" id="ratesGrid">
     {items.map(i => (
-      <div class="card" style="padding:16px">
+      <div class="card" data-rn={i.n} style="padding:16px">
         <span style="font-size:14px;color:var(--mut);font-weight:600">{i.n}</span>
         <strong style="font-size:24px;color:var(--ac);margin-top:6px">{i.v}</strong>
       </div>
@@ -48,14 +48,17 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
     </div>
     <script is:inline define:vars={{ g24 }}>
     (function(){
+      window.__ohGold24=g24;
       var w=document.getElementById('gw'),k=document.getElementById('gk'),o=document.getElementById('gout');
       if(!w||!k||!o)return;
       function calc(){
+        var base=Number(window.__ohGold24)||g24;
         var grams=Math.max(0,parseFloat(w.value)||0);
         var purity=parseFloat(k.value)||1;
-        var price=Math.round((g24/10)*grams*purity);
+        var price=Math.round((base/10)*grams*purity);
         o.textContent='₹'+price.toLocaleString('en-IN');
       }
+      window.__ohGoldCalc=calc;
       w.oninput=calc;k.onchange=calc;
     })();
     </script>
@@ -66,14 +69,14 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
 {weather.length === 0 ? (
   <p class="empty">मौसम डेटा जल्द अपडेट होगा।</p>
 ) : (
-  <div class="grid">
+  <div class="grid" id="wthGrid">
     {weather.map(w => (
-      <div class="card" style="padding:16px;flex-direction:row;justify-content:space-between;align-items:center">
+      <div class="card" data-wc={w.city} style="padding:16px;flex-direction:row;justify-content:space-between;align-items:center">
         <div>
           <strong style="font-size:18px">{w.city}</strong>
-          <div style="font-size:13.5px;color:var(--mut)">{w.label}{w.aqi !== null ? ` · AQI ${w.aqi} (${w.aqiText})` : ''}</div>
+          <div class="wlbl" style="font-size:13.5px;color:var(--mut)">{w.label}{w.aqi !== null ? ` · AQI ${w.aqi} (${w.aqiText})` : ''}</div>
         </div>
-        <div style="font-size:24px;font-weight:800;color:var(--ac)">{w.icon} {w.temp}°C</div>
+        <div class="wtmp" style="font-size:24px;font-weight:800;color:var(--ac)">{w.icon} {w.temp}°C</div>
       </div>
     ))}
   </div>
@@ -92,4 +95,29 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
   </div>
 )}
 <p class="empty">नोट: सोना-चांदी के दाम अंतरराष्ट्रीय बाज़ार और USD-INR दर से निकाले गए अनुमान हैं; स्थानीय सर्राफा व GST दरें अलग हो सकती हैं।</p>
+<script is:inline>
+(function(){
+  fetch('/api/gold.json').then(function(r){return r.ok?r.json():null}).then(function(g){
+    if(!g||!g.ok||!Array.isArray(g.items))return;
+    var upd=document.getElementById('ratesUpd');
+    if(upd&&g.updated)upd.textContent='लाइव अपडेट: '+g.updated;
+    g.items.forEach(function(it){
+      var val=document.querySelector('#ratesGrid [data-rn="'+it.n+'"] strong');
+      if(val)val.textContent=it.v;
+      if(it.n&&it.n.indexOf('24K')>-1&&it.raw>0){
+        window.__ohGold24=it.raw;
+        if(window.__ohGoldCalc)window.__ohGoldCalc();
+      }
+    });
+  }).catch(function(){});
+  fetch('/api/weather.json').then(function(r){return r.ok?r.json():null}).then(function(w){
+    if(!w||!w.ok||typeof w.temp!=='number')return;
+    var card=document.querySelector('#wthGrid [data-wc="'+w.city+'"]');
+    if(card){
+      var tmp=card.querySelector('.wtmp');
+      if(tmp)tmp.textContent=w.icon+' '+w.temp+'°C';
+    }
+  }).catch(function(){});
+})();
+</script>
 </Base>

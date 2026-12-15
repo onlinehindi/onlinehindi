@@ -1,22 +1,22 @@
 {
- "updated": "15/12/2026, 9:54:09 am",
+ "updated": "15/12/2026, 11:45:16 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,702",
-   "raw": 109702,
+   "v": "₹1,09,606",
+   "raw": 109606,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,487",
-   "raw": 100487,
+   "v": "₹1,00,400",
+   "raw": 100400,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,934",
-   "raw": 125934,
+   "v": "₹1,26,238",
+   "raw": 126238,
    "cat": "bullion"
   },
   {
@@ -41,81 +41,81 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,36,673",
+   "v": "₹40,83,909",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "84,562.61",
+   "v": "84,423.98",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,848.05",
+   "v": "25,892.6",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$77.51",
+   "v": "$77.91",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 153,
+   "aqi": 154,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 25,
+   "temp": 31,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 108,
+   "aqi": 112,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 15,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 153,
+   "aqi": 154,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 16,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 147,
-   "aqiText": "मध्यम"
+   "aqi": 151,
+   "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 17,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 87,
+   "aqi": 88,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 21,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 97,
+   "aqi": 98,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "India Women Under-19s v Thailand Women Under-19s",
+  "India Women Under-19s 129/2 * v Thailand Women Under-19s",
   "Ahmedabad Lions v Falcon Risers Hyderabad",
-  "Peshawar Region Blues 115/10 v Sialkot Region Blues 248/10 & 155/7 *",
-  "New Zealand Women 152/4 * v Bangladesh Women",
-  "Italy v Uganda 70/4 *",
-  "Kuwait v United Arab Emirates 50/1 *"
+  "Peshawar Region Blues 115/10 & 4 * v Sialkot Region Blues 206/10 & 248/10",
+  "New Zealand Women 177/4 v Bangladesh Women 117/9 *",
+  "Italy v Uganda 208/5 *",
+  "Kuwait v United Arab Emirates 167/5 *"
  ]
 }

@@ -1,0 +1,56 @@
+---
+// Purani website email (contact@onlinehindi.in) set hai; chahein to future mein isse badal sakte hain (FormSubmit.co free, no signup/API key needed).
+import Base from '../layouts/Base.astro';
+const CONTACT_ACTION = 'https://formsubmit.co/contact@onlinehindi.in';
+const site = Astro.site?.href || 'https://onlinehindi-three.vercel.app/';
+const nextUrl = new URL('/contact/?sent=1', site).href;
+---
+<Base title="Contact Us – संपर्क करें" desc="OnlineHindi से संपर्क करें – सुझाव, शिकायत, सुधार या विज्ञापन के लिए संदेश भेजें।">
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>Contact Us</span></nav>
+
+<div class="stat">
+  <h1>संपर्क करें (Contact Us)</h1>
+  <p>सुझाव, शिकायत, सुधार या विज्ञापन के लिए आप हमें सीधे ईमेल कर सकते हैं: <b style="color:var(--ac)">contact@onlinehindi.in</b> या नीचे दिया गया फॉर्म भरें। हम हर संदेश का जवाब 2-3 कार्यदिवस में देने की कोशिश करते हैं।</p>
+
+  <div id="cSent" hidden style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:14px 16px;border-radius:12px;margin:16px 0;font-weight:700">
+    ✅ धन्यवाद! आपका संदेश सफलतापूर्वक भेज दिया गया है। हम जल्द ही आपसे संपर्क करेंगे।
+  </div>
+
+  <form id="cForm" action={CONTACT_ACTION} method="POST" style="display:grid;gap:14px;margin-top:18px">
+    <input type="hidden" name="_subject" value="OnlineHindi वेबसाइट से नया संदेश">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value={nextUrl}>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
+
+    <div>
+      <label for="cname" style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">आपका नाम *</label>
+      <input id="cname" name="name" type="text" required minlength="2" maxlength="80" placeholder="अपना पूरा नाम लिखें" style="width:100%;padding:11px 14px;font:inherit;border:1px solid var(--br);border-radius:10px;background:var(--soft);color:var(--fg)">
+    </div>
+
+    <div>
+      <label for="cemail" style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">ईमेल पता *</label>
+      <input id="cemail" name="email" type="email" required placeholder="name@example.com" style="width:100%;padding:11px 14px;font:inherit;border:1px solid var(--br);border-radius:10px;background:var(--soft);color:var(--fg)">
+    </div>
+
+    <div>
+      <label for="csubj" style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">विषय *</label>
+      <input id="csubj" name="subject" type="text" required minlength="3" maxlength="120" placeholder="जैसे: खबर सुधार / विज्ञापन / सुझाव" style="width:100%;padding:11px 14px;font:inherit;border:1px solid var(--br);border-radius:10px;background:var(--soft);color:var(--fg)">
+    </div>
+
+    <div>
+      <label for="cmsg" style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">आपका संदेश *</label>
+      <textarea id="cmsg" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="अपना संदेश विस्तार से लिखें..." style="width:100%;padding:11px 14px;font:inherit;border:1px solid var(--br);border-radius:10px;background:var(--soft);color:var(--fg);resize:vertical"></textarea>
+    </div>
+
+    <button type="submit" class="btn-more" style="margin:6px 0 0;width:fit-content">📩 संदेश भेजें</button>
+  </form>
+</div>
+
+<script is:inline>
+(function(){
+  if(location.search.indexOf('sent=1')>-1){
+    var b=document.getElementById('cSent');if(b)b.hidden=false;
+  }
+})();
+</script>
+</Base>

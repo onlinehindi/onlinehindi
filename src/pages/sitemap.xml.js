@@ -9,6 +9,7 @@ export const GET = ({ site }) => {
     u('/', now, 'hourly', '1.0'),
     u('/stories/', now, 'hourly', '0.8'),
     u('/quiz/', now, 'daily', '0.8'),
+    u('/quiz/daily/', now, 'daily', '0.7'),
     u('/rashifal/', now, 'daily', '0.8'),
     u('/rates/', now, 'hourly', '0.8'),
     u('/archive/', now, 'hourly', '0.7'),

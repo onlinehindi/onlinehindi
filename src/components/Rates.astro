@@ -21,10 +21,10 @@ const hasRates = Array.isArray(r.items) && r.items.length > 0;
 
       {hasRates && (
         <div data-sp="mkt">
-          <div class="rl">
-            {r.items.slice(0, 8).map(i => <div class="ri"><span>{i.n}</span><b>{i.v}</b></div>)}
+          <div class="rl" id="sbRatesList">
+            {r.items.slice(0, 8).map(i => <div class="ri" data-rn={i.n}><span>{i.n}</span><b>{i.v}</b></div>)}
           </div>
-          <small>अपडेट: {r.updated} · <a href="/rates/" style="color:var(--ac);font-weight:700">सोना कैलकुलेटर →</a></small>
+          <small id="sbRatesUpd">अपडेट: {r.updated} · <a href="/rates/" style="color:var(--ac);font-weight:700">सोना कैलकुलेटर →</a></small>
         </div>
       )}
 
@@ -40,9 +40,9 @@ const hasRates = Array.isArray(r.items) && r.items.length > 0;
 
       {weather.length > 0 && (
         <div data-sp="wth" hidden>
-          <div class="wgrid">
+          <div class="wgrid" id="sbWthGrid">
             {weather.slice(0, 6).map(w => (
-              <div class="wi">
+              <div class="wi" data-wc={w.city}>
                 <div>
                   <span>{w.icon} {w.city}</span>
                   {w.aqi !== null && <small style="margin:0;font-size:10.5px">AQI {w.aqi}</small>}
@@ -64,6 +64,22 @@ const hasRates = Array.isArray(r.items) && r.items.length > 0;
         d.querySelectorAll('[data-st]').forEach(function(x){x.classList.toggle('on',x===b)});
         d.querySelectorAll('[data-sp]').forEach(function(p){p.hidden=p.getAttribute('data-sp')!==k});
       });
+      fetch('/api/gold.json').then(function(r){return r.ok?r.json():null}).then(function(g){
+        if(!g||!g.ok||!Array.isArray(g.items))return;
+        g.items.forEach(function(it){
+          var row=d.querySelector('#sbRatesList [data-rn="'+it.n+'"] b');
+          if(row)row.textContent=it.v;
+        });
+      }).catch(function(){});
+      fetch('/api/weather.json').then(function(r){return r.ok?r.json():null}).then(function(w){
+        if(!w||!w.ok||typeof w.temp!=='number')return;
+        var card=d.querySelector('#sbWthGrid [data-wc="'+w.city+'"]');
+        if(card){
+          var sp=card.querySelector('span'),b=card.querySelector('b');
+          if(sp)sp.textContent=w.icon+' '+w.city;
+          if(b)b.textContent=w.temp+'°C';
+        }
+      }).catch(function(){});
     })();
     </script>
   </div>

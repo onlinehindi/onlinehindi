@@ -98,6 +98,11 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     </section>
   )}
 
+  <section id="trendsSec" hidden aria-label="भारत में ट्रेंडिंग विषय" style="margin-top:24px;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:18px 20px">
+    <div class="sh" style="margin:0 0 12px"><h2 style="font-size:18px;margin:0">🔥 Trending in India <small style="font-size:12px;font-weight:500;color:var(--mut)">(भारत में ट्रेंडिंग)</small></h2><span class="sm" style="color:var(--mut)">लाइव अपडेट</span></div>
+    <div id="trendsList" style="display:flex;flex-wrap:wrap;gap:9px"></div>
+  </section>
+
   {tabCats.length > 0 && (
     <section id="catExplorer" aria-label="श्रेणी के अनुसार खबरें">
       <div class="sh"><h2>श्रेणी के अनुसार पढ़ें</h2><a id="catAllLnk" class="more-lnk" href={catPath(firstTab)}>सभी देखें →</a></div>
@@ -194,6 +199,27 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     fc.onclick=function(){fm.hidden=true};
     fm.onclick=function(e){if(e.target===fm)fm.hidden=true};
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fm.hidden)fm.hidden=true});
+  }
+
+  var ts=document.getElementById('trendsSec'),tl=document.getElementById('trendsList');
+  if(ts&&tl){
+    fetch('/api/trends.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.ok||!Array.isArray(d.items)||!d.items.length)return;
+      tl.textContent='';
+      d.items.slice(0,10).forEach(function(item,idx){
+        var pill=document.createElement('span');
+        pill.style.cssText='display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--br);font-size:13px;font-weight:600';
+        var num=document.createElement('b');num.style.color='var(--ac)';num.textContent='#'+(idx+1);
+        var txt=document.createElement('span');txt.textContent=item.title;
+        pill.appendChild(num);pill.appendChild(txt);
+        if(item.traffic){
+          var tr=document.createElement('small');tr.style.cssText='color:var(--mut);font-weight:500;font-size:11px';tr.textContent='· '+item.traffic;
+          pill.appendChild(tr);
+        }
+        tl.appendChild(pill);
+      });
+      ts.hidden=false;
+    }).catch(function(){});
   }
 })();
 </script>
