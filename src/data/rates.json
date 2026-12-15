@@ -1,22 +1,22 @@
 {
- "updated": "15/12/2026, 11:45:16 am",
+ "updated": "15/12/2026, 1:02:06 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,606",
-   "raw": 109606,
+   "v": "₹1,09,930",
+   "raw": 109930,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,400",
-   "raw": 100400,
+   "v": "₹1,00,695",
+   "raw": 100695,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,26,238",
-   "raw": 126238,
+   "v": "₹1,27,288",
+   "raw": 127288,
    "cat": "bullion"
   },
   {
@@ -41,45 +41,45 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹40,83,909",
+   "v": "₹40,74,181",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "84,423.98",
+   "v": "84,563.32",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,892.6",
+   "v": "25,933.15",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$77.91",
+   "v": "$77.73",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 154,
+   "aqi": 155,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 31,
+   "temp": 32,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 112,
+   "aqi": 114,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 18,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 154,
@@ -95,7 +95,7 @@
   },
   {
    "city": "जयपुर",
-   "temp": 20,
+   "temp": 21,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 88,
@@ -103,7 +103,7 @@
   },
   {
    "city": "भोपाल",
-   "temp": 21,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 98,
@@ -111,11 +111,11 @@
   }
  ],
  "cricket": [
-  "India Women Under-19s 129/2 * v Thailand Women Under-19s",
+  "India Women Under-19s 182/4 v Thailand Women Under-19s 26/1 *",
   "Ahmedabad Lions v Falcon Risers Hyderabad",
-  "Peshawar Region Blues 115/10 & 4 * v Sialkot Region Blues 206/10 & 248/10",
+  "Peshawar Region Blues 43/2 & 115/10 * v Sialkot Region Blues 248/10 & 206/10",
   "New Zealand Women 177/4 v Bangladesh Women 117/9 *",
-  "Italy v Uganda 208/5 *",
-  "Kuwait v United Arab Emirates 167/5 *"
+  "Italy 20/1 * v Uganda 269/8",
+  "Kuwait 13 * v United Arab Emirates 205/10"
  ]
 }
