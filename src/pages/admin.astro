@@ -1,0 +1,557 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="एडमिन पैनल (Admin Dashboard)" desc="OnlineHindi एडमिन डैशबोर्ड — नए लेख लिखें, संपादित करें और प्रकाशित करें।" noindex={true}>
+<style is:inline>
+.adm-wrap{max-width:960px;margin:0 auto}
+.adm-card{background:var(--card);border:1px solid var(--br);border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(15,23,42,.06)}
+.adm-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--br)}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.adm-tab{padding:9px 16px;border-radius:99px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.adm-tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.adm-fld{margin-bottom:14px}
+.adm-fld label{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;margin-bottom:5px}
+.adm-inp{width:100%;padding:11px 14px;font:inherit;font-size:15px;border:1px solid var(--br);border-radius:10px;background:var(--soft);color:var(--fg)}
+.adm-inp:focus{outline:2px solid var(--ac);border-color:transparent}
+.adm-row{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:680px){.adm-row{grid-template-columns:1fr 1fr}}
+.dropzone{border:2px dashed var(--br);border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:var(--soft);transition:.15s}
+.dropzone.drag{border-color:var(--ac);background:var(--tint)}
+.dropzone img{max-height:190px;border-radius:10px;margin-top:10px;object-fit:cover}
+.adm-btn{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.adm-btn.pri{background:var(--ac);color:#fff}.adm-btn.sec{background:var(--soft);color:var(--fg);border:1px solid var(--br)}.adm-btn.ai{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff}
+.adm-btn:disabled{opacity:.55;cursor:not-allowed}
+.adm-msg{padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:14px}
+.adm-msg.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.adm-msg.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.adm-plist{display:grid;gap:12px}
+.adm-pitem{background:var(--soft);border:1px solid var(--br);border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.adm-badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--br)}
+.adm-badge.pub{color:#15803d;border-color:#86efac;background:#dcfce7}
+.adm-badge.drf{color:#b45309;border-color:#fcd34d;background:#fef3c7}
+.adm-pills{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+</style>
+
+<div class="adm-wrap">
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="adm-card" style="max-width:440px;margin:20px auto">
+    <h1 style="margin:0 0 6px;font-size:23px">🔐 एडमिन लॉगिन</h1>
+    <p style="margin:0 0 16px;font-size:14px;color:var(--mut)">OnlineHindi डैशबोर्ड में प्रवेश करने के लिए लॉगिन करें।</p>
+    <div id="loginErr" class="adm-msg err" hidden></div>
+    <form id="loginForm">
+      <div class="adm-fld">
+        <label for="lu">यूज़रनेम (ID)</label>
+        <input id="lu" class="adm-inp" type="text" value="admin" required autocomplete="username">
+      </div>
+      <div class="adm-fld">
+        <label for="lp">पासवर्ड</label>
+        <input id="lp" class="adm-inp" type="password" required autocomplete="current-password" placeholder="पासवर्ड दर्ज करें">
+      </div>
+      <button id="lBtn" class="adm-btn pri" type="submit" style="width:100%;justify-content:center">लॉगिन करें →</button>
+    </form>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <section id="dashView" class="adm-card" hidden>
+    <div class="adm-top">
+      <div>
+        <h1 style="margin:0;font-size:22px">🛠️ OnlineHindi एडमिन पैनल</h1>
+        <div id="sysStatus" class="adm-pills" style="margin-top:4px"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="/" class="adm-btn sec">🌐 साइट देखें</a>
+        <button id="logoutBtn" type="button" class="adm-btn sec">🚪 लॉगआउट</button>
+      </div>
+    </div>
+
+    <div class="adm-tabs" role="tablist">
+      <button type="button" class="adm-tab on" data-tab="write">✍️ नया लेखन</button>
+      <button type="button" class="adm-tab" data-tab="list">📰 मेरे लेख (<span id="postCount">0</span>)</button>
+      <button type="button" class="adm-tab" data-tab="settings">⚙️ Settings</button>
+    </div>
+
+    <div id="dashMsg" class="adm-msg" hidden></div>
+
+    <!-- TAB 1: NEW / EDIT POST -->
+    <div data-pane="write">
+      <form id="postForm">
+        <input type="hidden" id="editId" value="">
+        <div class="adm-fld">
+          <label for="pTitle">
+            <span>लेख का शीर्षक * (कम से कम 10 अक्षर)</span>
+            <small id="titleCnt" style="color:var(--mut)">0 / 220 अक्षर</small>
+          </label>
+          <input id="pTitle" class="adm-inp" type="text" required minlength="10" maxlength="220" placeholder="उदाहरण: भारत ने अंतरिक्ष मिशन में नया कीर्तिमान स्थापित किया">
+        </div>
+
+        <div class="adm-row">
+          <div class="adm-fld">
+            <label for="pCat">श्रेणी (Category) *</label>
+            <select id="pCat" class="adm-inp">
+              <option value="राजनीति">राजनीति</option>
+              <option value="खेल">खेल</option>
+              <option value="मनोरंजन">मनोरंजन</option>
+              <option value="तकनीक">तकनीक</option>
+              <option value="व्यापार">व्यापार</option>
+              <option value="अन्य">अन्य</option>
+            </select>
+          </div>
+          <div class="adm-fld">
+            <label for="pTags">टैग्स (कॉमा से अलग करें)</label>
+            <input id="pTags" class="adm-inp" type="text" placeholder="भारत, खबर, अपडेट">
+          </div>
+        </div>
+
+        <!-- IMAGE DROP BOX -->
+        <div class="adm-fld">
+          <label><span>कवर इमेज (ड्रैग-ड्रॉप या क्लिक करके अपलोड करें)</span><small id="imgStatus" style="color:var(--mut)">JPG / PNG / WebP</small></label>
+          <div id="dropZone" class="dropzone" tabindex="0">
+            <input id="imgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <div id="dropText">📁 यहाँ इमेज ड्रॉप करें या <b>ब्राउज़ करने के लिए क्लिक करें</b> (मुफ़्त Vercel Blob अपलोड)</div>
+            <img id="imgPreview" alt="Preview" hidden>
+          </div>
+          <input id="pImg" class="adm-inp" type="url" style="margin-top:8px" placeholder="या सीधे इमेज URL पेस्ट करें (अपलोड होने पर अपने-आप भरेगा)">
+        </div>
+
+        <div class="adm-fld">
+          <label for="pContent">
+            <span>पूरा लेख * (खाली लाइन = नया पैराग्राफ़; **bold** या ## हेडिंग समर्थित)</span>
+            <small id="contentCnt" style="color:var(--mut)">0 अक्षर</small>
+          </label>
+          <textarea id="pContent" class="adm-inp" rows="12" required placeholder="यहाँ पूरा समाचार या लेख लिखें...&#10;&#10;नए पैराग्राफ़ के लिए एक खाली लाइन छोड़ें।"></textarea>
+        </div>
+
+        <div class="adm-fld">
+          <label for="pSummary">सारांश (Summary) — खाली छोड़ने पर पहली 2 पंक्तियाँ स्वतः जुड़ जाएंगी</label>
+          <textarea id="pSummary" class="adm-inp" rows="3" placeholder="लेख का 2-3 पंक्ति का संक्षिप्त सारांश (वैकल्पिक)"></textarea>
+        </div>
+
+        <div class="adm-row" style="align-items:center">
+          <div class="adm-fld" style="margin:0">
+            <label for="pStatus">प्रकाशन स्थिति (Status)</label>
+            <select id="pStatus" class="adm-inp">
+              <option value="published">🚀 प्रकाशित (Published)</option>
+              <option value="draft">📝 ड्राफ्ट (Draft)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px">
+            <button id="aiRewriteBtn" type="button" class="adm-btn ai" title="Gemini AI से भाषा और सारांश सुधारें">✨ AI से Rewrite</button>
+            <button id="cancelEditBtn" type="button" class="adm-btn sec" hidden>रद्द करें</button>
+            <button id="savePostBtn" type="submit" class="adm-btn pri">प्रकाशित करें</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAB 2: MY MANUAL POSTS -->
+    <div data-pane="list" hidden>
+      <div class="adm-fld">
+        <input id="postSearch" class="adm-inp" type="search" placeholder="🔍 अपने मैनुअल लेख खोजें (शीर्षक, श्रेणी या टैग)...">
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);margin:0 0 12px">ℹ️ यहाँ केवल आपके मैनुअल लेख दिखते हैं। ऑटोमैटिक RSS खबरें सुरक्षित हैं और यहाँ से नहीं हटतीं।</p>
+      <div id="postsList" class="adm-plist"></div>
+    </div>
+
+    <!-- TAB 3: SETTINGS (PASSWORD CHANGE) -->
+    <div data-pane="settings" hidden>
+      <h2 style="margin:0 0 12px;font-size:18px">🔑 एडमिन पासवर्ड बदलें</h2>
+      <form id="passForm" style="max-width:440px">
+        <div class="adm-fld">
+          <label for="oldPass">पुराना पासवर्ड *</label>
+          <input id="oldPass" class="adm-inp" type="password" required autocomplete="current-password">
+        </div>
+        <div class="adm-fld">
+          <label for="newPass">नया पासवर्ड * (कम से कम 8 अक्षर)</label>
+          <input id="newPass" class="adm-inp" type="password" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="adm-fld">
+          <label for="confPass">नया पासवर्ड कन्फ़र्म करें *</label>
+          <input id="confPass" class="adm-inp" type="password" required minlength="8" autocomplete="new-password">
+        </div>
+        <button id="passBtn" type="submit" class="adm-btn pri">पासवर्ड अपडेट करें</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+(function(){
+  var loginView = document.getElementById('loginView');
+  var dashView = document.getElementById('dashView');
+  var loginForm = document.getElementById('loginForm');
+  var loginErr = document.getElementById('loginErr');
+  var dashMsg = document.getElementById('dashMsg');
+  var sysStatus = document.getElementById('sysStatus');
+
+  var pTitle = document.getElementById('pTitle');
+  var titleCnt = document.getElementById('titleCnt');
+  var pCat = document.getElementById('pCat');
+  var pTags = document.getElementById('pTags');
+  var pImg = document.getElementById('pImg');
+  var pContent = document.getElementById('pContent');
+  var contentCnt = document.getElementById('contentCnt');
+  var pSummary = document.getElementById('pSummary');
+  var pStatus = document.getElementById('pStatus');
+  var editId = document.getElementById('editId');
+  var savePostBtn = document.getElementById('savePostBtn');
+  var cancelEditBtn = document.getElementById('cancelEditBtn');
+  var aiRewriteBtn = document.getElementById('aiRewriteBtn');
+
+  var dropZone = document.getElementById('dropZone');
+  var imgFile = document.getElementById('imgFile');
+  var imgPreview = document.getElementById('imgPreview');
+  var imgStatus = document.getElementById('imgStatus');
+
+  var postsList = document.getElementById('postsList');
+  var postCount = document.getElementById('postCount');
+  var postSearch = document.getElementById('postSearch');
+  var allPosts = [];
+
+  function showMsg(text, ok) {
+    dashMsg.textContent = text;
+    dashMsg.className = 'adm-msg ' + (ok ? 'ok' : 'err');
+    dashMsg.hidden = false;
+    setTimeout(function(){ dashMsg.hidden = true; }, 6000);
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('[data-tab]').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
+    document.querySelectorAll('[data-pane]').forEach(function(p){ p.hidden = p.dataset.pane !== tab; });
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(function(b){
+    b.onclick = function(){ switchTab(b.dataset.tab); };
+  });
+
+  function updateCounts() {
+    var tl = (pTitle.value || '').trim().length;
+    titleCnt.textContent = tl + ' / 220 अक्षर';
+    titleCnt.style.color = tl >= 10 ? '#15803d' : 'var(--mut)';
+    contentCnt.textContent = (pContent.value || '').trim().length + ' अक्षर';
+  }
+  pTitle.addEventListener('input', updateCounts);
+  pContent.addEventListener('input', updateCounts);
+
+  pImg.addEventListener('input', function(){
+    if (pImg.value.trim()) { imgPreview.src = pImg.value.trim(); imgPreview.hidden = false; }
+    else { imgPreview.hidden = true; }
+  });
+
+  // Compress image client-side with Canvas (WebP, max 1200px) so free Blob & serverless quotas stay tiny
+  function compressImage(file) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function(){ reject(new Error('फ़ाइल पढ़ने में त्रुटि')); };
+      reader.onload = function(){
+        var img = new Image();
+        img.onerror = function(){ reject(new Error('अमान्य इमेज फ़ाइल')); };
+        img.onload = function(){
+          var maxW = 1200;
+          var w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          var outType = 'image/webp';
+          var dataUrl = canvas.toDataURL(outType, 0.82);
+          if (!dataUrl.startsWith('data:image/webp')) {
+            outType = 'image/jpeg';
+            dataUrl = canvas.toDataURL(outType, 0.84);
+          }
+          resolve({ contentType: outType, dataBase64: dataUrl.split(',')[1] });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFileUpload(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      showMsg('कृपया केवल JPG, PNG, WebP या GIF इमेज चुनें।', false);
+      return;
+    }
+    imgStatus.textContent = '⏳ इमेज अपलोड हो रही है...';
+    imgPreview.src = URL.createObjectURL(file);
+    imgPreview.hidden = false;
+    try {
+      var compressed = await compressImage(file);
+      var resp = await fetch('/api/upload-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename: file.name,
+          contentType: compressed.contentType,
+          dataBase64: compressed.dataBase64
+        })
+      });
+      var data = await resp.json();
+      if (!resp.ok || !data.ok) throw new Error(data.error || 'अपलोड विफल');
+      pImg.value = data.url;
+      imgPreview.src = data.url;
+      imgStatus.textContent = data.storage === 'vercel-blob' ? '✅ Blob में सेव हो गई' : '✅ इमेज तैयार है';
+      showMsg('इमेज सफलतापूर्वक अपलोड हो गई!', true);
+    } catch (err) {
+      imgStatus.textContent = '❌ अपलोड विफल';
+      showMsg(err.message || 'इमेज अपलोड नहीं हो सकी।', false);
+    }
+  }
+
+  dropZone.onclick = function(){ imgFile.click(); };
+  imgFile.onchange = function(){ if (imgFile.files[0]) handleFileUpload(imgFile.files[0]); };
+  dropZone.addEventListener('dragover', function(e){ e.preventDefault(); dropZone.classList.add('drag'); });
+  dropZone.addEventListener('dragleave', function(){ dropZone.classList.remove('drag'); });
+  dropZone.addEventListener('drop', function(e){
+    e.preventDefault(); dropZone.classList.remove('drag');
+    if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
+  });
+
+  function resetEditor() {
+    editId.value = '';
+    document.getElementById('postForm').reset();
+    imgPreview.hidden = true;
+    imgStatus.textContent = 'JPG / PNG / WebP';
+    savePostBtn.textContent = 'प्रकाशित करें';
+    cancelEditBtn.hidden = true;
+    updateCounts();
+  }
+  cancelEditBtn.onclick = resetEditor;
+
+  function renderPosts() {
+    var q = (postSearch.value || '').toLowerCase().trim();
+    var filtered = allPosts.filter(function(p){
+      if (!q) return true;
+      return (p.title + ' ' + p.category + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(q);
+    });
+    postCount.textContent = allPosts.length;
+    postsList.textContent = '';
+    if (!filtered.length) {
+      var empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = allPosts.length ? 'खोज से मेल खाने वाला कोई लेख नहीं मिला।' : 'अभी कोई मैनुअल लेख नहीं है। "✍️ नया लेखन" से पहला लेख जोड़ें!';
+      postsList.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function(p){
+      var row = document.createElement('div');
+      row.className = 'adm-pitem';
+
+      var info = document.createElement('div');
+      info.style.flex = '1'; info.style.minWidth = '220px';
+      var title = document.createElement('strong');
+      title.style.display = 'block'; title.style.fontSize = '15.5px'; title.style.marginBottom = '4px';
+      title.textContent = p.title;
+      var meta = document.createElement('div');
+      meta.style.display = 'flex'; meta.style.gap = '8px'; meta.style.flexWrap = 'wrap'; meta.style.alignItems = 'center';
+      var st = document.createElement('span');
+      st.className = 'adm-badge ' + (p.status === 'draft' ? 'drf' : 'pub');
+      st.textContent = p.status === 'draft' ? '📝 ड्राफ्ट' : '✅ प्रकाशित';
+      var cat = document.createElement('span');
+      cat.className = 'adm-badge';
+      cat.textContent = p.category || 'अन्य';
+      var dt = document.createElement('small');
+      dt.style.color = 'var(--mut)';
+      dt.textContent = new Date(p.date).toLocaleDateString('hi-IN');
+      meta.appendChild(st); meta.appendChild(cat); meta.appendChild(dt);
+      info.appendChild(title); info.appendChild(meta);
+
+      var acts = document.createElement('div');
+      acts.style.display = 'flex'; acts.style.gap = '8px'; acts.style.flexWrap = 'wrap';
+
+      var btnPrev = document.createElement('a');
+      btnPrev.href = '/news/' + p.slug + '/';
+      btnPrev.target = '_blank';
+      btnPrev.className = 'adm-btn sec';
+      btnPrev.textContent = '👁️ Preview';
+
+      var btnEdit = document.createElement('button');
+      btnEdit.type = 'button';
+      btnEdit.className = 'adm-btn sec';
+      btnEdit.textContent = '✏️ Edit';
+      btnEdit.onclick = function(){
+        editId.value = p.id;
+        pTitle.value = p.title;
+        pCat.value = p.category || 'अन्य';
+        pTags.value = (p.tags || []).join(', ');
+        pImg.value = p.image || '';
+        if (p.image) { imgPreview.src = p.image; imgPreview.hidden = false; } else { imgPreview.hidden = true; }
+        pContent.value = p.content || '';
+        pSummary.value = p.summary || '';
+        pStatus.value = p.status === 'draft' ? 'draft' : 'published';
+        savePostBtn.textContent = '💾 अपडेट करें';
+        cancelEditBtn.hidden = false;
+        updateCounts();
+        switchTab('write');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      var btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'adm-btn sec';
+      btnDel.style.color = '#dc2626';
+      btnDel.textContent = '🗑️ Delete';
+      btnDel.onclick = async function(){
+        if (!confirm('क्या आप वाकई यह मैनुअल लेख हटाना चाहते हैं?')) return;
+        var r = await fetch('/api/manual-posts?id=' + encodeURIComponent(p.id), { method: 'DELETE' });
+        var d = await r.json();
+        if (d.ok) {
+          showMsg('लेख हटाया गया।', true);
+          loadPosts();
+        } else {
+          showMsg(d.error || 'हटाने में त्रुटि', false);
+        }
+      };
+
+      acts.appendChild(btnPrev); acts.appendChild(btnEdit); acts.appendChild(btnDel);
+      row.appendChild(info); row.appendChild(acts);
+      postsList.appendChild(row);
+    });
+  }
+
+  postSearch.addEventListener('input', renderPosts);
+
+  async function loadPosts() {
+    var r = await fetch('/api/manual-posts?admin=1');
+    if (r.status === 401) { loginView.hidden = false; dashView.hidden = true; return; }
+    var d = await r.json();
+    if (d.ok) { allPosts = d.items || []; renderPosts(); }
+  }
+
+  async function checkSession() {
+    try {
+      var r = await fetch('/api/auth/session');
+      var d = await r.json();
+      if (d.authenticated) {
+        loginView.hidden = true;
+        dashView.hidden = false;
+        sysStatus.textContent = 'KV: ' + (d.kvReady ? '✅ सक्रिय' : '⚠️ फ़ॉलबैक') + ' · Blob: ' + (d.blobReady ? '✅ सक्रिय' : '⚠️ लोकल') + ' · Gemini AI: ' + (d.geminiReady ? '✅ सक्रिय' : '⚠️ कुंजी अनुपस्थित');
+        loadPosts();
+      } else {
+        loginView.hidden = false;
+        dashView.hidden = true;
+      }
+    } catch {
+      loginView.hidden = false;
+    }
+  }
+
+  loginForm.onsubmit = async function(e){
+    e.preventDefault();
+    loginErr.hidden = true;
+    var r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('lu').value.trim(),
+        password: document.getElementById('lp').value
+      })
+    });
+    var d = await r.json();
+    if (r.ok && d.ok) {
+      document.getElementById('lp').value = '';
+      checkSession();
+    } else {
+      loginErr.textContent = d.error || 'गलत लॉगिन आईडी या पासवर्ड।';
+      loginErr.hidden = false;
+    }
+  };
+
+  document.getElementById('logoutBtn').onclick = async function(){
+    await fetch('/api/auth/logout', { method: 'POST' });
+    checkSession();
+  };
+
+  document.getElementById('postForm').onsubmit = async function(e){
+    e.preventDefault();
+    if ((pTitle.value || '').trim().length < 10) {
+      showMsg('शीर्षक कम से कम 10 अक्षरों का होना चाहिए।', false);
+      return;
+    }
+    savePostBtn.disabled = true;
+    try {
+      var isEdit = !!editId.value;
+      var resp = await fetch('/api/manual-posts', {
+        method: isEdit ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editId.value || '',
+          isEdit: isEdit,
+          title: pTitle.value.trim(),
+          category: pCat.value,
+          tags: pTags.value,
+          image: pImg.value.trim(),
+          content: pContent.value,
+          summary: pSummary.value,
+          status: pStatus.value
+        })
+      });
+      var d = await resp.json();
+      if (!resp.ok || !d.ok) throw new Error(d.error || 'सेव करने में त्रुटि');
+      showMsg((isEdit ? 'लेख अपडेट हो गया!' : 'लेख प्रकाशित हो गया!') + ' URL: /news/' + d.post.slug + '/', true);
+      resetEditor();
+      loadPosts();
+      switchTab('list');
+    } catch (err) {
+      showMsg(err.message, false);
+    } finally {
+      savePostBtn.disabled = false;
+    }
+  };
+
+  aiRewriteBtn.onclick = async function(){
+    var txt = (pContent.value || '').trim();
+    if (txt.length < 500) {
+      showMsg('AI Rewrite के लिए लेख कम से कम 500 अक्षरों का होना चाहिए (अभी ' + txt.length + ' अक्षर हैं)।', false);
+      return;
+    }
+    aiRewriteBtn.disabled = true;
+    aiRewriteBtn.textContent = '⏳ AI लिख रहा है...';
+    try {
+      var resp = await fetch('/api/rewrite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: editId.value ? ('manual-' + editId.value) : '',
+          title: pTitle.value.trim(),
+          content: txt,
+          forceAdmin: true
+        })
+      });
+      var d = await resp.json();
+      if (!d.ok) throw new Error('Gemini AI अभी उपलब्ध नहीं है या दर सीमा (rate limit) पूरी हो गई है।');
+      if (d.heading) pTitle.value = d.heading;
+      if (Array.isArray(d.summaryLines) && d.summaryLines.length) pSummary.value = d.summaryLines.join(' ');
+      pContent.value = d.content;
+      updateCounts();
+      showMsg('✨ AI द्वारा नया SEO शीर्षक, सारांश और लेख तैयार है! समीक्षा करके प्रकाशित करें।', true);
+    } catch (err) {
+      showMsg(err.message, false);
+    } finally {
+      aiRewriteBtn.disabled = false;
+      aiRewriteBtn.textContent = '✨ AI से Rewrite';
+    }
+  };
+
+  document.getElementById('passForm').onsubmit = async function(e){
+    e.preventDefault();
+    var oldPassword = document.getElementById('oldPass').value;
+    var newPassword = document.getElementById('newPass').value;
+    var confirmPassword = document.getElementById('confPass').value;
+    var r = await fetch('/api/auth/change-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ oldPassword: oldPassword, newPassword: newPassword, confirmPassword: confirmPassword })
+    });
+    var d = await r.json();
+    if (r.ok && d.ok) {
+      document.getElementById('passForm').reset();
+      showMsg('✅ पासवर्ड सफलतापूर्वक बदल गया!', true);
+    } else {
+      showMsg(d.error || 'पासवर्ड बदलने में त्रुटि।', false);
+    }
+  };
+
+  updateCounts();
+  checkSession();
+})();
+</script>
+</Base>

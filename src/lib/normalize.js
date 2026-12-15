@@ -50,7 +50,8 @@ export function normalize(raw) {
     out.push({
       id, slug, title, summary, highlights, body, tags, wc, readTime, cat,
       date: (isNaN(d.getTime()) ? new Date(0) : d).toISOString(),
-      img, ai: !!r.ai, aiImg: !!r.aiImg, is_breaking: !!r.is_breaking
+      img, ai: !!r.ai, aiImg: !!r.aiImg, is_breaking: !!r.is_breaking,
+      isManual: !!r.isManual, manualCat: r.manualCat || ''
     });
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));

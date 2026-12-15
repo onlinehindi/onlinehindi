@@ -9,11 +9,11 @@ const sj = rd('dist/search.json'); if (!sj || !sj.startsWith('[')) fail('dist/se
 const rs = rd('dist/rss.xml'); if (!rs || !rs.includes('<rss')) fail('dist/rss.xml missing/invalid');
 const robots = rd('dist/robots.txt') || ''; if (!/Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/.test(robots)) fail('robots.txt me sitemap declared nahi');
 
-for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png', 'placeholder.svg', 'manifest.webmanifest', 'rates/index.html', 'archive/index.html', 'rashifal/index.html', 'quiz/index.html', 'quiz/daily/index.html', 'stories/index.html', 'saved/index.html', 'contact/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt']) {
+for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og-image.png', 'placeholder.svg', 'manifest.webmanifest', 'rates/index.html', 'archive/index.html', 'rashifal/index.html', 'quiz/index.html', 'quiz/daily/index.html', 'stories/index.html', 'saved/index.html', 'contact/index.html', 'admin/index.html', 'news/manual/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt']) {
   if (!fs.existsSync('dist/' + f)) fail('dist/' + f + ' missing');
 }
 
-const dirs = fs.existsSync('dist/news') ? fs.readdirSync('dist/news').filter(d => fs.existsSync(`dist/news/${d}/index.html`)) : [];
+const dirs = fs.existsSync('dist/news') ? fs.readdirSync('dist/news').filter(d => d !== 'manual' && fs.existsSync(`dist/news/${d}/index.html`)) : [];
 if (dirs.length < 1) fail('dist/news/ me ek bhi article page generate nahi hua');
 
 const home = rd('dist/index.html') || fail('dist/index.html missing');

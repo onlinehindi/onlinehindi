@@ -1,1 +1,1 @@
-{"name":"hindi-news","type":"module","scripts":{"dev":"astro dev","build":"astro build","fetch":"node scripts/fetch-news.mjs"},"dependencies":{"astro":"^4.16.0"}}
+{"name":"hindi-news","type":"module","scripts":{"dev":"astro dev","build":"astro build","fetch":"node scripts/fetch-news.mjs"},"dependencies":{"@vercel/blob":"^2.9.0","astro":"^4.16.0"}}

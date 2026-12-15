@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Share from '../../components/Share.astro';
+---
+<Base title="समाचार लेख" desc="OnlineHindi पर ताज़ा विस्तृत हिंदी समाचार और विश्लेषण।" noindex={true} progress={true}>
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span id="mCatCrumb">समाचार</span><span>›</span><span id="mCrumbTitle">लेख</span></nav>
+
+<div id="mLoading" class="stat" style="text-align:center">लेख लोड हो रहा है...</div>
+
+<article id="mArticle" class="art" hidden>
+  <h1 id="mH1"></h1>
+  <div class="meta">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <time id="mTime"></time>
+      <span id="mCat" style="background:var(--soft);padding:3px 10px;border-radius:99px;font-weight:700"></span>
+    </div>
+  </div>
+  <div class="hi" id="mImgWrap" hidden>
+    <img id="mImg" alt="समाचार चित्र" loading="eager" width="900" height="510">
+  </div>
+  <div class="meta" style="margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--br)">
+    <Share title="OnlineHindi समाचार" path="/news/manual/" prominent={true} />
+  </div>
+  <div id="mSumBox" class="hlbox" hidden>
+    <h2>📌 मुख्य सारांश</h2>
+    <ul id="mSumList"></ul>
+  </div>
+  <div id="mBody" class="tx"></div>
+  <div id="mTags" class="tags"></div>
+</article>
+
+<script is:inline>
+(function(){
+  var qMatch = location.search.match(/[?&]slug=([^&]+)/);
+  var slug = qMatch ? decodeURIComponent(qMatch[1]) : location.pathname.replace(/^\/news\/|\/$/g, '');
+  var mLoading = document.getElementById('mLoading');
+  var mArticle = document.getElementById('mArticle');
+
+  if (!slug || slug === 'manual') {
+    mLoading.textContent = 'यह लेख उपलब्ध नहीं है।';
+    return;
+  }
+
+  function renderParagraphs(box, text) {
+    box.textContent = '';
+    String(text || '').split(/\n{2,}|\n/).map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(para){
+      if (para.startsWith('## ')) {
+        var h2 = document.createElement('h2'); h2.textContent = para.slice(3).trim(); box.appendChild(h2);
+      } else {
+        var p = document.createElement('p'); p.textContent = para.replace(/\*\*(.+?)\*\*/g, '$1'); box.appendChild(p);
+      }
+    });
+  }
+
+  fetch('/api/manual-posts?slug=' + encodeURIComponent(slug))
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || !d.ok || !d.post) {
+        mLoading.textContent = 'यह लेख हटाया जा चुका है या अभी प्रकाशित नहीं है।';
+        return;
+      }
+      var p = d.post;
+      document.title = p.title + ' | OnlineHindi';
+      document.getElementById('mCrumbTitle').textContent = p.title;
+      document.getElementById('mCatCrumb').textContent = p.category || 'समाचार';
+      document.getElementById('mH1').textContent = p.title;
+      document.getElementById('mCat').textContent = p.category || 'समाचार';
+      document.getElementById('mTime').textContent = '🕒 ' + new Date(p.date).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      if (p.image) {
+        var im = document.getElementById('mImg');
+        im.src = p.image; im.alt = p.title;
+        document.getElementById('mImgWrap').hidden = false;
+      }
+      if (p.summary) {
+        var sb = document.getElementById('mSumBox'), sl = document.getElementById('mSumList');
+        var li = document.createElement('li'); li.textContent = p.summary;
+        sl.appendChild(li); sb.hidden = false;
+      }
+      var mBody = document.getElementById('mBody');
+      renderParagraphs(mBody, p.content);
+      var tg = document.getElementById('mTags');
+      (p.tags || []).forEach(function(t){
+        var a = document.createElement('a'); a.className = 'tag'; a.href = '/?q=' + encodeURIComponent(t); a.textContent = '#' + t; tg.appendChild(a);
+      });
+      mLoading.hidden = true;
+      mArticle.hidden = false;
+
+      // One-time silent AI rewrite if 500+ chars (cached permanently in KV)
+      if ((p.content || '').trim().length >= 500) {
+        fetch('/api/rewrite', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: p.slug, title: p.title, content: p.content })
+        }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rw){
+          if (!rw || !rw.ok || !rw.content) return;
+          if (rw.heading) document.getElementById('mH1').textContent = rw.heading;
+          if (Array.isArray(rw.summaryLines) && rw.summaryLines.length) {
+            var sl2 = document.getElementById('mSumList'); sl2.textContent = '';
+            rw.summaryLines.forEach(function(line){ var l = document.createElement('li'); l.textContent = line; sl2.appendChild(l); });
+            document.getElementById('mSumBox').hidden = false;
+          }
+          renderParagraphs(mBody, rw.content);
+        }).catch(function(){});
+      }
+    }).catch(function(){ mLoading.textContent = 'लेख लोड करने में समस्या आई।'; });
+})();
+</script>
+</Base>

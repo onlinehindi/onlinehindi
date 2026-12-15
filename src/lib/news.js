@@ -1,7 +1,9 @@
 import raw from '../data/news.json';
 import { normalize, sized, catCover } from './normalize.js';
+import { loadManualPosts } from './manual.js';
 
-export const items = normalize(raw);
+const manualItems = loadManualPosts();
+export const items = normalize([...manualItems, ...(Array.isArray(raw) ? raw : [])]);
 export const newsPath = n => `/news/${n.slug}/`;
 export const catPath = c => `/category/${c.s}/`;
 export const imgSized = sized;

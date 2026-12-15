@@ -65,7 +65,7 @@ const jsonld = [
 <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><a href={catPath(c)}>{c.e} {c.h}</a><span>›</span><span>{n.title}</span></nav>
 
 <article class="art">
-  <h1>{n.title}</h1>
+  <h1 id="artH1">{n.title}</h1>
   <div class="meta">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
@@ -91,15 +91,13 @@ const jsonld = [
     </div>
   </div>
 
-  {n.highlights?.length > 0 && (
-    <div class="hlbox">
-      <h2>📌 खबर की मुख्य बातें</h2>
-      <ul>{n.highlights.map(h => <li>{h}</li>)}</ul>
-    </div>
-  )}
+  <div id="hlBox" class="hlbox" hidden={!(n.highlights?.length > 0)}>
+    <h2>📌 खबर की मुख्य बातें</h2>
+    <ul id="hlList">{(n.highlights || []).map(h => <li>{h}</li>)}</ul>
+  </div>
 
-  <div class="tx" id="tx" data-title={n.title}>
-    {paras.length ? paras.map(p => <p>{p}</p>) : <p>इस खबर का विवरण जल्द अपडेट किया जाएगा।</p>}
+  <div class="tx" id="tx" data-title={n.title} data-slug={n.slug}>
+    {paras.length ? paras.map(p => p.startsWith('## ') ? <h2>{p.slice(3).trim()}</h2> : <p>{p.replace(/\*\*(.+?)\*\*/g, '$1')}</p>) : <p>इस खबर का विवरण जल्द अपडेट किया जाएगा।</p>}
     {isShort && (
       <p style="font-size:14px;color:var(--mut);background:var(--bg);padding:10px 14px;border-radius:10px">
         ℹ️ यह संक्षिप्त बुलेटिन रिपोर्ट है। अगले ऑटो-अपडेट में इसका विस्तृत विश्लेषण जोड़ दिया जाएगा।
@@ -182,6 +180,31 @@ const jsonld = [
     b.classList.add('on');b.textContent='⏹ रोकें';
     S.speak(u);
   };
+
+  // One-time Gemini free-tier AI rewrite (500+ chars only, permanent KV cache, silent fallback on error/limit)
+  var rawTxt=(x.innerText||'').trim();
+  if(rawTxt.length>=500&&x.dataset.slug){
+    fetch('/api/rewrite',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({slug:x.dataset.slug,title:x.dataset.title||'',content:rawTxt})
+    }).then(function(r){return r.ok?r.json():null}).then(function(rw){
+      if(!rw||!rw.ok||!rw.content)return;
+      var h1=document.getElementById('artH1');
+      if(h1&&rw.heading)h1.textContent=rw.heading;
+      var hb=document.getElementById('hlBox'),hl=document.getElementById('hlList');
+      if(hb&&hl&&Array.isArray(rw.summaryLines)&&rw.summaryLines.length){
+        hl.textContent='';
+        rw.summaryLines.forEach(function(line){var li=document.createElement('li');li.textContent=line;hl.appendChild(li)});
+        hb.hidden=false;
+      }
+      x.textContent='';
+      String(rw.content).split(/\n{2,}|\n/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(para){
+        if(para.indexOf('## ')===0){var h2=document.createElement('h2');h2.textContent=para.slice(3).trim();x.appendChild(h2)}
+        else{var p=document.createElement('p');p.textContent=para.replace(/\*\*(.+?)\*\*/g,'$1');x.appendChild(p)}
+      });
+    }).catch(function(){});
+  }
 })();
 </script>
 </Base>

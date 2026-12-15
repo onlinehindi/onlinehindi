@@ -92,6 +92,7 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
   {feedItems.length > 0 && (
     <section aria-label="ताज़ा खबरें">
       <div class="sh"><h2>ताज़ा खबरें</h2><a class="more-lnk" href="/archive/">आर्काइव →</a></div>
+      <div id="dynManual" class="grid" style="margin-bottom:16px" hidden></div>
       <Cards items={feedItems} />
       {items.length > 15 && <button id="moreBtn" class="btn-more" type="button">और ताज़ा खबरें लोड करें ↓</button>}
       <div id="dynMore" class="grid" style="margin-top:16px"></div>
@@ -219,6 +220,24 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
         tl.appendChild(pill);
       });
       ts.hidden=false;
+    }).catch(function(){});
+  }
+
+  var dm2=document.getElementById('dynManual');
+  if(dm2){
+    fetch('/api/manual-posts').then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.ok||!Array.isArray(d.items)||!d.items.length)return;
+      var shown=0;
+      d.items.slice(0,6).forEach(function(p){
+        var url='/news/'+p.slug+'/';
+        if(document.querySelector('a[href="'+url+'"]'))return;
+        dm2.appendChild(mkCard({
+          t:p.title,s:p.summary||'',u:url,c:p.category||'विशेष',cc:'#d90429',
+          i:p.image||'/cats/desh.svg',fb:'/cats/desh.svg',r:Math.max(1,Math.ceil(String(p.content||'').split(/\s+/).length/180))
+        }));
+        shown++;
+      });
+      if(shown>0)dm2.hidden=false;
     }).catch(function(){});
   }
 })();
