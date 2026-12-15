@@ -1,22 +1,22 @@
 {
- "updated": "15/12/2026, 3:46:17 pm",
+ "updated": "15/12/2026, 4:17:55 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,976",
-   "raw": 109976,
+   "v": "₹1,09,839",
+   "raw": 109839,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,738",
-   "raw": 100738,
+   "v": "₹1,00,613",
+   "raw": 100613,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,211",
-   "raw": 127211,
+   "v": "₹1,26,934",
+   "raw": 126934,
    "cat": "bullion"
   },
   {
@@ -41,12 +41,12 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,53,695",
+   "v": "₹41,82,041",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "84,489.3",
+   "v": "84,459.91",
    "cat": "market"
   },
   {
@@ -56,14 +56,14 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$76.91",
+   "v": "$76.61",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 157,
@@ -71,7 +71,7 @@
   },
   {
    "city": "मुंबई",
-   "temp": 30,
+   "temp": 29,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 127,
@@ -87,7 +87,7 @@
   },
   {
    "city": "पटना",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 153,
@@ -113,9 +113,9 @@
  "cricket": [
   "India Women Under-19s 182/4 v Thailand Women Under-19s 78/8 *",
   "Ahmedabad Lions v Falcon Risers Hyderabad",
-  "Peshawar Region Blues 115/10 & 150/6 * v Sialkot Region Blues 248/10 & 206/10",
+  "Peshawar Region Blues 115/10 & 174/8 * v Sialkot Region Blues 248/10 & 206/10",
   "New Zealand Women 177/4 v Bangladesh Women 117/9 *",
-  "Italy 254/5 * v Uganda 269/8",
+  "Italy 271/6 * v Uganda 269/8",
   "Kuwait 208/3 * v United Arab Emirates 205/10"
  ]
 }
