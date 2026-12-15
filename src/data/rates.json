@@ -1,47 +1,47 @@
 {
- "updated": "15/12/2026, 3:20:35 am",
+ "updated": "15/12/2026, 6:35:37 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,054",
-   "raw": 109054,
+   "v": "₹1,08,956",
+   "raw": 108956,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,894",
-   "raw": 99894,
+   "v": "₹99,804",
+   "raw": 99804,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,24,799",
-   "raw": 124799,
+   "v": "₹1,24,676",
+   "raw": 124676,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.55",
+   "v": "₹92.27",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹99.85",
+   "v": "₹99.23",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹119.58",
+   "v": "₹118.66",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.20",
+   "v": "₹25.13",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,98,082",
+   "v": "₹42,02,174",
    "cat": "market"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$77.5",
+   "v": "$77.26",
    "cat": "market"
   }
  ],
@@ -66,47 +66,47 @@
    "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 148,
-   "aqiText": "मध्यम"
-  },
-  {
-   "city": "मुंबई",
-   "temp": 21,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 102,
-   "aqiText": "मध्यम"
-  },
-  {
-   "city": "लखनऊ",
-   "temp": 11,
-   "icon": "☀️",
-   "label": "साफ़",
    "aqi": 151,
    "aqiText": "खराब"
   },
   {
-   "city": "पटना",
-   "temp": 13,
+   "city": "मुंबई",
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 150,
+   "aqi": 105,
+   "aqiText": "मध्यम"
+  },
+  {
+   "city": "लखनऊ",
+   "temp": 10,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 152,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "पटना",
+   "temp": 11,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 142,
    "aqiText": "मध्यम"
   },
   {
    "city": "जयपुर",
-   "temp": 11,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 83,
+   "aqi": 84,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 14,
+   "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 93,
+   "aqi": 95,
    "aqiText": "संतोषजनक"
   }
  ],
@@ -114,8 +114,8 @@
   "India Women Under-19s v Thailand Women Under-19s",
   "Ahmedabad Lions v Falcon Risers Hyderabad",
   "Peshawar Region Blues 115/10 v Sialkot Region Blues 155/7 & 248/10 *",
-  "Abu Dhabi Knight Riders 196/6 * v Dubai Capitals 194/5",
   "New Zealand Women v Bangladesh Women",
-  "Italy v Uganda"
+  "Italy v Uganda",
+  "Kuwait v United Arab Emirates"
  ]
 }
