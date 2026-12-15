@@ -317,6 +317,22 @@ document.addEventListener('click',function(e){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(ok).catch(function(){prompt('लिंक कॉपी करें:',l)})}else{prompt('लिंक कॉपी करें:',l)}}
 });
 document.querySelectorAll('a[href^="http"]').forEach(function(a){try{if(new URL(a.href).origin!==location.origin){a.rel='noopener nofollow'}}catch(e){}});
+fetch('/api/manual-posts?overlay=1').then(function(r){return r.ok?r.json():null}).then(function(ov){
+  if(!ov||!ov.ok)return;
+  var del={};(ov.deleted||[]).forEach(function(s){del[s]=true});
+  var ovm=ov.overrides||{};
+  if(!Object.keys(del).length&&!Object.keys(ovm).length)return;
+  document.querySelectorAll('.card,.hitem,.scard,.fcard').forEach(function(box){
+    var a=box.matches('a')?box:box.querySelector('a[href^="/news/"]');if(!a)return;
+    var sl=String(a.getAttribute('href')||'').replace(/^\/news\/|\/$/g,'');if(!sl)return;
+    if(del[sl]){box.hidden=true;return}
+    var o=ovm[sl];if(o){
+      if(o.title)a.textContent=o.title;
+      var p=box.querySelector('p');if(p&&o.summary)p.textContent=o.summary;
+      var im=box.querySelector('img');if(im&&o.image)im.src=o.image;
+    }
+  });
+}).catch(function(){});
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 })();
 </script>

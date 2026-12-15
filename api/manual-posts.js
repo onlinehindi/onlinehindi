@@ -1,6 +1,13 @@
-// GET / POST / PUT / DELETE /api/manual-posts -> manual article CRUD (strictly separate from RSS news.json)
+// GET / POST / PUT / DELETE /api/manual-posts -> Admin & public API for manual + website posts
 import { verifySession, readJsonBody } from './_lib/auth.js';
-import { listManualPosts, createOrUpdateManualPost, deleteManualPost } from './_lib/store.js';
+import {
+  listManualPosts,
+  listAllAdminPosts,
+  getAnyPostBySlug,
+  getPublicOverlay,
+  createOrUpdateManualPost,
+  deleteManualPost,
+} from './_lib/store.js';
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -8,20 +15,29 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const isAdminReq = urlObj.searchParams.get('admin') === '1';
+    const isOverlayReq = urlObj.searchParams.get('overlay') === '1';
     const slugFilter = urlObj.searchParams.get('slug') || '';
+
     if (isAdminReq) {
       res.setHeader('Cache-Control', 'no-store');
       if (!verifySession(req)) return res.status(401).json({ ok: false, error: 'लॉगिन आवश्यक है।' });
-      const items = await listManualPosts({ includeDrafts: true });
+      const items = await listAllAdminPosts();
       return res.status(200).json({ ok: true, items });
     }
 
-    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60');
-    const items = await listManualPosts({ includeDrafts: false });
-    if (slugFilter) {
-      const post = items.find(p => p.slug === slugFilter || p.id === slugFilter) || null;
-      return res.status(post ? 200 : 404).json({ ok: !!post, post });
+    if (isOverlayReq) {
+      res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=30');
+      const overlay = await getPublicOverlay();
+      return res.status(200).json({ ok: true, ...overlay });
     }
+
+    res.setHeader('Cache-Control', 'public, s-maxage=20, stale-while-revalidate=40');
+    if (slugFilter) {
+      const resSlug = await getAnyPostBySlug(slugFilter);
+      return res.status(resSlug.post ? 200 : 404).json({ ok: !!resSlug.post, post: resSlug.post, deleted: resSlug.deleted });
+    }
+
+    const items = await listManualPosts({ includeDrafts: false });
     return res.status(200).json({ ok: true, items });
   }
 
@@ -41,13 +57,14 @@ export default async function handler(req, res) {
 
     if (req.method === 'DELETE') {
       let id = urlObj.searchParams.get('id') || '';
+      const scope = urlObj.searchParams.get('scope') || '';
       if (!id) {
         try {
           const body = await readJsonBody(req, 32 * 1024);
           id = body.id || body.slug || '';
         } catch {}
       }
-      const result = await deleteManualPost(id);
+      const result = await deleteManualPost(id, scope);
       return res.status(result.ok ? 200 : 400).json(result);
     }
 

@@ -1,22 +1,22 @@
 {
- "updated": "15/12/2026, 6:46:28 pm",
+ "updated": "15/12/2026, 9:09:00 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,10,058",
-   "raw": 110058,
+   "v": "₹1,09,315",
+   "raw": 109315,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,813",
-   "raw": 100813,
+   "v": "₹1,00,132",
+   "raw": 100132,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,523",
-   "raw": 127523,
+   "v": "₹1,26,965",
+   "raw": 126965,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,27,223",
+   "v": "₹41,48,242",
    "cat": "market"
   },
   {
@@ -56,22 +56,22 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$77.17",
+   "v": "$76.59",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 15,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 158,
+   "temp": 13,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 159,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 27,
+   "temp": 26,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 199,
@@ -79,7 +79,7 @@
   },
   {
    "city": "लखनऊ",
-   "temp": 15,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 155,
@@ -87,7 +87,7 @@
   },
   {
    "city": "पटना",
-   "temp": 15,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 154,
@@ -95,27 +95,27 @@
   },
   {
    "city": "जयपुर",
-   "temp": 17,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 92,
+   "aqi": 95,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 98,
+   "aqi": 96,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
   "India Women Under-19s 182/4 v Thailand Women Under-19s 78/8 *",
-  "Ahmedabad Lions v Falcon Risers Hyderabad",
-  "Peshawar Region Blues 217/10 & 115/10 * v Sialkot Region Blues 206/10 & 248/10",
+  "Ahmedabad Lions 133/1 v Falcon Risers Hyderabad 7 *",
   "Italy 271/6 * v Uganda 269/8",
   "Kuwait 208/3 * v United Arab Emirates 205/10",
-  "Bagmati Province Women 99/8 * v Koshi Province Women 118/2"
+  "Bagmati Province Women 99/8 * v Koshi Province Women 118/2",
+  "Sri Lanka Women 192/10 v Australia Women 195/5 *"
  ]
 }

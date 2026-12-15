@@ -90,6 +90,13 @@ export function autoSummary(content = '', explicitSummary = '') {
   return lines.slice(0, 2).join(' ').slice(0, 260).trim();
 }
 
+export function parseTags(rawTags) {
+  if (Array.isArray(rawTags)) {
+    return [...new Set(rawTags.map(x => String(x || '').replace(/^#+/, '').trim()).filter(Boolean))].slice(0, 12);
+  }
+  return [...new Set(String(rawTags || '').split(/[\s,]+/).map(x => x.replace(/^#+/, '').trim()).filter(Boolean))].slice(0, 12);
+}
+
 export function toArticleRecord(p) {
   if (!p || typeof p !== 'object') return null;
   if (String(p.status || 'published').toLowerCase() === 'draft') return null;
@@ -101,9 +108,7 @@ export function toArticleRecord(p) {
   const slug = slugifyManual(p.slug, title, id);
   const cat = resolveManualCat(p.category || p.cat);
   const summary = autoSummary(content, p.summary);
-  const tags = Array.isArray(p.tags)
-    ? p.tags
-    : String(p.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+  const tags = parseTags(p.tags);
 
   return {
     id: id.startsWith('m') ? id : `m${id}`,

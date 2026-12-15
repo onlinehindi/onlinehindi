@@ -181,13 +181,21 @@ const jsonld = [
     S.speak(u);
   };
 
-  // One-time Gemini free-tier AI rewrite (500+ chars only, permanent KV cache, silent fallback on error/limit)
+  // Apply Admin KV edits / delete status first; otherwise run one-time Gemini AI rewrite
   var rawTxt=(x.innerText||'').trim();
-  if(rawTxt.length>=500&&x.dataset.slug){
+  function applyArticleBody(txt){
+    x.textContent='';
+    String(txt).split(/\n{2,}|\n/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(para){
+      if(para.indexOf('## ')===0){var h2=document.createElement('h2');h2.textContent=para.slice(3).trim();x.appendChild(h2)}
+      else{var p=document.createElement('p');p.textContent=para.replace(/\*\*(.+?)\*\*/g,'$1');x.appendChild(p)}
+    });
+  }
+  function runRewrite(t,c){
+    if(!c||c.length<500||!x.dataset.slug)return;
     fetch('/api/rewrite',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({slug:x.dataset.slug,title:x.dataset.title||'',content:rawTxt})
+      body:JSON.stringify({slug:x.dataset.slug,title:t||'',content:c})
     }).then(function(r){return r.ok?r.json():null}).then(function(rw){
       if(!rw||!rw.ok||!rw.content)return;
       var h1=document.getElementById('artH1');
@@ -198,12 +206,27 @@ const jsonld = [
         rw.summaryLines.forEach(function(line){var li=document.createElement('li');li.textContent=line;hl.appendChild(li)});
         hb.hidden=false;
       }
-      x.textContent='';
-      String(rw.content).split(/\n{2,}|\n/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(para){
-        if(para.indexOf('## ')===0){var h2=document.createElement('h2');h2.textContent=para.slice(3).trim();x.appendChild(h2)}
-        else{var p=document.createElement('p');p.textContent=para.replace(/\*\*(.+?)\*\*/g,'$1');x.appendChild(p)}
-      });
+      applyArticleBody(rw.content);
     }).catch(function(){});
+  }
+  if(x.dataset.slug){
+    fetch('/api/manual-posts?slug='+encodeURIComponent(x.dataset.slug)).then(function(r){return r.json().catch(function(){return null})}).then(function(res){
+      if(res&&res.deleted){
+        var artEl=document.querySelector('article.art');
+        if(artEl){artEl.innerHTML='<p class="empty">यह लेख हटाया जा चुका है या अभी ड्राफ्ट में है। <a href="/" style="color:var(--ac);font-weight:700">होमपेज पर जाएं →</a></p>'}
+        return;
+      }
+      if(res&&res.ok&&res.post){
+        var p=res.post;
+        var h1=document.getElementById('artH1');if(h1&&p.title)h1.textContent=p.title;
+        if(p.image){var im=document.querySelector('.art .hi img');if(im)im.src=p.image}
+        if(p.content)applyArticleBody(p.content);
+        if(p.summary&&!p.edited){var hb=document.getElementById('hlBox'),hl=document.getElementById('hlList');if(hb&&hl&&!hl.children.length){var li=document.createElement('li');li.textContent=p.summary;hl.appendChild(li);hb.hidden=false}}
+        runRewrite(p.title||x.dataset.title,p.content||rawTxt);
+        return;
+      }
+      runRewrite(x.dataset.title,rawTxt);
+    }).catch(function(){runRewrite(x.dataset.title,rawTxt)});
   }
 })();
 </script>

@@ -65,7 +65,7 @@ import Base from '../layouts/Base.astro';
 
     <div class="adm-tabs" role="tablist">
       <button type="button" class="adm-tab on" data-tab="write">✍️ नया लेखन</button>
-      <button type="button" class="adm-tab" data-tab="list">📰 मेरे लेख (<span id="postCount">0</span>)</button>
+      <button type="button" class="adm-tab" data-tab="list">📰 सभी लेख (<span id="postCount">0</span>)</button>
       <button type="button" class="adm-tab" data-tab="settings">⚙️ Settings</button>
     </div>
 
@@ -75,6 +75,8 @@ import Base from '../layouts/Base.astro';
     <div data-pane="write">
       <form id="postForm">
         <input type="hidden" id="editId" value="">
+        <input type="hidden" id="editSlug" value="">
+        <input type="hidden" id="editIsSite" value="0">
         <div class="adm-fld">
           <label for="pTitle">
             <span>लेख का शीर्षक * (कम से कम 10 अक्षर)</span>
@@ -83,22 +85,22 @@ import Base from '../layouts/Base.astro';
           <input id="pTitle" class="adm-inp" type="text" required minlength="10" maxlength="220" placeholder="उदाहरण: भारत ने अंतरिक्ष मिशन में नया कीर्तिमान स्थापित किया">
         </div>
 
-        <div class="adm-row">
-          <div class="adm-fld">
-            <label for="pCat">श्रेणी (Category) *</label>
-            <select id="pCat" class="adm-inp">
-              <option value="राजनीति">राजनीति</option>
-              <option value="खेल">खेल</option>
-              <option value="मनोरंजन">मनोरंजन</option>
-              <option value="तकनीक">तकनीक</option>
-              <option value="व्यापार">व्यापार</option>
-              <option value="अन्य">अन्य</option>
-            </select>
-          </div>
-          <div class="adm-fld">
-            <label for="pTags">टैग्स (कॉमा से अलग करें)</label>
-            <input id="pTags" class="adm-inp" type="text" placeholder="भारत, खबर, अपडेट">
-          </div>
+        <div class="adm-fld">
+          <label for="pCat">श्रेणी (Category) *</label>
+          <select id="pCat" class="adm-inp">
+            <option value="राजनीति">राजनीति</option>
+            <option value="खेल">खेल</option>
+            <option value="मनोरंजन">मनोरंजन</option>
+            <option value="तकनीक">तकनीक</option>
+            <option value="व्यापार">व्यापार</option>
+            <option value="देश">देश</option>
+            <option value="दुनिया">दुनिया</option>
+            <option value="दिल्ली-एनसीआर">दिल्ली-एनसीआर</option>
+            <option value="सरकारी योजना">सरकारी योजना</option>
+            <option value="ऑटोमोबाइल">ऑटोमोबाइल</option>
+            <option value="धर्म">धर्म</option>
+            <option value="अन्य">अन्य</option>
+          </select>
         </div>
 
         <!-- IMAGE DROP BOX -->
@@ -125,6 +127,23 @@ import Base from '../layouts/Base.astro';
           <textarea id="pSummary" class="adm-inp" rows="3" placeholder="लेख का 2-3 पंक्ति का संक्षिप्त सारांश (वैकल्पिक)"></textarea>
         </div>
 
+        <!-- HASHTAGS AT END OF MANUAL POST -->
+        <div class="adm-fld" style="background:var(--soft);border:1px solid var(--br);border-radius:12px;padding:14px">
+          <label for="pTags"><span>#️⃣ हैशटैग्स (Hashtags) — स्पेस या कॉमा से अलग लिखें</span><small style="color:var(--mut)">वैकल्पिक</small></label>
+          <input id="pTags" class="adm-inp" type="text" style="background:var(--card)" placeholder="#भारत #ताज़ाखबर #ब्रेकिंगन्यूज़">
+          <div id="hashChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+            <button type="button" class="adm-badge" data-ht="#ताज़ाखबर" style="cursor:pointer">+ #ताज़ाखबर</button>
+            <button type="button" class="adm-badge" data-ht="#ब्रेकिंगन्यूज़" style="cursor:pointer">+ #ब्रेकिंगन्यूज़</button>
+            <button type="button" class="adm-badge" data-ht="#भारत" style="cursor:pointer">+ #भारत</button>
+            <button type="button" class="adm-badge" data-ht="#राजनीति" style="cursor:pointer">+ #राजनीति</button>
+            <button type="button" class="adm-badge" data-ht="#खेल" style="cursor:pointer">+ #खेल</button>
+            <button type="button" class="adm-badge" data-ht="#मनोरंजन" style="cursor:pointer">+ #मनोरंजन</button>
+            <button type="button" class="adm-badge" data-ht="#टेक्नोलॉजी" style="cursor:pointer">+ #टेक्नोलॉजी</button>
+            <button type="button" class="adm-badge" data-ht="#बिज़नेस" style="cursor:pointer">+ #बिज़नेस</button>
+            <button type="button" class="adm-badge" data-ht="#दिल्ली" style="cursor:pointer">+ #दिल्ली</button>
+          </div>
+        </div>
+
         <div class="adm-row" style="align-items:center">
           <div class="adm-fld" style="margin:0">
             <label for="pStatus">प्रकाशन स्थिति (Status)</label>
@@ -142,12 +161,16 @@ import Base from '../layouts/Base.astro';
       </form>
     </div>
 
-    <!-- TAB 2: MY MANUAL POSTS -->
+    <!-- TAB 2: ALL POSTS (MANUAL + OLD WEBSITE POSTS) -->
     <div data-pane="list" hidden>
-      <div class="adm-fld">
-        <input id="postSearch" class="adm-inp" type="search" placeholder="🔍 अपने मैनुअल लेख खोजें (शीर्षक, श्रेणी या टैग)...">
+      <div class="adm-row" style="margin-bottom:10px;align-items:center">
+        <input id="postSearch" class="adm-inp" type="search" placeholder="🔍 कोई भी लेख खोजें (शीर्षक, श्रेणी या #हैशटैग)...">
+        <div id="listFilterBar" style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="adm-tab on" data-lf="all" style="padding:7px 13px;font-size:13px">सभी</button>
+          <button type="button" class="adm-tab" data-lf="manual" style="padding:7px 13px;font-size:13px">✍️ मैनुअल</button>
+          <button type="button" class="adm-tab" data-lf="site" style="padding:7px 13px;font-size:13px">📰 पुरानी / साइट पोस्ट</button>
+        </div>
       </div>
-      <p style="font-size:12.5px;color:var(--mut);margin:0 0 12px">ℹ️ यहाँ केवल आपके मैनुअल लेख दिखते हैं। ऑटोमैटिक RSS खबरें सुरक्षित हैं और यहाँ से नहीं हटतीं।</p>
       <div id="postsList" class="adm-plist"></div>
     </div>
 
@@ -192,9 +215,12 @@ import Base from '../layouts/Base.astro';
   var pSummary = document.getElementById('pSummary');
   var pStatus = document.getElementById('pStatus');
   var editId = document.getElementById('editId');
+  var editSlug = document.getElementById('editSlug');
+  var editIsSite = document.getElementById('editIsSite');
   var savePostBtn = document.getElementById('savePostBtn');
   var cancelEditBtn = document.getElementById('cancelEditBtn');
   var aiRewriteBtn = document.getElementById('aiRewriteBtn');
+  var listFilter = 'all';
 
   var dropZone = document.getElementById('dropZone');
   var imgFile = document.getElementById('imgFile');
@@ -305,8 +331,28 @@ import Base from '../layouts/Base.astro';
     if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
   });
 
+  document.getElementById('hashChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-ht]');
+    if (!b) return;
+    var ht = b.getAttribute('data-ht');
+    var cur = (pTags.value || '').trim();
+    if (!cur.includes(ht)) {
+      pTags.value = cur ? (cur + ' ' + ht) : ht;
+    }
+  });
+
+  document.getElementById('listFilterBar').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lf]');
+    if (!b) return;
+    listFilter = b.getAttribute('data-lf');
+    document.querySelectorAll('#listFilterBar [data-lf]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderPosts();
+  });
+
   function resetEditor() {
     editId.value = '';
+    editSlug.value = '';
+    editIsSite.value = '0';
     document.getElementById('postForm').reset();
     imgPreview.hidden = true;
     imgStatus.textContent = 'JPG / PNG / WebP';
@@ -316,9 +362,19 @@ import Base from '../layouts/Base.astro';
   }
   cancelEditBtn.onclick = resetEditor;
 
+  function formatHashtags(tags) {
+    if (!Array.isArray(tags)) return '';
+    return tags.map(function(t){
+      var s = String(t || '').replace(/^#+/, '').trim();
+      return s ? ('#' + s) : '';
+    }).filter(Boolean).join(' ');
+  }
+
   function renderPosts() {
     var q = (postSearch.value || '').toLowerCase().trim();
     var filtered = allPosts.filter(function(p){
+      if (listFilter === 'manual' && !p.isManual) return false;
+      if (listFilter === 'site' && p.isManual) return false;
       if (!q) return true;
       return (p.title + ' ' + p.category + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(q);
     });
@@ -327,7 +383,7 @@ import Base from '../layouts/Base.astro';
     if (!filtered.length) {
       var empty = document.createElement('p');
       empty.className = 'empty';
-      empty.textContent = allPosts.length ? 'खोज से मेल खाने वाला कोई लेख नहीं मिला।' : 'अभी कोई मैनुअल लेख नहीं है। "✍️ नया लेखन" से पहला लेख जोड़ें!';
+      empty.textContent = allPosts.length ? 'खोज से मेल खाने वाला कोई लेख नहीं मिला।' : 'अभी कोई लेख उपलब्ध नहीं है। "✍️ नया लेखन" से पहला लेख जोड़ें!';
       postsList.appendChild(empty);
       return;
     }
@@ -345,13 +401,16 @@ import Base from '../layouts/Base.astro';
       var st = document.createElement('span');
       st.className = 'adm-badge ' + (p.status === 'draft' ? 'drf' : 'pub');
       st.textContent = p.status === 'draft' ? '📝 ड्राफ्ट' : '✅ प्रकाशित';
+      var src = document.createElement('span');
+      src.className = 'adm-badge';
+      src.textContent = p.isManual ? '✍️ मैनुअल' : (p.edited ? '✏️ संपादित साइट पोस्ट' : '📰 साइट पोस्ट');
       var cat = document.createElement('span');
       cat.className = 'adm-badge';
       cat.textContent = p.category || 'अन्य';
       var dt = document.createElement('small');
       dt.style.color = 'var(--mut)';
       dt.textContent = new Date(p.date).toLocaleDateString('hi-IN');
-      meta.appendChild(st); meta.appendChild(cat); meta.appendChild(dt);
+      meta.appendChild(st); meta.appendChild(src); meta.appendChild(cat); meta.appendChild(dt);
       info.appendChild(title); info.appendChild(meta);
 
       var acts = document.createElement('div');
@@ -367,16 +426,35 @@ import Base from '../layouts/Base.astro';
       btnEdit.type = 'button';
       btnEdit.className = 'adm-btn sec';
       btnEdit.textContent = '✏️ Edit';
-      btnEdit.onclick = function(){
-        editId.value = p.id;
-        pTitle.value = p.title;
-        pCat.value = p.category || 'अन्य';
-        pTags.value = (p.tags || []).join(', ');
+      btnEdit.onclick = async function(){
+        editId.value = p.id || p.slug;
+        editSlug.value = p.slug || '';
+        editIsSite.value = p.isManual ? '0' : '1';
+        pTitle.value = p.title || '';
+        var catOpts = [].slice.call(pCat.options).map(function(o){ return o.value; });
+        pCat.value = catOpts.indexOf(p.category) > -1 ? p.category : 'अन्य';
+        pTags.value = formatHashtags(p.tags || []);
         pImg.value = p.image || '';
         if (p.image) { imgPreview.src = p.image; imgPreview.hidden = false; } else { imgPreview.hidden = true; }
-        pContent.value = p.content || '';
         pSummary.value = p.summary || '';
         pStatus.value = p.status === 'draft' ? 'draft' : 'published';
+        pContent.value = p.content || p.summary || '';
+
+        // If site post came from /search.json without full body, extract body from live article HTML
+        if (p.fromSearchFallback && !p.content) {
+          try {
+            var html = await fetch('/news/' + p.slug + '/').then(function(r){ return r.ok ? r.text() : ''; });
+            if (html) {
+              var doc = new DOMParser().parseFromString(html, 'text/html');
+              var txEl = doc.getElementById('tx');
+              if (txEl) {
+                var ps = [].slice.call(txEl.querySelectorAll('p,h2')).map(function(el){ return el.textContent.trim(); }).filter(Boolean);
+                if (ps.length) pContent.value = ps.join('\n\n');
+              }
+            }
+          } catch {}
+        }
+
         savePostBtn.textContent = '💾 अपडेट करें';
         cancelEditBtn.hidden = false;
         updateCounts();
@@ -390,8 +468,10 @@ import Base from '../layouts/Base.astro';
       btnDel.style.color = '#dc2626';
       btnDel.textContent = '🗑️ Delete';
       btnDel.onclick = async function(){
-        if (!confirm('क्या आप वाकई यह मैनुअल लेख हटाना चाहते हैं?')) return;
-        var r = await fetch('/api/manual-posts?id=' + encodeURIComponent(p.id), { method: 'DELETE' });
+        if (!confirm('क्या आप वाकई यह लेख हटाना चाहते हैं?')) return;
+        var delKey = p.isManual ? p.id : (p.slug || p.id);
+        var scope = p.isManual ? 'manual' : 'site';
+        var r = await fetch('/api/manual-posts?id=' + encodeURIComponent(delKey) + '&scope=' + scope, { method: 'DELETE' });
         var d = await r.json();
         if (d.ok) {
           showMsg('लेख हटाया गया।', true);
@@ -413,7 +493,43 @@ import Base from '../layouts/Base.astro';
     var r = await fetch('/api/manual-posts?admin=1');
     if (r.status === 401) { loginView.hidden = false; dashView.hidden = true; return; }
     var d = await r.json();
-    if (d.ok) { allPosts = d.items || []; renderPosts(); }
+    var list = (d.ok && Array.isArray(d.items)) ? d.items : [];
+
+    // Fallback merge from /search.json if serverless function didn't see static news.json
+    var hasSitePosts = list.some(function(p){ return !p.isManual; });
+    if (!hasSitePosts) {
+      try {
+        var [sArr, ov] = await Promise.all([
+          fetch('/search.json').then(function(x){ return x.ok ? x.json() : []; }),
+          fetch('/api/manual-posts?overlay=1').then(function(x){ return x.ok ? x.json() : {}; })
+        ]);
+        var delSet = {};
+        ((ov && ov.deleted) || []).forEach(function(k){ delSet[k] = true; });
+        var existingSlugs = {};
+        list.forEach(function(p){ existingSlugs[p.slug] = true; });
+        (Array.isArray(sArr) ? sArr : []).forEach(function(s){
+          var slug = String(s.u || '').replace(/^\/news\/|\/$/g, '');
+          if (!slug || existingSlugs[slug] || delSet[slug]) return;
+          list.push({
+            id: slug,
+            slug: slug,
+            title: s.t,
+            summary: s.s || '',
+            content: '',
+            category: s.c || 'अन्य',
+            image: s.i || '',
+            tags: String(s.g || '').split(/\s+/).filter(Boolean),
+            date: s.d || new Date().toISOString(),
+            status: 'published',
+            isManual: false,
+            fromSearchFallback: true
+          });
+        });
+      } catch {}
+    }
+
+    allPosts = list;
+    renderPosts();
   }
 
   async function checkSession() {
@@ -474,6 +590,8 @@ import Base from '../layouts/Base.astro';
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           id: editId.value || '',
+          slug: editSlug.value || '',
+          isSitePost: editIsSite.value === '1',
           isEdit: isEdit,
           title: pTitle.value.trim(),
           category: pCat.value,
