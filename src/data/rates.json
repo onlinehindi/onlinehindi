@@ -1,22 +1,22 @@
 {
- "updated": "15/12/2026, 9:56:27 pm",
+ "updated": "16/12/2026, 12:33:28 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,772",
-   "raw": 109772,
+   "v": "₹1,10,177",
+   "raw": 110177,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,551",
-   "raw": 100551,
+   "v": "₹1,00,922",
+   "raw": 100922,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,861",
-   "raw": 127861,
+   "v": "₹1,27,714",
+   "raw": 127714,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,61,095",
+   "v": "₹41,79,919",
    "cat": "market"
   },
   {
@@ -56,66 +56,66 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$76.05",
+   "v": "$75.72",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 160,
+   "aqi": 164,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 25,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 185,
-   "aqiText": "खराब"
+   "temp": 24,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 130,
+   "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 13,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 154,
-   "aqiText": "खराब"
-  },
-  {
-   "city": "पटना",
-   "temp": 14,
+   "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 155,
    "aqiText": "खराब"
   },
   {
-   "city": "जयपुर",
-   "temp": 14,
+   "city": "पटना",
+   "temp": 13,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 97,
-   "aqiText": "संतोषजनक"
+   "aqi": 159,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "जयपुर",
+   "temp": 12,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 101,
+   "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 16,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 95,
+   "aqi": 91,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
   "India Women Under-19s 182/4 v Thailand Women Under-19s 78/8 *",
-  "Ahmedabad Lions 133/1 v Falcon Risers Hyderabad 125/5 *",
-  "Italy 271/6 * v Uganda 269/8",
-  "Kuwait 208/3 * v United Arab Emirates 205/10",
-  "Bagmati Province Women 99/8 * v Koshi Province Women 118/2",
-  "Sri Lanka Women 192/10 v Australia Women 195/5 *"
+  "Ahmedabad Lions 133/1 v Falcon Risers Hyderabad 134/5 *",
+  "Karnataka v Bengal",
+  "Uttar Pradesh v Keralam",
+  "Baroda v Bihar",
+  "Gujarat v Saurashtra"
  ]
 }
