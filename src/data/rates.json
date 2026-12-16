@@ -1,22 +1,22 @@
 {
- "updated": "16/12/2026, 2:57:22 pm",
+ "updated": "16/12/2026, 4:07:59 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,244",
-   "raw": 108244,
+   "v": "₹1,08,154",
+   "raw": 108154,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,151",
-   "raw": 99151,
+   "v": "₹99,069",
+   "raw": 99069,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,24,244",
-   "raw": 124244,
+   "v": "₹1,24,585",
+   "raw": 124585,
    "cat": "bullion"
   },
   {
@@ -41,61 +41,61 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹40,21,161",
+   "v": "₹40,16,112",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,595.54",
+   "v": "83,537.32",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,683.45",
+   "v": "25,666.7",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$76.49",
+   "v": "$76.61",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 180,
+   "aqi": 182,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
    "temp": 30,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 156,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 161,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
    "temp": 20,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 174,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 180,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 187,
+   "aqi": 192,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 21,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 103,
@@ -106,16 +106,16 @@
    "temp": 26,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 87,
+   "aqi": 88,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "Karnataka 117/4 * v Bengal 355/7",
-  "Uttar Pradesh 171/10 v Keralam 103/5 *",
+  "Karnataka 260/5 * v Bengal 355/7",
+  "Uttar Pradesh 171/10 v Keralam 141/6 *",
   "Baroda 186/4 * v Bihar 183/10",
-  "Gujarat 76/2 * v Saurashtra 286/9",
-  "Jammu & Kashmir 209/9 v Mumbai 160/3 *",
-  "Services 26/1 * v Hyderabad (India) 358/7"
+  "Gujarat 145/3 * v Saurashtra 286/9",
+  "Jammu & Kashmir 209/9 v Mumbai 211/3 *",
+  "Services 149/7 * v Hyderabad (India) 358/7"
  ]
 }
