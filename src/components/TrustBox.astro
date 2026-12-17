@@ -1,0 +1,16 @@
+---
+const { isManual = false } = Astro.props;
+---
+<section class="trustbox" aria-label="सत्यापन और लेखक विवरण">
+  <div class="trust-badges">
+    <span class="tbadge ok">✅ तथ्य-सत्यापित (Fact-Checked)</span>
+    <span class="tbadge">📋 स्रोत नीति: <a href="/editorial-policy/">संपादकीय मानक देखें →</a></span>
+  </div>
+  <div class="author-row">
+    <div class="author-av" aria-hidden="true">OH</div>
+    <div class="author-meta">
+      <strong>✍️ OnlineHindi संपादकीय डेस्क {isManual ? '(Special Desk)' : '(News Desk)'}</strong>
+      <p>देश, दुनिया और जनहित से जुड़ी खबरें कई विश्वसनीय तथ्यों की जांच के बाद सरल हिंदी में प्रस्तुत की जाती हैं। किसी सुधार के लिए <a href="/contact/">संपर्क करें</a> या <a href="/editorial-policy/">संपादकीय नीति</a> पढ़ें।</p>
+    </div>
+  </div>
+</section>

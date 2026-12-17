@@ -14,7 +14,7 @@ export const GET = ({ site }) => {
     u('/rates/', now, 'hourly', '0.8'),
     u('/archive/', now, 'hourly', '0.7'),
     ...CATS.filter(c => c.s !== 'latest').map(c => u(catPath(c), now, 'hourly', '0.8')),
-    ...['about', 'contact', 'privacy', 'disclaimer', 'dmca', 'terms'].map(p => u(`/${p}/`, '', 'yearly', '0.3')),
+    ...['about', 'contact', 'editorial-policy', 'privacy', 'disclaimer', 'dmca', 'terms'].map(p => u(`/${p}/`, '', 'yearly', '0.3')),
     ...items.map(n => u(newsPath(n), n.date, 'weekly', '0.7'))
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

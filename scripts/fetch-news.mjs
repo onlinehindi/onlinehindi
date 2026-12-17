@@ -255,7 +255,7 @@ async function selfHostWebp(remoteUrl, slug) {
       // Compress under 100KB WebP for mobile speed and crop cleanly with north/top focus
       let outBuf = null;
       for (const q of [74, 62, 50]) {
-        outBuf = await sh(buf).resize(760, 428, { fit: 'cover', position: 'north' }).webp({ quality: q }).toBuffer();
+        outBuf = await sh(buf).resize(768, 432, { fit: 'cover', position: 'north' }).webp({ quality: q }).toBuffer();
         if (outBuf.length <= 95 * 1024) break;
       }
       fs.writeFileSync(`public/img/${slug}.webp`, outBuf);

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Share from '../../components/Share.astro';
+import TrustBox from '../../components/TrustBox.astro';
 ---
 <Base title="समाचार लेख" desc="OnlineHindi पर ताज़ा विस्तृत हिंदी समाचार और विश्लेषण।" noindex={true} progress={true}>
 <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span id="mCatCrumb">समाचार</span><span>›</span><span id="mCrumbTitle">लेख</span></nav>
@@ -27,6 +28,7 @@ import Share from '../../components/Share.astro';
   </div>
   <div id="mBody" class="tx"></div>
   <div id="mTags" class="tags"></div>
+  <TrustBox isManual={true} />
 </article>
 
 <script is:inline>
