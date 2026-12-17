@@ -14,23 +14,25 @@ function decodeXml(str = '') {
 }
 
 export function parseTrendsRss(xml = '') {
-  const items = [];
+  const all = [];
   const itemMatches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
-  for (const block of itemMatches.slice(0, 12)) {
+  for (const block of itemMatches.slice(0, 25)) {
     const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/i);
     const trafficMatch = block.match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/i);
     const pubMatch = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
     const title = decodeXml(titleMatch?.[1] || '');
     const traffic = decodeXml(trafficMatch?.[1] || '');
     if (title) {
-      items.push({
+      all.push({
         title,
         traffic: traffic || 'Trending',
         pubDate: decodeXml(pubMatch?.[1] || ''),
       });
     }
   }
-  return items;
+  // Prefer Hindi (Devanagari) and English/Latin scripts cleanly on a Hindi portal
+  const hiEn = all.filter(it => /^[\u0900-\u097FA-Za-z0-9\s.,:&'"()+-]+$/.test(it.title));
+  return (hiEn.length >= 3 ? hiEn : all).slice(0, 10);
 }
 
 export default async function handler(req, res) {

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cards from '../components/Cards.astro';
 import Rates from '../components/Rates.astro';
 import Share from '../components/Share.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { items, newsPath, catPath, coverImg } from '../lib/news.js';
 import { catCover } from '../lib/normalize.js';
 import { CATS, fmtIST } from '../cats.js';
@@ -18,7 +19,8 @@ const jsonld = [{
 const lead = items[0];
 const topSide = items.slice(1, 6);
 const feedItems = items.slice(6, 15);
-const storyItems = items.slice(0, 7);
+const storyByCat = [...new Map(items.map(n => [n.cat, n])).values()];
+const storyItems = (storyByCat.length >= 5 ? storyByCat : items).slice(0, 7);
 const digestItems = items.slice(0, 10);
 const tabCats = CATS.filter(c => c.k !== 'Latest' && items.some(n => n.cat === c.k));
 const firstTab = tabCats[0];
@@ -40,7 +42,7 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
         <div class="im">
           <img src={coverImg(lead, 800, 450)} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror={`this.onerror=null;this.src='${catCover(lead.cat)}'`}>
           <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
-          {lead.aiImg && <span class="aibadge">AI image</span>}
+          {lead.aiImg ? <span class="aibadge">AI image</span> : (lead.img && <span class="brand-wm">OnlineHindi</span>)}
         </div>
         <div class="bd">
           <h2 style="font-size:22px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
@@ -116,6 +118,8 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
       <div id="catDyn" class="grid" hidden></div>
     </section>
   )}
+
+  <Newsletter />
 </div>
 <Rates />
 </div>

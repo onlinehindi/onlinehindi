@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Cards from '../../components/Cards.astro';
 import Share from '../../components/Share.astro';
 import Ad from '../../components/Ad.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import { items, newsPath, catPath, coverImg } from '../../lib/news.js';
 import { catCover } from '../../lib/normalize.js';
 import { CATS, fmtIST } from '../../cats.js';
@@ -58,7 +59,16 @@ const jsonld = [
       { '@type': 'ListItem', position: 2, name: c.h, item: new URL(catPath(c), site).href },
       { '@type': 'ListItem', position: 3, name: n.title, item: pageUrl }
     ]
-  }
+  },
+  ...(n.faqs?.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: n.faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  }] : [])
 ];
 ---
 <Base title={n.title} desc={n.summary || n.title} image={ogImg} ogType="article" jsonld={jsonld} progress={true}>
@@ -76,7 +86,7 @@ const jsonld = [
 
   <div class="hi">
     <img src={artImg} alt={n.title} loading="eager" fetchpriority="high" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
-    {n.aiImg && <span class="aibadge">AI image</span>}
+    {n.aiImg ? <span class="aibadge">AI image</span> : (n.img && <span class="brand-wm">OnlineHindi</span>)}
   </div>
 
   <div class="meta" style="margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--br)">
@@ -111,10 +121,29 @@ const jsonld = [
     </div>
   )}
 
+  <div id="impactBox" class="impactbox" hidden={!n.impact}>
+    <h2>💡 आम आदमी पर असर व मुख्य विश्लेषण</h2>
+    <p id="impactText">{n.impact || ''}</p>
+  </div>
+
+  <div id="faqBox" class="faqbox" hidden={!(n.faqs?.length > 0)}>
+    <h2>❓ अक्सर पूछे जाने वाले सवाल (FAQs)</h2>
+    <div id="faqList">
+      {(n.faqs || []).map((f, idx) => (
+        <details open={idx === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+
   <div style="margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <strong style="font-size:14px">यह खबर दोस्तों के साथ शेयर करें:</strong>
     <Share title={n.title} path={newsPath(n)} prominent={true} />
   </div>
+
+  <Newsletter compact={true} />
 
   <!-- ADSENSE: in-article slot. ads.json में enabled:true करें और slots.article में slot id डालें -->
   <Ad slot="article" />
@@ -165,8 +194,12 @@ const jsonld = [
   var b=document.getElementById('lt'),x=document.getElementById('tx');
   if(!b||!x)return;
   var S=window.speechSynthesis;
-  if(!S){b.hidden=true;return}
   b.onclick=function(){
+    if(!S||!window.SpeechSynthesisUtterance){
+      b.textContent='🔇 आवाज़ उपलब्ध नहीं';
+      setTimeout(function(){b.textContent='🔊 खबर सुनें'},2200);
+      return;
+    }
     var was=b.classList.contains('on');
     S.cancel();b.classList.remove('on');b.textContent='🔊 खबर सुनें';
     if(was)return;
@@ -176,9 +209,10 @@ const jsonld = [
     u.lang='hi-IN';u.rate=0.98;
     var v=S.getVoices().find(function(v){return v.lang.toLowerCase().indexOf('hi')===0});
     if(v)u.voice=v;
-    u.onend=u.onerror=function(){b.classList.remove('on');b.textContent='🔊 खबर सुनें'};
+    u.onend=function(){b.classList.remove('on');b.textContent='🔊 खबर सुनें'};
+    u.onerror=function(){b.classList.remove('on');b.textContent='🔇 आवाज़ उपलब्ध नहीं';setTimeout(function(){b.textContent='🔊 खबर सुनें'},2200)};
     b.classList.add('on');b.textContent='⏹ रोकें';
-    S.speak(u);
+    try{S.speak(u)}catch(e){b.classList.remove('on');b.textContent='🔇 आवाज़ उपलब्ध नहीं'}
   };
 
   // Apply Admin KV edits / delete status first; otherwise run one-time Gemini AI rewrite
@@ -205,6 +239,19 @@ const jsonld = [
         hl.textContent='';
         rw.summaryLines.forEach(function(line){var li=document.createElement('li');li.textContent=line;hl.appendChild(li)});
         hb.hidden=false;
+      }
+      var ib=document.getElementById('impactBox'),it=document.getElementById('impactText');
+      if(ib&&it&&rw.impact){it.textContent=rw.impact;ib.hidden=false}
+      var fb=document.getElementById('faqBox'),fl=document.getElementById('faqList');
+      if(fb&&fl&&Array.isArray(rw.faqs)&&rw.faqs.length){
+        fl.textContent='';
+        rw.faqs.forEach(function(f,idx){
+          var det=document.createElement('details');if(idx===0)det.open=true;
+          var sum=document.createElement('summary');sum.textContent=f.q;
+          var ans=document.createElement('p');ans.textContent=f.a;
+          det.appendChild(sum);det.appendChild(ans);fl.appendChild(det);
+        });
+        fb.hidden=false;
       }
       applyArticleBody(rw.content);
     }).catch(function(){});

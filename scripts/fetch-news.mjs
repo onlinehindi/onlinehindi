@@ -76,7 +76,8 @@ async function fetchRss(u, limit = 15, forcedSlug = '') {
       const link = tag(i, 'link');
       const rssCats = [...i.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map(cm => dec(cm[1]));
       const catSlug = forcedSlug || mapSourceCategory(link, rssCats);
-      return { title: t, url: link, desc: rawDesc, date: (d.getTime() ? d : new Date()).toISOString(), catSlug };
+      const safeDate = new Date(d.getTime() ? Math.min(d.getTime(), Date.now()) : Date.now()).toISOString();
+      return { title: t, url: link, desc: rawDesc, date: safeDate, catSlug };
     }).filter(a => a.title && a.url && !isSaleOrAd(a.title, a.desc));
   } catch (e) { console.log('feed error', u.slice(0, 50), e.message); return []; }
 }
@@ -201,6 +202,12 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
   "summary": "...",
   "highlights": ["...", "...", "..."],
   "body": "...",
+  "impact": "...",
+  "faqs": [
+    { "q": "...", "a": "..." },
+    { "q": "...", "a": "..." },
+    { "q": "...", "a": "..." }
+  ],
   "tags": ["...", "...", "..."],
   "imgQuery": "...",
   "isRealEvent": true,
@@ -208,14 +215,17 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 }
 
 कड़े नियम:
+- शुद्ध हिंदी (केवल देवनागरी लिपि, अन्य भाषाओं जैसे तमिल/गुरुमुखी/थाई के अक्षर कभी मत मिलाओ)।
 - title: स्पष्ट सरल हिंदी शीर्षक (90 अक्षर तक)। किसी वेबसाइट, चैनल या अखबार का नाम न हो।
 - summary: 2 पूर्ण वाक्य (30-45 शब्द), हमेशा पूर्ण विराम (।) पर समाप्त हो, बीच में "..." न हो।
 - highlights: 3 सटीक मुख्य बिंदु (प्रत्येक में ठोस तथ्य)।
 - body: 150-220 शब्दों का सरल हिंदी समाचार लेख, 3-4 अनुच्छेद ("\\n\\n" से अलग)। कम से कम 3 ठोस तथ्य (नाम, संख्या, स्थान, तारीख या निर्णय) शामिल करो।
+- impact: 2-3 वाक्यों का मानव-दृष्टिकोण विश्लेषण ("आम आदमी या पाठकों पर इसका क्या सीधा असर पड़ेगा?") — केवल दिए गए तथ्यों पर आधारित।
+- faqs: पाठकों के लिए 3 छोटे सवाल-जवाब (People Also Ask के लिए, 1-2 वाक्य प्रति उत्तर)।
 - "जानकारी सामने आई है", "चर्चा का विषय बना है", "देखें पूरी जानकारी" जैसे खाली/अस्पष्ट वाक्य बिल्कुल मत लिखो।
 - मूल शब्दों में दोबारा लिखो (कॉपी-पेस्ट नहीं), कोई नया तथ्य मत गढ़ो, और किसी स्रोत वेबसाइट/अखबार का नाम या लिंक कभी मत लिखो।
 - tags: 3 छोटे हिंदी टैग (बिना # के)।
-- isRealEvent: true अगर यह किसी असली व्यक्ति, स्थान या वास्तविक घटना की खबर है; false केवल अगर यह कोई सामान्य/काल्पनिक विषय (जैसे सामान्य टेक टिप्स, राशिफल/अमूर्त बिज़नेस गाइड) है।
+- isRealEvent: true अगर यह किसी असली व्यक्ति, स्थान या वास्तविक घटना की खबर है; false केवल अगर यह कोई सामान्य/काल्पनिक विषय है।
 - isBreaking: true केवल बड़ी राष्ट्रीय/अंतरराष्ट्रीय ब्रेकिंग या आपातकालीन खबर हो, वरना false।
 - imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 सरल अंग्रेज़ी शब्द (फोटो खोजने के लिए)।
 
@@ -224,7 +234,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 तथ्य:
 ${contextText}`, j => j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= 120);
 
-const BAD_IMG = /\.svg|flag|logo|icon|map|emblem|seal|locator|blank|coat_of_arms|signature|diagram|chart|graph/i;
+const BAD_IMG = /\.svg|flag|logo|icon|map|emblem|seal|locator|blank|coat_of_arms|signature|diagram|chart|graph|screenshot|ui_|arrow|cartoon|pony|clipart|vector|wallpaper|banner|avatar|promo|infographic|x-ray|xray/i;
 
 let sharpMod = undefined;
 async function getSharp() {
@@ -238,11 +248,17 @@ async function selfHostWebp(remoteUrl, slug) {
     const res = await fetch(remoteUrl, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) return '';
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 2000) return '';
+    if (buf.length < 2500) return '';
     fs.mkdirSync('public/img', { recursive: true });
     const sh = await getSharp();
     if (sh) {
-      await sh(buf).resize(800, 450, { fit: 'cover', position: 'attention' }).webp({ quality: 80 }).toFile(`public/img/${slug}.webp`);
+      // Compress under 100KB WebP for mobile speed and crop cleanly with north/top focus
+      let outBuf = null;
+      for (const q of [74, 62, 50]) {
+        outBuf = await sh(buf).resize(760, 428, { fit: 'cover', position: 'north' }).webp({ quality: q }).toBuffer();
+        if (outBuf.length <= 95 * 1024) break;
+      }
+      fs.writeFileSync(`public/img/${slug}.webp`, outBuf);
       return `/img/${slug}.webp`;
     }
     const ext = /png/i.test(res.headers.get('content-type') || '') ? 'png' : 'jpg';
@@ -282,7 +298,9 @@ async function resolveImage(imgQuery, slug, isRealEvent = true) {
           const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
           for (const p of pages) {
             const src = p?.thumbnail?.source || '';
-            if (src && !BAD_IMG.test(src) && (p?.thumbnail?.width || 0) >= 350) { remoteUrl = src; break; }
+            const w = p?.thumbnail?.width || 0;
+            const h = p?.thumbnail?.height || 1;
+            if (src && !BAD_IMG.test(src) && w >= 420 && (w / h) >= 0.7) { remoteUrl = src; break; }
           }
           if (remoteUrl) break;
         } catch {}
@@ -374,13 +392,17 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const t = stripSource(r.title || a.title);
     const s = endAtSentence(stripSource(r.summary), 48);
     const b = stripSource(r.body);
+    const impact = stripSource(r.impact || '');
+    const faqs = Array.isArray(r.faqs)
+      ? r.faqs.map(x => ({ q: stripSource(x?.q || ''), a: stripSource(x?.a || '') })).filter(x => x.q && x.a).slice(0, 3)
+      : [];
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
     const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false);
 
     seenUrlKey.add(uKey); seenT.add(norm(t)); n++;
     fresh.push({
-      id: uKey, slug: uKey, urlKey: uKey, rk, title: t, summary: s, highlights: hl, body: b, tags,
+      id: uKey, slug: uKey, urlKey: uKey, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
       cat: c.k, date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);

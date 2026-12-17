@@ -19,7 +19,7 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
       <div class="im">
         <img src={src} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror={`this.onerror=null;this.src='${fb}'`}>
         <span class="chip" style={`background:${accent}`}>{lab[n.cat] || ''}</span>
-        {n.aiImg && <span class="aibadge">AI image</span>}
+        {n.aiImg ? <span class="aibadge">AI image</span> : (n.img && <span class="brand-wm">OnlineHindi</span>)}
       </div>
       <div class="bd">
         <h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>

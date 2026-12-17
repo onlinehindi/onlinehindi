@@ -26,27 +26,32 @@ function parseGeminiJson(rawText = '') {
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/\s*```$/i, '')
     .trim();
+  const cleanHi = s => String(s || '').replace(/[\u0A00-\u0DFF\u0E00-\u0EFF\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u0400-\u04FF]/g, '').trim();
   const parsed = JSON.parse(cleaned);
-  const heading = String(parsed.heading || '').trim();
-  const content = String(parsed.content || '').trim();
+  const heading = cleanHi(parsed.heading || '');
+  const content = cleanHi(parsed.content || '');
+  const impact = cleanHi(parsed.impact || '');
+  const faqs = Array.isArray(parsed.faqs)
+    ? parsed.faqs.map(x => ({ q: cleanHi(x?.q), a: cleanHi(x?.a) })).filter(x => x.q && x.a).slice(0, 4)
+    : [];
   const summaryRaw = Array.isArray(parsed.summary_lines)
     ? parsed.summary_lines
     : String(parsed.summary || '').split(/\n+/);
   const summaryLines = summaryRaw
-    .map(s => String(s || '').replace(/^[-•*\d.)\s]+/, '').trim())
+    .map(s => cleanHi(s).replace(/^[-•*\d.)\s]+/, '').trim())
     .filter(Boolean)
     .slice(0, 4);
 
   if (!content || content.length < 150) throw new Error('Empty/too-short rewrite output');
-  return { heading, summaryLines, content };
+  return { heading, summaryLines, impact, faqs, content };
 }
 
 async function callGeminiRewrite(title, content) {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GEMINI_KEY || '';
   if (!apiKey) throw new Error('GEMINI_API_KEY missing');
 
-  const userPrompt = `निम्नलिखित हिंदी समाचार को अपने पेशेवर संपादकीय नियमों के अनुसार रीराइट करें और केवल वैध JSON ऑब्जेक्ट लौटाएं:
-{"heading": "SEO-friendly Hindi heading", "summary_lines": ["लाइन 1", "लाइन 2", "लाइन 3", "लाइन 4"], "content": "पूरा रीराइट किया गया लेख (पैराग्राफ़ के बीच \\n\\n रखें)"}
+  const userPrompt = `निम्नलिखित हिंदी समाचार को अपने पेशेवर संपादकीय नियमों के अनुसार रीराइट करें (केवल शुद्ध देवनागरी/हिंदी) और केवल वैध JSON ऑब्जेक्ट लौटाएं:
+{"heading": "SEO-friendly Hindi heading", "summary_lines": ["लाइन 1", "लाइन 2", "लाइन 3", "लाइन 4"], "impact": "2-3 वाक्यों में आम आदमी/पाठक पर इसका असर और मुख्य विश्लेषण", "faqs": [{"q": "सवाल 1?", "a": "सटीक उत्तर 1।"}, {"q": "सवाल 2?", "a": "सटीक उत्तर 2।"}, {"q": "सवाल 3?", "a": "सटीक उत्तर 3।"}], "content": "पूरा रीराइट किया गया लेख (पैराग्राफ़ के बीच \\n\\n रखें)"}
 
 मूल शीर्षक: ${String(title || '').slice(0, 240)}
 

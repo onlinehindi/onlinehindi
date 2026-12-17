@@ -48,6 +48,9 @@ ${wikiEvents.join('\n') || 'आज का सामान्य इतिहा�
   ]
 }`;
 
+const san = s => String(s || '').replace(/[\u0A00-\u0DFF\u0E00-\u0EFF\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u0400-\u04FF]/g, '').trim();
+const sanObj = o => Array.isArray(o) ? o.map(sanObj) : (o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? san(v) : sanObj(v)])) : o);
+
 for (const m of MODELS) {
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${K}`, {
@@ -65,13 +68,13 @@ for (const m of MODELS) {
     const cleaned = raw.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
     const j = JSON.parse(cleaned);
     if (j && Array.isArray(j.items) && j.items.length === 12) {
-      fs.writeFileSync(f, JSON.stringify({
+      fs.writeFileSync(f, JSON.stringify(sanObj({
         date: today,
         panchang: j.panchang || null,
         items: j.items,
         history: Array.isArray(j.history) ? j.history.slice(0, 4) : [],
         quiz: Array.isArray(j.quiz) ? j.quiz.slice(0, 5) : []
-      }, null, 1));
+      }), null, 1));
       console.log('rashifal+quiz+history saved via', m);
       process.exit(0);
     }

@@ -34,7 +34,7 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=20, stale-while-revalidate=40');
     if (slugFilter) {
       const resSlug = await getAnyPostBySlug(slugFilter);
-      return res.status(resSlug.post ? 200 : 404).json({ ok: !!resSlug.post, post: resSlug.post, deleted: resSlug.deleted });
+      return res.status(200).json({ ok: !!resSlug.post, post: resSlug.post, deleted: resSlug.deleted });
     }
 
     const items = await listManualPosts({ includeDrafts: false });

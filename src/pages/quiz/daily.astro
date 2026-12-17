@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="डेली GK फ़ैक्ट क्विज़ — रैंडम जनरल नॉलेज प्रश्न" desc="हर बार नए रैंडम सामान्य ज्ञान (GK) प्रश्न और रोचक तथ्य खेलें।">
+<Base title="डेली GK फ़ैक्ट क्विज़ — रैंडम जनरल नॉलेज प्रश्न" desc="हिंदी में हर बार नए सामान्य ज्ञान (GK) प्रश्न और रोचक तथ्य खेलें।">
 <nav class="bc" aria-label="breadcrumb">
-  <a href="/">होम</a><span>›</span><a href="/quiz/">क्विज़</a><span>›</span><span>डेली GK क्विज़</span>
+  <a href="/">होम</a><span>›</span><a href="/quiz/">क्विज़</a><span>›</span><span>डेली हिंदी GK क्विज़</span>
 </nav>
 
 <div class="sh">
-  <h1>🧠 डेली रैंडम GK फ़ैक्ट क्विज़</h1>
+  <h1>🧠 डेली रैंडम हिंदी GK क्विज़</h1>
   <a href="/quiz/" class="more-lnk">स्टैटिक GK क्विज़ →</a>
 </div>
 
@@ -33,29 +33,19 @@ import Base from '../../layouts/Base.astro';
 
 <script is:inline>
 (function(){
-  var WIKI_API = 'https://en.wikipedia.org/api/rest_v1/page/random/summary';
+  var HI_WIKI_API = 'https://hi.wikipedia.org/api/rest_v1/page/random/summary';
   var FALLBACK = [
-    {
-      title: 'ISRO',
-      clue: 'भारत की राष्ट्रीय अंतरिक्ष एजेंसी कौन सी है जिसका मुख्यालय बेंगलुरु में स्थित है और जिसने चंद्रयान-3 व मंगलयान मिशन पूरे किए?',
-      fact: 'Indian Space Research Organisation (ISRO) की स्थापना 15 अगस्त 1969 को हुई थी।',
-      distractors: ['DRDO', 'BARC', 'HAL']
-    },
-    {
-      title: 'Photosynthesis',
-      clue: 'वह जैविक प्रक्रिया क्या कहलाती है जिसमें हरे पौधे सूर्य के प्रकाश की मदद से कार्बन डाइऑक्साइड और पानी से भोजन बनाते हैं?',
-      fact: 'प्रकाश संश्लेषण (Photosynthesis) के दौरान पौधे ऑक्सीजन मुक्त करते हैं जो जीवन के लिए आवश्यक है।',
-      distractors: ['Respiration', 'Transpiration', 'Fermentation']
-    },
-    {
-      title: 'Jaipur',
-      clue: 'राजस्थान की राजधानी और भारत का वह ऐतिहासिक शहर कौन सा है जिसे अपनी गुलाबी वास्तुकला के कारण "Pink City" कहा जाता है?',
-      fact: 'जयपुर की स्थापना 1727 में महाराजा सवाई जय सिंह द्वितीय ने की थी।',
-      distractors: ['Udaipur', 'Jodhpur', 'Bikaner']
-    }
+    { title: 'इसरो (ISRO)', clue: 'भारत की राष्ट्रीय अंतरिक्ष एजेंसी कौन सी है जिसका मुख्यालय बेंगलुरु में स्थित है और जिसने चंद्रयान-3 व आदित्य-L1 मिशन सफलतापूर्वक लॉन्च किए?', fact: 'भारतीय अंतरिक्ष अनुसंधान संगठन (ISRO) की स्थापना 15 अगस्त 1969 को हुई थी।', distractors: ['डीआरडीओ (DRDO)', 'भाभा परमाणु केंद्र (BARC)', 'हिंदुस्तान एयरोनॉटिक्स (HAL)'] },
+    { title: 'जयपुर', clue: 'राजस्थान की राजधानी और भारत का वह ऐतिहासिक शहर कौन सा है जिसे अपनी गुलाबी वास्तुकला के कारण "Pink City" कहा जाता है?', fact: 'जयपुर की स्थापना 1727 में महाराजा सवाई जय सिंह द्वितीय ने की थी।', distractors: ['उदयपुर', 'जोधपुर', 'बीकानेर'] },
+    { title: 'डॉ. भीमराव आंबेडकर', clue: 'भारतीय संविधान की प्रारूप समिति (Drafting Committee) के अध्यक्ष कौन थे जिन्हें भारतीय संविधान का मुख्य निर्माता माना जाता है?', fact: 'भारतीय संविधान को 26 नवंबर 1949 को अंगीकृत किया गया और 26 जनवरी 1950 को लागू किया गया।', distractors: ['डॉ. राजेंद्र प्रसाद', 'सरदार वल्लभभाई पटेल', 'जवाहरलाल नेहरू'] },
+    { title: 'नील नदी', clue: 'विश्व की सबसे लंबी नदियों में गिनी जाने वाली वह प्रमुख नदी कौन सी है जो अफ्रीका महाद्वीप से बहकर भूमध्य सागर में गिरती है?', fact: 'नील नदी लगभग 6,650 किलोमीटर लंबी है और मिस्र की प्राचीन सभ्यता इसी के किनारे बसी थी।', distractors: ['अमेज़न नदी', 'गंगा नदी', 'मिसीसिपी नदी'] },
+    { title: 'ऑक्सीजन (O₂)', clue: 'हरे पौधे सूर्य के प्रकाश में प्रकाश संश्लेषण (Photosynthesis) की प्रक्रिया के दौरान कौन सी जीवनदायी गैस मुक्त करते हैं?', fact: 'पौधे कार्बन डाइऑक्साइड और पानी की मदद से भोजन बनाते हैं और ऑक्सीजन बाहर छोड़ते हैं।', distractors: ['नाइट्रोजन', 'कार्बन डाइऑक्साइड', 'मीथेन'] },
+    { title: 'रवींद्रनाथ टैगोर', clue: 'भारत का राष्ट्रगान "जन गण मन" और बांग्लादेश का राष्ट्रगान "आमार सोनार बांग्ला" किस महान साहित्यकार ने लिखा था?', fact: 'रवींद्रनाथ टैगोर 1913 में साहित्य का नोबेल पुरस्कार पाने वाले पहले एशियाई थे।', distractors: ['बंकिमचंद्र चट्टोपाध्याय', 'मुंशी प्रेमचंद', 'सुब्रह्मण्य भारती'] },
+    { title: 'शनि ग्रह', clue: 'सौरमंडल का वह दूसरा सबसे बड़ा ग्रह कौन सा है जो अपने चारों ओर मौजूद चमकीले और विशाल छल्लों (Rings) के लिए प्रसिद्ध है?', fact: 'शनि ग्रह के छल्ले मुख्य रूप से बर्फ और चट्टानी कणों से बने होते हैं।', distractors: ['बृहस्पति ग्रह', 'मंगल ग्रह', 'शुक्र ग्रह'] },
+    { title: 'जमशेदपुर', clue: 'झारखंड राज्य का वह प्रमुख औद्योगिक शहर कौन सा है जिसे भारत में "स्टील सिटी" या "टाटा नगर" के नाम से जाना जाता है?', fact: '1907 में जमशेदजी टाटा ने यहाँ भारत का पहला बड़ा स्टील प्लांट (TISCO) स्थापित किया था।', distractors: ['रांची', 'बोकारो', 'धनबाद'] }
   ];
 
-  var score = 0, total = 0, locked = false, fbIdx = 0;
+  var score = 0, total = 0, locked = false, fbIdx = Math.floor(Math.random() * FALLBACK.length);
   var elScore = document.getElementById('dqScore');
   var elStatus = document.getElementById('dqStatus');
   var elQ = document.getElementById('dqQ');
@@ -129,46 +119,60 @@ import Base from '../../layouts/Base.astro';
     });
   }
 
+  function showBackupQuestion(reason) {
+    var fb = FALLBACK[fbIdx % FALLBACK.length];
+    fbIdx++;
+    elStatus.textContent = reason || 'क्यूरेटेड हिंदी GK प्रश्न';
+    renderQuestion({
+      question: 'सही विकल्प चुनें:',
+      clue: fb.clue,
+      answer: fb.title,
+      options: shuffle([fb.title].concat(fb.distractors)),
+      fact: fb.fact
+    });
+  }
+
   async function loadQuiz() {
-    elStatus.textContent = 'नया GK प्रश्न तैयार हो रहा है...';
+    elStatus.textContent = 'नया हिंदी GK प्रश्न तैयार हो रहा है...';
     btnNext.disabled = true;
     try {
-      var reqs = [0, 1, 2, 3].map(function() {
-        return fetch(WIKI_API, { cache: 'no-store' }).then(function(r) {
+      var reqs = [0, 1, 2, 3, 4, 5].map(function() {
+        return fetch(HI_WIKI_API, { cache: 'no-store', signal: AbortSignal.timeout(4500) }).then(function(r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         });
       });
-      var results = await Promise.all(reqs);
-      var valid = results.filter(function(x) { return x && x.title && x.extract && x.extract.length > 40; });
-      if (valid.length < 4) throw new Error('Insufficient data');
+      var settled = await Promise.allSettled(reqs);
+      var seen = {};
+      var valid = settled
+        .filter(function(s) { return s.status === 'fulfilled'; })
+        .map(function(s) { return s.value; })
+        .filter(function(x) {
+          if (!x || !x.title || !x.extract || x.extract.length < 60) return false;
+          if (!/[\u0900-\u097F]/.test(x.title) || !/[\u0900-\u097F]/.test(x.extract)) return false;
+          if (seen[x.title]) return false;
+          seen[x.title] = true;
+          return true;
+        });
 
-      // Pick entry whose extract best masks cleanly
+      if (valid.length < 4) throw new Error('Insufficient Hindi entries');
+
       valid.sort(function(a, b) { return (b.extract || '').length - (a.extract || '').length; });
       var target = valid[0];
       var distractors = valid.slice(1, 4).map(function(x) { return x.title; });
       var clueText = maskTitle(target.extract, target.title);
       if (clueText.length > 260) clueText = clueText.slice(0, 257).trim() + '...';
 
-      elStatus.textContent = 'लाइव जनरल नॉलेज (Wikipedia Random Fact)';
+      elStatus.textContent = 'लाइव हिंदी सामान्य ज्ञान (Hindi Wikipedia)';
       renderQuestion({
-        question: 'नीचे दिया गया तथ्य किस विषय / नाम से संबंधित है?',
+        question: 'नीचे दिया गया विवरण किस विषय / नाम से संबंधित है?',
         clue: (target.description ? '[' + target.description + '] ' : '') + clueText,
         answer: target.title,
         options: shuffle([target.title].concat(distractors)),
         fact: target.extract
       });
     } catch (e) {
-      var fb = FALLBACK[fbIdx % FALLBACK.length];
-      fbIdx++;
-      elStatus.textContent = 'ऑफ़लाइन बैकअप GK प्रश्न (नेटवर्क उपलब्ध न होने पर)';
-      renderQuestion({
-        question: 'सही विकल्प चुनें:',
-        clue: fb.clue,
-        answer: fb.title,
-        options: shuffle([fb.title].concat(fb.distractors)),
-        fact: fb.fact
-      });
+      showBackupQuestion('चयनित हिंदी GK प्रश्न');
     } finally {
       btnNext.disabled = false;
     }

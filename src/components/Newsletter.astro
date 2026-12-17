@@ -1,0 +1,48 @@
+---
+const { compact = false } = Astro.props;
+---
+<section class="nlbox" aria-label="मुफ़्त न्यूज़लेटर सदस्यता" style={compact ? 'margin-top:18px' : 'margin-top:26px'}>
+  <div class="nl-hd">
+    <div>
+      <h3>📩 ताज़ा हिंदी खबरें सीधे ईमेल पर पाएं</h3>
+      <p>सरकारी योजना, जॉब्स, बाज़ार भाव और बड़ी खबरों का दैनिक सार — बिल्कुल मुफ़्त।</p>
+    </div>
+  </div>
+  <form class="nl-form" data-nl-form>
+    <input type="email" name="email" required placeholder="अपना ईमेल पता लिखें (जैसे name@gmail.com)" aria-label="ईमेल पता">
+    <button type="submit">मुफ़्त जुड़ें →</button>
+  </form>
+  <div class="nl-msg" data-nl-msg hidden></div>
+</section>
+
+<script is:inline>
+(function(){
+  if (window.__ohNlInit) return;
+  window.__ohNlInit = true;
+  document.addEventListener('submit', function(e){
+    var form = e.target.closest('[data-nl-form]');
+    if (!form) return;
+    e.preventDefault();
+    var box = form.closest('.nlbox');
+    var msg = box ? box.querySelector('[data-nl-msg]') : null;
+    var inp = form.querySelector('input[type="email"]');
+    var btn = form.querySelector('button[type="submit"]');
+    if (!inp || !btn) return;
+    btn.disabled = true;
+    fetch('/api/newsletter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: inp.value.trim() })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (msg) {
+        msg.textContent = d.message || d.error || 'सदस्यता अपडेट हो गई।';
+        msg.style.color = d.ok ? '#15803d' : '#dc2626';
+        msg.hidden = false;
+      }
+      if (d.ok) form.reset();
+    }).catch(function(){
+      if (msg) { msg.textContent = 'कृपया कुछ देर बाद प्रयास करें।'; msg.style.color = '#dc2626'; msg.hidden = false; }
+    }).finally(function(){ btn.disabled = false; });
+  });
+})();
+</script>

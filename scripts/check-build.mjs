@@ -43,6 +43,6 @@ for (const sl of stLinks) {
 const ct = rd('dist/contact/index.html') || fail('dist/contact/index.html missing');
 if (!ct.includes('formsubmit.co') || !ct.includes('name="_honey"')) fail('contact form/honeypot missing');
 const dq = rd('dist/quiz/daily/index.html') || fail('dist/quiz/daily/index.html missing');
-if (!dq.includes('en.wikipedia.org/api/rest_v1/page/random/summary')) fail('daily quiz wikipedia API missing');
+if (!dq.includes('wikipedia.org/api/rest_v1/page/random/summary')) fail('daily quiz wikipedia API missing');
 
 console.log(`AUTO-TEST OK: ${dirs.length} article pages, ${links.length} homepage links, ${stLinks.length} story decks verified`);

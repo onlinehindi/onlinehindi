@@ -192,6 +192,10 @@ import Base from '../layouts/Base.astro';
         </div>
         <button id="passBtn" type="submit" class="adm-btn pri">पासवर्ड अपडेट करें</button>
       </form>
+      <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--br)">
+        <h2 style="margin:0 0 8px;font-size:18px">📩 न्यूज़लेटर सब्सक्राइबर (<span id="nlCount">0</span>)</h2>
+        <div id="nlSubsList" style="font-size:13.5px;color:var(--mut);max-height:220px;overflow-y:auto">लोड हो रहा है...</div>
+      </div>
     </div>
   </section>
 </div>
@@ -541,6 +545,12 @@ import Base from '../layouts/Base.astro';
         dashView.hidden = false;
         sysStatus.textContent = 'KV: ' + (d.kvReady ? '✅ सक्रिय' : '⚠️ फ़ॉलबैक') + ' · Blob: ' + (d.blobReady ? '✅ सक्रिय' : '⚠️ लोकल') + ' · Gemini AI: ' + (d.geminiReady ? '✅ सक्रिय' : '⚠️ कुंजी अनुपस्थित');
         loadPosts();
+        fetch('/api/newsletter').then(function(nr){ return nr.ok ? nr.json() : null; }).then(function(nd){
+          if (!nd || !nd.ok) return;
+          var cnt = document.getElementById('nlCount'), box = document.getElementById('nlSubsList');
+          if (cnt) cnt.textContent = nd.count || 0;
+          if (box) box.textContent = (nd.items || []).length ? nd.items.map(function(s){ return s.email; }).join(', ') : 'अभी कोई सब्सक्राइबर नहीं है।';
+        }).catch(function(){});
       } else {
         loginView.hidden = false;
         dashView.hidden = true;

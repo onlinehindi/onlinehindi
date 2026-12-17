@@ -3,9 +3,7 @@
 <rect width='600' height='340' fill='url(#g)'/>
 <circle cx='520' cy='60' r='110' fill='#ffffff' fill-opacity='0.08'/>
 <circle cx='90' cy='290' r='90' fill='#ffffff' fill-opacity='0.06'/>
-<rect x='36' y='32' width='134' height='28' rx='14' fill='#ffffff' fill-opacity='0.16'/>
-<text x='103' y='51' text-anchor='middle' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='#ffffff'>ONLINEHINDI</text>
 <text x='300' y='162' text-anchor='middle' font-size='64'>📋</text>
-<text x='300' y='224' text-anchor='middle' font-family='Noto Sans Devanagari,Arial,sans-serif' font-size='28' font-weight='800' fill='#ffffff'>सरकारी योजना &amp; जॉब्स</text>
+<text x='300' y='224' text-anchor='middle' font-family='Noto Sans Devanagari,Arial,sans-serif' font-size='23' font-weight='800' fill='#ffffff'>सरकारी योजना &amp; जॉब्स</text>
 <text x='300' y='258' text-anchor='middle' font-family='Noto Sans Devanagari,Arial,sans-serif' font-size='14' fill='#ffffff' fill-opacity='0.85'>तेज़ खबर, सीधी बात</text>
 </svg>
