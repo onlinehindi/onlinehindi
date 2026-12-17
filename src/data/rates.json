@@ -1,22 +1,22 @@
 {
- "updated": "17/12/2026, 12:33:46 pm",
+ "updated": "17/12/2026, 3:05:52 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,126",
-   "raw": 109126,
+   "v": "₹1,09,182",
+   "raw": 109182,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,960",
-   "raw": 99960,
+   "v": "₹1,00,011",
+   "raw": 100011,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,942",
-   "raw": 127942,
+   "v": "₹1,28,535",
+   "raw": 128535,
    "cat": "bullion"
   },
   {
@@ -41,48 +41,48 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,54,520",
+   "v": "₹41,57,759",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,512.01",
+   "v": "83,576.5",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,635.45",
+   "v": "25,639.5",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$79.81",
+   "v": "$79.38",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 245,
+   "temp": 19,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 247,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 30,
+   "temp": 29,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 170,
+   "aqi": 167,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 19,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 222,
+   "aqi": 224,
    "aqiText": "बेहद खराब"
   },
   {
@@ -90,32 +90,32 @@
    "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 217,
+   "aqi": 218,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 21,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 107,
+   "aqi": 109,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
    "temp": 24,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 122,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 121,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
   "Majhi Mumbai v Srinagar Ke Veer",
-  "Ahmedabad Lions v Bengaluru Strikers",
-  "Australia v New Zealand 228/3 *",
-  "Italy v Kuwait 235/8 *",
-  "Canada 6/1 * v Jersey 275/7",
-  "Armed Police Force Women 131/9 v Tribhuwan Army Club Women 89/5 *"
+  "Ahmedabad Lions v Delhi Superheros",
+  "Australia v New Zealand 240/4 *",
+  "Italy 165/7 * v Kuwait 235/8",
+  "Canada 211/9 * v Jersey 275/7",
+  "Armed Police Force Women 131/9 v Tribhuwan Army Club Women 124/8 *"
  ]
 }
