@@ -1,47 +1,47 @@
 {
- "updated": "17/12/2026, 2:58:42 am",
+ "updated": "17/12/2026, 6:00:37 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,304",
-   "raw": 108304,
+   "v": "₹1,08,556",
+   "raw": 108556,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,206",
-   "raw": 99206,
+   "v": "₹99,438",
+   "raw": 99438,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,425",
-   "raw": 125425,
+   "v": "₹1,26,014",
+   "raw": 126014,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.08",
+   "v": "₹92.21",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹99.04",
+   "v": "₹98.60",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.22",
+   "v": "₹117.71",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.07",
+   "v": "₹25.11",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹40,45,565",
+   "v": "₹40,45,233",
    "cat": "market"
   },
   {
@@ -56,66 +56,66 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$78.81",
+   "v": "$78.73",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 11,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 208,
+   "aqi": 229,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 22,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 157,
+   "aqi": 169,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 11,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 193,
-   "aqiText": "खराब"
+   "aqi": 207,
+   "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 12,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 210,
+   "aqi": 213,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 12,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 93,
+   "aqi": 98,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 15,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 101,
+   "aqi": 120,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "South Africa Women 206/10 * v India Women 286/10",
-  "India 397/8 v Sri Lanka 301/10 *",
-  "Chennai Singams 70/10 v Falcon Risers Hyderabad 71/4 *",
   "Majhi Mumbai v Srinagar Ke Veer",
   "Ahmedabad Lions v Bengaluru Strikers",
-  "Abu Dhabi Knight Riders 220/6 v Gulf Giants 182/5 *"
+  "Australia v New Zealand",
+  "Italy v Kuwait",
+  "Canada v Jersey",
+  "Armed Police Force Women v Tribhuwan Army Club Women"
  ]
 }
