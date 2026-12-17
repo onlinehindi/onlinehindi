@@ -1,22 +1,22 @@
 {
- "updated": "17/12/2026, 11:56:22 pm",
+ "updated": "18/12/2026, 2:57:19 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,10,188",
-   "raw": 110188,
+   "v": "₹1,09,713",
+   "raw": 109713,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,933",
-   "raw": 100933,
+   "v": "₹1,00,497",
+   "raw": 100497,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,29,110",
-   "raw": 129110,
+   "v": "₹1,28,951",
+   "raw": 128951,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,65,676",
+   "v": "₹42,33,507",
    "cat": "market"
   },
   {
@@ -56,33 +56,33 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.83",
+   "v": "$80.58",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 12,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 219,
+   "aqi": 201,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 23,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 158,
+   "aqi": 153,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 12,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 218,
+   "aqi": 210,
    "aqiText": "बेहद खराब"
   },
   {
@@ -90,7 +90,7 @@
    "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 211,
+   "aqi": 204,
    "aqiText": "बेहद खराब"
   },
   {
@@ -98,24 +98,24 @@
    "temp": 13,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 123,
+   "aqi": 137,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 15,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 98,
+   "aqi": 89,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "Majhi Mumbai 90/2 * v Srinagar Ke Veer 87/8",
   "Ahmedabad Lions 115/4 * v Delhi Superheros 112/10",
+  "Bangladesh Women Under-19s v India Women Under-19s",
+  "Falcon Risers Hyderabad v Tiigers Of Kolkata",
+  "Chennai Singams v Delhi Superheros",
   "Australia v New Zealand 240/4 *",
-  "Badureliya Sports Club 151/10 v Colts Cricket Club 54 *",
-  "Nondescripts Cricket Club v Police Sports Club 282/3 *",
-  "Nugegoda Sports Welfare Club 153/10 v Kurunegala Youth Cricket Club 116/1 *"
+  "Badureliya Sports Club 151/10 v Colts Cricket Club 54 *"
  ]
 }
