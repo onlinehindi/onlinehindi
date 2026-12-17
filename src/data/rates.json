@@ -1,22 +1,22 @@
 {
- "updated": "17/12/2026, 3:05:52 pm",
+ "updated": "17/12/2026, 6:00:08 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,182",
-   "raw": 109182,
+   "v": "₹1,09,223",
+   "raw": 109223,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,011",
-   "raw": 100011,
+   "v": "₹1,00,049",
+   "raw": 100049,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,28,535",
-   "raw": 128535,
+   "v": "₹1,28,721",
+   "raw": 128721,
    "cat": "bullion"
   },
   {
@@ -41,69 +41,69 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,57,759",
+   "v": "₹42,20,974",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,576.5",
+   "v": "83,586.55",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,639.5",
+   "v": "25,660.25",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$79.38",
+   "v": "$79.98",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 247,
+   "aqi": 246,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 29,
+   "temp": 26,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 167,
+   "aqi": 168,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 20,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 224,
+   "aqi": 229,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 19,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 218,
+   "aqi": 216,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 22,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 109,
+   "aqi": 110,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 24,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 121,
@@ -111,11 +111,11 @@
   }
  ],
  "cricket": [
-  "Majhi Mumbai v Srinagar Ke Veer",
+  "Majhi Mumbai v Srinagar Ke Veer 51/1 *",
   "Ahmedabad Lions v Delhi Superheros",
   "Australia v New Zealand 240/4 *",
-  "Italy 165/7 * v Kuwait 235/8",
-  "Canada 211/9 * v Jersey 275/7",
+  "Italy 183/10 * v Kuwait 235/8",
+  "Canada 228/10 * v Jersey 275/7",
   "Armed Police Force Women 131/9 v Tribhuwan Army Club Women 124/8 *"
  ]
 }
