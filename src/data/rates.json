@@ -1,22 +1,22 @@
 {
- "updated": "18/12/2026, 5:59:28 am",
+ "updated": "18/12/2026, 9:03:21 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,543",
-   "raw": 109543,
+   "v": "₹1,09,234",
+   "raw": 109234,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,342",
-   "raw": 100342,
+   "v": "₹1,00,059",
+   "raw": 100059,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,28,257",
-   "raw": 128257,
+   "v": "₹1,27,109",
+   "raw": 127109,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,72,546",
+   "v": "₹41,08,054",
    "cat": "market"
   },
   {
@@ -56,57 +56,57 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.54",
+   "v": "$80.69",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 10,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 199,
+   "aqi": 187,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 20,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 154,
-   "aqiText": "खराब"
+   "aqi": 145,
+   "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 11,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 215,
+   "aqi": 206,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 10,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 199,
+   "aqi": 196,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 12,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 138,
+   "aqi": 149,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 12,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 90,
+   "temp": 15,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 92,
    "aqiText": "संतोषजनक"
   }
  ],
@@ -114,7 +114,7 @@
   "Bangladesh Women Under-19s v India Women Under-19s",
   "Falcon Risers Hyderabad v Tiigers Of Kolkata",
   "Chennai Singams v Delhi Superheros",
-  "Australia v New Zealand 240/4 *",
+  "Australia v New Zealand 320/7 *",
   "Badureliya Sports Club 151/10 v Colts Cricket Club 54 *",
   "Nondescripts Cricket Club v Police Sports Club 282/3 *"
  ]
