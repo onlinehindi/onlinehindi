@@ -1,22 +1,22 @@
 {
- "updated": "18/12/2026, 5:54:55 pm",
+ "updated": "18/12/2026, 8:58:59 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,611",
-   "raw": 108611,
+   "v": "₹1,08,055",
+   "raw": 108055,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,487",
-   "raw": 99487,
+   "v": "₹98,978",
+   "raw": 98978,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,26,683",
-   "raw": 126683,
+   "v": "₹1,26,277",
+   "raw": 126277,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,08,711",
+   "v": "₹41,78,940",
    "cat": "market"
   },
   {
@@ -56,64 +56,64 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.1",
+   "v": "$81.35",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 15,
+   "temp": 13,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 166,
+   "aqi": 160,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 28,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 163,
+   "temp": 26,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 170,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 191,
+   "aqi": 183,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 15,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 199,
+   "aqi": 200,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 19,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 155,
+   "temp": 16,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 156,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 20,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 99,
-   "aqiText": "संतोषजनक"
+   "aqi": 101,
+   "aqiText": "मध्यम"
   }
  ],
  "cricket": [
   "[Live] Bangladesh Women Under-19s 86/10 * v India Women Under-19s 141/4",
-  "[Live] Falcon Risers Hyderabad 44/3 * v Tiigers Of Kolkata",
-  "[Result] Chennai Singams v Delhi Superheros",
+  "[Live] Falcon Risers Hyderabad 120/9 v Tiigers Of Kolkata 85/8 *",
+  "[Live] Chennai Singams v Delhi Superheros 73/5 *",
   "[Live] Australia 108/2 * v New Zealand 384/10",
   "[Live] Badureliya Sports Club 151/10 v Colts Cricket Club 383/4 *"
  ]
