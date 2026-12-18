@@ -1,5 +1,6 @@
 // Auto-test after `npm run build`. Exit 1 on any problem so workflow stops before commit/push.
 import fs from 'fs';
+import zlib from 'zlib';
 import { isSarkariJobOrScheme, titleSimilarity, normalize } from '../src/lib/normalize.js';
 import { CATS } from '../src/cats.js';
 
@@ -10,6 +11,8 @@ const rd = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null
 const sm = rd('dist/sitemap.xml'); if (!sm || !sm.includes('<urlset')) fail('dist/sitemap.xml missing/invalid');
 const nsm = rd('dist/news-sitemap.xml'); if (!nsm || !nsm.includes('<urlset')) fail('dist/news-sitemap.xml missing/invalid');
 const sj = rd('dist/search.json'); if (!sj || !sj.startsWith('[')) fail('dist/search.json missing/invalid');
+if (zlib.gzipSync(sj).length >= 60 * 1024) fail('dist/search.json gzip >= 60KB');
+const fj = rd('dist/feed.json'); if (!fj || !fj.startsWith('[')) fail('dist/feed.json missing/invalid');
 const rs = rd('dist/rss.xml'); if (!rs || !rs.includes('<rss')) fail('dist/rss.xml missing/invalid');
 const robots = rd('dist/robots.txt') || ''; if (!/Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/.test(robots)) fail('robots.txt me sitemap declared nahi');
 
@@ -43,7 +46,9 @@ if ((home.match(/<h1[\s>]/g) || []).length !== 1) fail('homepage par exactly 1 <
 if (/स्रोत\s*पर\s*पढ/.test(home)) fail('homepage par "स्रोत पर पढ़ें" bacha hai');
 if (/Antigravity Fun Mode/i.test(home)) fail('homepage footer me "Antigravity Fun Mode" bacha hai');
 if (!home.includes('खबरें AI की मदद से सरल, स्पष्ट हिंदी में तैयार की जाती हैं।')) fail('footer AI disclosure missing');
-if (!home.includes('id="mNav"') || !home.includes('id="catSheet"')) fail('mobile bottom nav ya category drawer missing');
+if (!home.includes('id="mNav"') || !home.includes('id="moreSheet"') || !home.includes('id="mDate"')) fail('mobile bottom nav, moreSheet ya mDate missing');
+const mNavHtml = (home.match(/id="mNav"[\s\S]*?<\/nav>/) || [''])[0];
+if (!mNavHtml.includes('<svg') || /[\u{1F300}-\u{1FAFF}]/u.test(mNavHtml)) fail('mNav me inline SVG chahiye, emoji nahi');
 const cssText = (fs.existsSync('dist/_astro')
   ? fs.readdirSync('dist/_astro').filter(f => f.endsWith('.css')).map(f => rd('dist/_astro/' + f) || '').join('\n')
   : '') + '\n' + home;

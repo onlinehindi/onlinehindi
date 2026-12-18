@@ -19,12 +19,12 @@ import Base from '../layouts/Base.astro';
   var inp=document.getElementById('spInput'),resBox=document.getElementById('spResults'),emp=document.getElementById('spEmpty'),cnt=document.getElementById('srCnt');
   function norm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu,' ').replace(/\s+/g,' ').trim()}
   function renderCard(n){
-    var art=document.createElement('article');art.className='card';art.style.borderTop='3px solid '+(n.cc||'#d90429');
+    var art=document.createElement('article');art.className='card';art.style.borderTop='3px solid #d90429';
     var bd=document.createElement('div');bd.className='bd';
-    var cat=document.createElement('small');cat.style.cssText='color:var(--ac);font-weight:700;margin-bottom:4px';cat.textContent=(n.e||'')+' '+(n.c||'');
+    var cat=document.createElement('small');cat.style.cssText='color:var(--ac);font-weight:700;margin-bottom:6px';cat.textContent=n.c||'समाचार';
     var h2=document.createElement('h2');var a=document.createElement('a');a.className='cl';a.href=n.u;a.textContent=n.t;h2.appendChild(a);
     bd.appendChild(cat);bd.appendChild(h2);
-    if(n.s){var p=document.createElement('p');p.textContent=n.s;bd.appendChild(p)}
+    if(n.d){var dt=document.createElement('div');dt.className='ft';dt.textContent=n.d;bd.appendChild(dt)}
     art.appendChild(bd);
     return art;
   }
@@ -34,7 +34,7 @@ import Base from '../layouts/Base.astro';
     fetch('/search.json').then(function(r){return r.json()}).then(function(all){
       var w=v?v.split(' '):[];
       var matches=w.length
-        ? all.filter(function(d){var hay=norm(d.t+' '+d.s+' '+d.c+' '+d.g);return w.every(function(x){return hay.indexOf(x)>-1})})
+        ? all.filter(function(d){var hay=norm((d.t||'')+' '+(d.c||'')+' '+(d.g||''));return w.every(function(x){return hay.indexOf(x)>-1})})
         : all.slice(0,12);
       cnt.textContent=w.length?(matches.length+' परिणाम मिले'):('ताज़ा '+matches.length+' खबरें');
       if(!matches.length){emp.hidden=false;return}

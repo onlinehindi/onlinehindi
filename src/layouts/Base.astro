@@ -20,8 +20,16 @@ const full = title ? `${title} | OnlineHindi` : 'OnlineHindi – तेज़ �
 const path = Astro.url.pathname;
 const url = canonicalUrl(path, Astro.site);
 const ogImg = image || new URL('/og-image.png', Astro.site).href;
-const nav = [{ h: 'ताज़ा खबर', u: '/' }, ...CATS.filter(c => c.s !== 'latest').map(c => ({ h: c.h, u: `/category/${c.s}/` }))];
+const nav = [{ h: 'ताज़ा खबर', m: 'ताज़ा', u: '/' }, ...CATS.filter(c => c.s !== 'latest').map(c => ({ h: c.h, m: c.m || c.h, u: `/category/${c.s}/` }))];
 const on = u => u === '/' ? path === '/' : path.startsWith(u);
+const istNow = new Date(Date.now() + 19800000);
+const SWD = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+const SMO = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नवं', 'दिस'];
+const mobDateFallback = `${SWD[istNow.getUTCDay()]}, ${istNow.getUTCDate()} ${SMO[istNow.getUTCMonth()]} ${istNow.getUTCFullYear()} • अपडेट ${String(istNow.getUTCHours()).padStart(2, '0')}:${String(istNow.getUTCMinutes()).padStart(2, '0')} IST`;
+const isHome = path === '/';
+const isJobs = path.startsWith('/category/sarkari-yojana-jobs');
+const isStories = path.startsWith('/stories');
+const isRashifal = path.startsWith('/rashifal');
 const year = new Date().getFullYear();
 const GA = String(import.meta.env.PUBLIC_GA_ID || '');
 const gaOk = /^G-[A-Z0-9]+$/.test(GA);
@@ -63,7 +71,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}a{color:inherit;text-
 .tbl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.tbl a,.tbl button{color:#cbd5e1;font-weight:600;background:none;border:0;padding:0;font:inherit;cursor:pointer;transition:.15s}.tbl a:hover,.tbl button:hover{color:#fbbf24}
 
 /* Rich Dark-Slate Masthead + Crisp White Nav Contrast */
-.top{position:sticky;top:0;z-index:50;background:var(--head);box-shadow:0 4px 18px rgba(0,0,0,.14)}
+.top{position:sticky;top:0;z-index:60;background:var(--head);box-shadow:0 4px 18px rgba(0,0,0,.14);transition:transform .22s ease;will-change:transform}
 .hw{max-width:1240px;margin:auto;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lg{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .l1{font-size:27px;font-weight:800;letter-spacing:-.7px;display:flex;align-items:center;gap:5px;color:#fff;white-space:nowrap}
@@ -72,8 +80,19 @@ a,button,summary,[role="button"]{touch-action:manipulation}a{color:inherit;text-
 .hact{display:flex;align-items:center;gap:8px;flex:none}
 .hbtn{height:36px;padding:0 13px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:.15s}
 .hbtn:hover{background:#dc2626;border-color:#dc2626}
+.hbtn svg{display:block;flex:none}
+.hbtn .ic-sun{display:none}[data-t=dark] .hbtn .ic-sun{display:block}[data-t=dark] .hbtn .ic-moon{display:none}
 .wa-hbtn{background:#16a34a;border-color:#16a34a}.wa-hbtn:hover{background:#15803d;border-color:#15803d}
-@media(max-width:768px){body{padding-bottom:66px}.tb,nav[aria-label="श्रेणियाँ"],.wa-hbtn,.hbtn.wa-hbtn{display:none}.hw{padding:8px 12px}.l1{font-size:21px}.l1 em{font-size:17px;padding:2px 7px}.lg small{font-size:10.5px;margin-top:2px}.hbtn{min-width:44px;min-height:44px;height:44px;padding:0 12px;font-size:13px}}
+.nl-m{display:none}.nl-d{display:inline}
+@media(max-width:768px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .tb,.wa-hbtn,.hbtn.wa-hbtn,.hb-txt,.lg small,.nl-d{display:none!important}
+  .nl-m{display:inline}
+  .top.hd-hide{transform:translateY(-100%)}
+  .hw{padding:7px 12px;min-height:52px;max-height:60px}
+  .l1{font-size:20px}.l1 em{font-size:16px;padding:2px 7px}
+  #sbtn,#tg{min-width:40px;min-height:40px;width:40px;height:40px;padding:0}
+}
 .ibtn{height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--br);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
 .ibtn:hover{border-color:var(--ac);color:var(--ac)}
 
@@ -86,21 +105,37 @@ a,button,summary,[role="button"]{touch-action:manipulation}a{color:inherit;text-
 #sr{background:var(--card);color:var(--fg);border:1px solid var(--br);border-radius:12px;padding:6px 14px;margin-top:8px;max-height:360px;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 #sr a{display:block;padding:9px 0;border-bottom:1px solid var(--br);font-size:14.5px;font-weight:600}#sr a:hover{color:var(--ac)}#sr a:last-child{border:0}#sr p{margin:8px 0;color:var(--mut)}
 
-/* Crisp Contrasting Category Nav Bar (Grouped & Spaced on Desktop) */
-nav{background:var(--nav);border-bottom:2px solid var(--ac)}
+/* Crisp Contrasting Category Nav Bar (Sticky Horizontal Tabs on Mobile, Grouped on Desktop) */
+nav[aria-label="श्रेणियाँ"]{background:var(--nav);border-bottom:1px solid var(--br)}
+@media(min-width:769px){nav[aria-label="श्रेणियाँ"]{border-bottom:2px solid var(--ac)}}
 .nw{max-width:1240px;margin:auto;display:flex;gap:6px;padding:7px 16px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center}.nw::-webkit-scrollbar{display:none}
 .nw a{flex:none;scroll-snap-align:start;padding:6px 12px;border-radius:8px;font-size:13.5px;font-weight:700;letter-spacing:.15px;white-space:nowrap;color:var(--mut);transition:.15s}.nw a:hover{background:var(--soft);color:var(--fg)}.nw a.on{background:var(--ac);color:#fff}
 .ndiv{display:none}
-@media(max-width:640px){.nw{padding:5px 10px}.nw a{font-size:13px;padding:5px 10px}}
+@media(max-width:768px){
+  .nw{gap:2px;padding:0 14px;flex-wrap:nowrap;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 24px),transparent 100%)}
+  .nw a{font-size:13.5px;padding:9px 11px 8px;border-radius:0;border-bottom:2.5px solid transparent;background:transparent!important}
+  .nw a.on{color:var(--ac);font-weight:800;border-bottom-color:var(--ac)}
+}
 @media(min-width:1120px){.nw{flex-wrap:wrap;justify-content:center;gap:8px 10px;padding:9px 20px;overflow:visible}.nw a{font-size:13px;letter-spacing:.28px;padding:6px 13px}.ndiv{display:inline-block;width:1px;height:18px;background:var(--br);margin:0 4px;flex:none}}
 
-/* Vibrant Crimson Breaking Ticker (Seamless Continuous Loop) */
+/* Vibrant Crimson Breaking Ticker (36-40px Full-Bleed on Mobile) */
 .tick{display:flex;align-items:center;min-height:34px;contain:layout style paint;background:linear-gradient(90deg,#991b1b,#dc2626);color:#fff;font-size:13.5px;max-width:100%;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .tick b{flex:none;background:#450a0a;color:#fef08a;padding:7px 14px;position:relative;z-index:2;font-size:12px;display:flex;align-items:center;gap:6px;letter-spacing:.4px}
 .dot{width:7px;height:7px;border-radius:50%;background:#fde047;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .tw{flex:1;min-width:0;contain:layout style paint;overflow:hidden;white-space:nowrap;display:flex;align-items:center}.tw .ttrack{display:inline-flex;align-items:center;width:max-content;animation:m2 70s linear infinite;will-change:transform;backface-visibility:hidden}.tw .tseg{display:inline-flex;align-items:center;padding-left:16px}@media(max-width:640px){.tw .ttrack{animation-duration:45s}}.tw a{color:#fff;font-weight:600}.tw a:hover{text-decoration:underline}.tw i{font-style:normal;opacity:.65;padding:0 14px}.tick:hover .ttrack{animation-play-state:paused}
 @keyframes m2{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}@media(prefers-reduced-motion:reduce){.tw{overflow-x:auto}.tw .ttrack{animation:none}.tw .tseg.dup{display:none}}
+.mstrip{display:none}
+@media(max-width:768px){
+  .tick{min-height:38px;height:38px;font-size:13px}
+  .tick b{padding:0 10px;height:100%;font-size:11px}
+  .tw .tseg:first-child{padding-left:8px}
+  .mstrip{display:block;background:var(--bg);padding:8px 12px 2px;max-width:1240px;margin:auto}
+  .mdate{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.mchips::-webkit-scrollbar{display:none}
+  .mchip{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:99px;background:var(--card);border:1px solid var(--br);color:var(--fg);font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+  .mchip:hover{border-color:var(--ac);color:var(--ac)}
+}
 
 main{max-width:1240px;margin:auto;padding:16px}
 input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14.5px;border:1px solid var(--br);border-radius:10px;background:var(--soft);color:var(--fg)}
@@ -158,7 +193,22 @@ input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14
 .sr{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;position:relative;z-index:2}
 .sb{width:34px;height:34px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;padding:0;transition:.15s;flex:none;line-height:1}.sb svg{display:block}.sb:hover{transform:scale(1.07)}
 .sb.wa{background:#25d366}.sb.wap{width:auto;padding:0 13px;border-radius:99px;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}.sb.tg{background:#229ed9}.sb.fb{background:#1877f2}.sb.x{background:#111827}.sb.cp{background:var(--soft);color:var(--fg);border:1px solid var(--br)}.sb.ok{background:#16a34a;color:#fff}
-@media(max-width:768px){.bd h2,.bd h3{margin-bottom:12px}.hero-lead .bd p{margin-bottom:14px}.ft{padding-top:8px;gap:8px}.sr{flex-wrap:nowrap;gap:6px}.sb{width:32px;height:32px}}
+@media(max-width:768px){
+  .bd h2,.bd h3{margin-bottom:12px}
+  .hero-lead .bd h2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hero-lead .bd p{margin-bottom:14px;-webkit-line-clamp:2!important}
+  .hero-lead .sb.fb,.hero-lead .sb.x,.hero-lead .sb.tg{display:none}
+  .feed-list .grid{grid-template-columns:1fr;gap:10px}
+  .feed-list .card{flex-direction:row;align-items:stretch;gap:12px;padding:10px;border-top-width:1px!important;border-left:3px solid var(--ac)}
+  .feed-list .im,.feed-list .im-brand{flex:0 0 96px;width:96px;height:72px;aspect-ratio:4/3;border-radius:9px}
+  .feed-list .im img{width:96px;height:72px;object-fit:cover;object-position:center}
+  .feed-list .im .chip,.feed-list .im-brand .chip,.feed-list .im .aibadge,.feed-list .im .brand-wm,.feed-list .im-brand small,.feed-list .bd p{display:none}
+  .feed-list .im-brand .imb-ic{font-size:24px}
+  .feed-list .bd{padding:0;justify-content:space-between}
+  .feed-list .bd h2{font-size:14.5px;line-height:1.4;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .feed-list .ft{padding-top:0;font-size:11.5px}
+  .ft{padding-top:8px;gap:8px}.sr{flex-wrap:nowrap;gap:6px}.sb{width:32px;height:32px}
+}
 
 /* Consolidated Sidebar with Dark Accent Header */
 .sidecol{display:flex;flex-direction:column;gap:16px}
@@ -217,10 +267,24 @@ input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14
 .stat{max-width:820px;margin:auto;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:22px}.stat h1{font-size:26px;margin-top:0}.stat p{font-size:16.5px;line-height:1.9}
 
 .art .sb{width:44px;height:44px}@media(max-width:768px){.art .meta{margin:14px 0 16px}.art .sb{width:40px;height:40px}}.teaser-grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:20px}@media(min-width:720px){.teaser-grid{grid-template-columns:1fr 1fr}}.teaser-card{background:var(--card);border:1px solid var(--br);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.hq-opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}@media(min-width:480px){.hq-opts{grid-template-columns:1fr 1fr}}.hq-btn{min-height:44px;padding:8px 11px;border-radius:10px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}.wa-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;background:#16a34a;color:#fff;font-weight:700;font-size:14px}
-/* Mobile Bottom Navigation + Category Sheet Drawer (<=768px) */
-.mnav{display:none}@media(max-width:768px){.mnav{position:fixed;bottom:0;left:0;right:0;z-index:80;background:var(--card);border-top:1px solid var(--br);box-shadow:0 -4px 18px rgba(0,0,0,.1);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0)}.mnav a,.mnav button{min-width:44px;min-height:50px;border:0;background:none;color:var(--mut);font:inherit;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;cursor:pointer}.mnav a.on,.mnav button.on{color:var(--ac)}.mnav i{font-style:normal;font-size:17px;line-height:1}}
-.csheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}.csheet[hidden]{display:none}.csbox{width:100%;max-width:520px;max-height:82vh;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px 24px;border-top:3px solid var(--ac)}.csgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.csgrid a,.csgrid button{min-height:44px;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--br);font:inherit;font-size:13.5px;font-weight:700;color:var(--fg);display:flex;align-items:center;gap:7px;cursor:pointer}
-.pwabar{position:fixed;bottom:62px;left:12px;right:12px;max-width:420px;margin:auto;z-index:85;background:#131722;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:13px}.pwabar[hidden]{display:none}@media(prefers-reduced-motion:reduce){.tw .ttrack,.dot,.im,.art .hi{animation:none!important}.card{transition:none!important}}
+/* Fixed 5-Tab Mobile Bottom Navigation + "More" Slide-up Sheet (<=768px) */
+.mnav{display:none}
+@media(max-width:768px){
+  .mnav{position:fixed;bottom:0;left:0;right:0;z-index:80;height:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card);border-top:1px solid var(--br);box-shadow:0 -4px 18px rgba(0,0,0,.1);display:grid;grid-template-columns:repeat(5,1fr)}
+  .mnav a,.mnav button{min-width:44px;min-height:50px;border:0;background:none;color:var(--mut);font:inherit;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;cursor:pointer}
+  .mnav a.on,.mnav button.on{color:var(--ac);font-weight:800}
+  .mnav svg{width:21px;height:21px;display:block}
+  .mnav .ic-fill{display:none}.mnav a.on .ic-line,.mnav button.on .ic-line{display:none}.mnav a.on .ic-fill,.mnav button.on .ic-fill{display:block}
+}
+.msheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.58);display:flex;align-items:flex-end;justify-content:center}
+.msheet[hidden]{display:none}
+.msbox{width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--ac);box-shadow:0 -12px 32px rgba(0,0,0,.28)}
+.mshandle{width:40px;height:4px;border-radius:99px;background:var(--br);margin:0 auto 10px}
+.mslist{display:grid;gap:6px;margin-top:12px}
+.msrow{min-height:48px;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--br);font:inherit;font-size:14.5px;font-weight:700;color:var(--fg);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;width:100%;text-align:left}
+.msrow-l{display:inline-flex;align-items:center;gap:10px}.msrow svg{flex:none;color:var(--ac)}
+.pwa-fbtn{display:inline-flex;align-items:center;gap:6px;margin:8px auto 4px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.top,.tw .ttrack,.dot,.im,.art .hi{animation:none!important;transition:none!important}.card{transition:none!important}}
 /* Rich Dark Footer */
 footer{padding:30px 16px;text-align:center;font-size:13px;color:#94a3b8;border-top:3px solid var(--ac);margin-top:36px;background:#131722}
 .flinks{max-width:1000px;margin:0 auto 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
@@ -232,13 +296,13 @@ footer a{color:#f8fafc;font-weight:600;padding:4px 0}footer a:hover{color:#fca5a
 <body>
 {progress && <div id="rp" aria-hidden="true"></div>}
 <div class="tb"><div class="tbw"><span id="clk" aria-live="off">&nbsp;</span><div class="tbl"><a href="/stories/">वेब स्टोरीज़</a><a href="/quiz/">GK क्विज़</a><a href="/rashifal/">राशिफल</a><a href="/rates/">बाज़ार भाव</a><a href="/saved/">सेव्ड</a><a href="/lekhak/">लेखक</a><button id="gtBtn" type="button" title="Translate to English">🌐 EN</button><span id="gt_box"></span></div></div></div>
-<div class="top">
+<div class="top" id="siteTop">
 <header class="hw">
 <a href="/" class="lg"><span class="l1"><span>Online</span><em>Hindi</em></span><small>तेज़ खबर, सीधी बात</small></a>
 <div class="hact">
-{HAS_WA_CHANNEL && <a class="hbtn wa-hbtn" href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow">💬 हमारा WhatsApp फॉलो करें</a>}
-<button id="sbtn" class="hbtn" type="button" aria-label="खबर खोजें">🔍 खोजें</button>
-<button id="tg" class="hbtn" type="button" aria-label="थीम बदलें" title="थीम बदलें">🌓</button>
+{HAS_WA_CHANNEL && <a class="hbtn wa-hbtn" href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>हमारा WhatsApp फॉलो करें</span></a>}
+<button id="sbtn" class="hbtn" type="button" aria-label="खबर खोजें" title="खबर खोजें"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="hb-txt">खोजें</span></button>
+<button id="tg" class="hbtn" type="button" aria-label="थीम बदलें" title="थीम बदलें"><svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
 </div>
 </header>
 <div id="sbar" hidden>
@@ -248,42 +312,70 @@ footer a{color:#f8fafc;font-weight:600;padding:4px 0}footer a:hover{color:#fca5a
   </form>
   <div id="sr" hidden></div>
 </div>
-<nav aria-label="श्रेणियाँ"><div class="nw">{nav.map((n, i) => <>{(i === 5 || i === 8) && <span class="ndiv" aria-hidden="true"></span>}<a href={n.u} class={on(n.u) ? 'on' : ''}>{n.h}</a></>)}</div></nav>
+<nav aria-label="श्रेणियाँ"><div class="nw">{nav.map((n, i) => <>{(i === 5 || i === 8) && <span class="ndiv" aria-hidden="true"></span>}<a href={n.u} class={on(n.u) ? 'on' : ''}><span class="nl-m">{n.m}</span><span class="nl-d">{n.h}</span></a></>)}</div></nav>
 </div>
 <div class="tick"><b><span class="dot"></span> BREAKING</b><div class="tw"><div class="ttrack"><span class="tseg">{ticker.length ? ticker.map((n, i) => <><a href={newsPath(n)}>{n.title}</a><i>•</i></>) : <>OnlineHindi में आपका स्वागत है<i>•</i></>}</span><span class="tseg dup" aria-hidden="true">{ticker.length ? ticker.map((n, i) => <><a href={newsPath(n)} tabindex="-1">{n.title}</a><i>•</i></>) : <>OnlineHindi में आपका स्वागत है<i>•</i></>}</span></div></div></div>
+<div class="mstrip">
+  <div id="mDate" class="mdate" data-ist-fallback={mobDateFallback}>{mobDateFallback}</div>
+  <div class="mchips" role="navigation" aria-label="ट्रेंडिंग विषय">
+    <a class="mchip" href="/rates/">बाज़ार भाव</a>
+    <a class="mchip" href="/rashifal/">राशिफल</a>
+    <a class="mchip" href="/category/sarkari-yojana-jobs/">सरकारी जॉब्स</a>
+    <a class="mchip" href="/quiz/">GK क्विज़</a>
+  </div>
+</div>
 <main><Ad slot="top" /><slot /><Ad slot="bottom" /></main>
 <footer>
 <div class="flinks">{foot.map(f => <a href={`/${f[0]}/`}>{f[1]}</a>)}<a href="/stories/">वेब स्टोरीज़</a><a href="/quiz/">GK क्विज़ व इतिहास</a><a href="/rashifal/">आज का राशिफल</a><a href="/rates/">बाज़ार व मौसम</a><a href="/archive/">सभी खबरें</a><a href="/saved/">सेव्ड खबरें</a><a href="/search/">खोजें</a><a href="/rss.xml">RSS</a></div>
-{HAS_WA_CHANNEL && <div style="margin:10px 0 12px"><a class="wa-cta" href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow">💬 हमारा WhatsApp फॉलो करें</a></div>}
+{HAS_WA_CHANNEL && <div style="margin:10px 0 12px"><a class="wa-cta" href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>हमारा WhatsApp फॉलो करें</span></a></div>}
+<div id="pwaFoot" hidden><button type="button" id="pwaInst" class="pwa-fbtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>OnlineHindi ऐप इंस्टॉल करें</span></button></div>
 <p>खबरें AI की मदद से सरल, स्पष्ट हिंदी में तैयार की जाती हैं।</p>
 <p>© {year} OnlineHindi. सर्वाधिकार सुरक्षित।</p>
 </footer>
 <nav id="mNav" class="mnav" aria-label="मोबाइल मुख्य नेविगेशन">
-  <a href="/" class={path === '/' ? 'on' : ''}><i>🏠</i><span>होम</span></a>
-  <button type="button" id="catDrawerBtn" aria-expanded="false" aria-controls="catSheet"><i>📂</i><span>श्रेणियाँ</span></button>
-  <a href="/stories/" class={path.startsWith('/stories') ? 'on' : ''}><i>📱</i><span>वेब स्टोरीज़</span></a>
-  <a href="/rashifal/" class={path.startsWith('/rashifal') ? 'on' : ''}><i>🔮</i><span>राशिफल</span></a>
-  <a href="/saved/" class={path.startsWith('/saved') ? 'on' : ''}><i>🔖</i><span>सेव्ड</span></a>
+  <a href="/" data-mtab="home" class={isHome ? 'on' : ''} aria-current={isHome ? 'page' : undefined}>
+    <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+    <svg class="ic-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5L2 10.8V21a1 1 0 0 0 1 1h6.5v-6.5h5V22H21a1 1 0 0 0 1-1V10.8L12 2.5z"/></svg>
+    <span>होम</span>
+  </a>
+  <a href="/category/sarkari-yojana-jobs/" data-mtab="jobs" class={isJobs ? 'on' : ''} aria-current={isJobs ? 'page' : undefined}>
+    <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+    <svg class="ic-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v3.5H2V9a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2zm4 4V5h-4v2h4zm8 7.5V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4.5h20z"/></svg>
+    <span>जॉब्स</span>
+  </a>
+  <a href="/stories/" data-mtab="stories" class={isStories ? 'on' : ''} aria-current={isStories ? 'page' : undefined}>
+    <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5v-13z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5v-13z"/></svg>
+    <svg class="ic-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5v-13A2.5 2.5 0 0 1 4.5 3zM13 3h6.5A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5H13V3z"/></svg>
+    <span>वेब स्टोरीज़</span>
+  </a>
+  <a href="/rashifal/" data-mtab="rashifal" class={isRashifal ? 'on' : ''} aria-current={isRashifal ? 'page' : undefined}>
+    <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/><circle cx="6" cy="18" r="1.5"/></svg>
+    <svg class="ic-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.1 5L19 9.5l-4.9 2L12 16.5l-2.1-5L5 9.5l4.9-2 2.1-5zm7 12l1.1 2.4 2.4 1.1-2.4 1.1L19 21.5l-1.1-2.4-2.4-1.1 2.4-1.1L19 14.5zM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+    <span>राशिफल</span>
+  </a>
+  <button type="button" id="moreNavBtn" aria-expanded="false" aria-controls="moreSheet">
+    <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    <svg class="ic-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1.5"/><rect x="3" y="10.5" width="18" height="3" rx="1.5"/><rect x="3" y="16.5" width="18" height="3" rx="1.5"/></svg>
+    <span>और</span>
+  </button>
 </nav>
-<div id="catSheet" class="csheet" hidden role="dialog" aria-modal="true" aria-label="सभी श्रेणियाँ">
-  <div class="csbox">
+<div id="moreSheet" class="msheet" hidden role="dialog" aria-modal="true" aria-labelledby="msTitle">
+  <div class="msbox" id="msBox">
+    <div class="mshandle" aria-hidden="true"></div>
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong style="font-size:17px">📂 सभी 11 श्रेणियाँ</strong>
-      <button type="button" id="csClose" class="ibtn" style="min-width:44px;min-height:44px">✕</button>
+      <strong id="msTitle" style="font-size:17px">और विकल्प</strong>
+      <button type="button" id="msClose" class="ibtn" aria-label="बंद करें" style="min-width:44px;min-height:44px;padding:0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="csgrid">
-      {nav.map(n => <a href={n.u} class={on(n.u) ? 'on' : ''}>{n.h}</a>)}
-      <a href="/rates/">💹 बाज़ार & मौसम</a>
-      <a href="/quiz/">🧠 GK क्विज़</a>
-      <a href="/archive/">📰 सभी खबरें</a>
+    <div class="mslist">
+      <a class="msrow" href="/quiz/"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>GK क्विज़</span><span>→</span></a>
+      <a class="msrow" href="/rates/"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>बाज़ार भाव</span><span>→</span></a>
+      <a class="msrow" href="/saved/"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>सेव्ड खबरें</span><span>→</span></a>
+      <a class="msrow" href="/about/"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>हमारे बारे में</span><span>→</span></a>
+      <a class="msrow" href="/contact/"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>संपर्क करें</span><span>→</span></a>
+      <a class="msrow" href="/privacy-policy/"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>गोपनीयता नीति</span><span>→</span></a>
+      <button type="button" id="gtBtnMob" class="msrow"><span class="msrow-l"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>English (EN) में पढ़ें</span><span>→</span></button>
+      <div id="gt_box_mob" style="padding:4px 2px"></div>
     </div>
-  </div>
-</div>
-<div id="pwaBar" class="pwabar" hidden>
-  <span>📲 तेज़ पढ़ने के लिए ऐप इंस्टॉल करें</span>
-  <div style="display:flex;gap:6px">
-    <button type="button" id="pwaInst" style="min-height:44px;padding:0 12px;border:0;border-radius:9px;background:#dc2626;color:#fff;font:inherit;font-weight:700;cursor:pointer">इंस्टॉल</button>
-    <button type="button" id="pwaDismiss" aria-label="बंद करें" style="min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;color:#fff;cursor:pointer">✕</button>
   </div>
 </div>
 <script is:inline>
@@ -292,10 +384,22 @@ var r=document.documentElement,s;try{s=localStorage.t}catch(e){}
 s=s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.t=s;
 document.getElementById('tg').onclick=function(){var v=r.dataset.t=='dark'?'light':'dark';r.dataset.t=v;try{localStorage.t=v}catch(e){}};
 var WD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],MO=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var SWD={Sun:'रवि',Mon:'सोम',Tue:'मंगल',Wed:'बुध',Thu:'गुरु',Fri:'शुक्र',Sat:'शनि'},SMO=['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नवं','दिस'];
 function p2(n){return(n<10?'0':'')+n}
-var c=document.getElementById('clk');
-function tick(){var u=new Date(Date.now()+19800000),h=u.getUTCHours();
-c.textContent=WD[u.getUTCDay()]+', '+u.getUTCDate()+' '+MO[u.getUTCMonth()]+' '+u.getUTCFullYear()+' · '+p2(h%12||12)+':'+p2(u.getUTCMinutes())+' '+(h>=12?'PM':'AM')+' IST'}
+var c=document.getElementById('clk'),md=document.getElementById('mDate');
+function fmtMobIst(dt){
+  try{
+    var pts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(dt);
+    var m={};pts.forEach(function(p){m[p.type]=p.value});
+    var hr=m.hour==='24'?'00':p2(parseInt(m.hour,10));
+    return (SWD[m.weekday]||'')+', '+m.day+' '+(SMO[parseInt(m.month,10)-1]||'')+' '+m.year+' • अपडेट '+hr+':'+m.minute+' IST';
+  }catch(e){return ''}
+}
+function tick(){
+  var now=new Date(),u=new Date(now.getTime()+19800000),h=u.getUTCHours();
+  if(c)c.textContent=WD[u.getUTCDay()]+', '+u.getUTCDate()+' '+MO[u.getUTCMonth()]+' '+u.getUTCFullYear()+' · '+p2(h%12||12)+':'+p2(u.getUTCMinutes())+' '+(h>=12?'PM':'AM')+' IST';
+  if(md){var txt=fmtMobIst(now);if(txt)md.textContent=txt}
+}
 tick();setInterval(tick,15000);
 var rp=document.getElementById('rp');
 if(rp){addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;rp.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'},{passive:true})}
@@ -307,13 +411,13 @@ document.querySelectorAll('time[data-rel]').forEach(function(el){
   else if(diff<1440)el.textContent=Math.floor(diff/60)+' घंटे पहले';
 });
 
-// Lazy-loaded search index from /search.json (keeps HTML pages tiny!)
+// Lazy-loaded search index from /search.json (lean index <60KB gzip!)
 var sb=document.getElementById('sbtn'),sbar=document.getElementById('sbar'),q=document.getElementById('q'),box=document.getElementById('sr'),cache=null;
 function nm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 function loadIdx(cb){
   if(cache){cb(cache);return}
   fetch('/search.json').then(function(r){return r.json()}).then(function(arr){
-    arr.forEach(function(d){d.n=nm(d.t+' '+d.s+' '+d.c+' '+d.g)});
+    arr.forEach(function(d){d.n=nm((d.t||'')+' '+(d.c||'')+' '+(d.g||''))});
     cache=arr;cb(cache);
   }).catch(function(){});
 }
@@ -328,43 +432,90 @@ function run(){
   });
 }
 if(sb&&sbar&&q&&box){
-  sb.onclick=function(){sbar.hidden=!sbar.hidden;if(!sbar.hidden){q.focus();loadIdx(function(){})}};
+  sb.onclick=function(){sbar.hidden=!sbar.hidden;if(!sbar.hidden){var t=document.getElementById('siteTop');if(t)t.classList.remove('hd-hide');q.focus();loadIdx(function(){})}};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sbar.hidden)sbar.hidden=true});
   var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,140)});
   var m=location.search.match(/[?&]q=([^&]*)/);
   if(m){try{sbar.hidden=false;q.value=decodeURIComponent(m[1].replace(/\+/g,' '));run()}catch(e){}}
 }
 
-// Lazy Google Translate widget (only loads when user clicks EN)
-var gb=document.getElementById('gtBtn');
-if(gb){
-  gb.onclick=function(){
-    gb.hidden=true;
-    window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'hi',includedLanguages:'en,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'gt_box')};
+// Active mobile category tab scroll into center + Hide-on-scroll header/tabs (<=768px)
+var actTab=document.querySelector('.nw a.on');
+if(actTab&&innerWidth<=768){try{actTab.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'})}catch(e){}}
+var siteTop=document.getElementById('siteTop'),lastY=scrollY||0;
+if(siteTop){
+  addEventListener('scroll',function(){
+    if(innerWidth>768||(sbar&&!sbar.hidden)){siteTop.classList.remove('hd-hide');lastY=scrollY;return}
+    var y=scrollY||0,dy=y-lastY;
+    if(y<56){siteTop.classList.remove('hd-hide');lastY=y;return}
+    if(dy>8){siteTop.classList.add('hd-hide');lastY=y}
+    else if(dy<-8){siteTop.classList.remove('hd-hide');lastY=y}
+  },{passive:true});
+}
+
+// Lazy Google Translate widget (desktop #gtBtn or mobile sheet #gtBtnMob)
+function initGT(btn,targetId){
+  if(!btn)return;
+  btn.onclick=function(){
+    btn.hidden=true;
+    window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'hi',includedLanguages:'en,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},targetId)};
     var sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.head.appendChild(sc);
   };
 }
+initGT(document.getElementById('gtBtn'),'gt_box');
+initGT(document.getElementById('gtBtnMob'),'gt_box_mob');
 
-// Mobile category sheet drawer + one-time non-intrusive PWA install prompt
-var cdBtn=document.getElementById('catDrawerBtn'),csht=document.getElementById('catSheet'),csCls=document.getElementById('csClose');
-if(cdBtn&&csht&&csCls){
-  cdBtn.onclick=function(){csht.hidden=false;cdBtn.setAttribute('aria-expanded','true')};
-  csCls.onclick=function(){csht.hidden=true;cdBtn.setAttribute('aria-expanded','false')};
-  csht.onclick=function(e){if(e.target===csht){csht.hidden=true;cdBtn.setAttribute('aria-expanded','false')}};
+// Mobile bottom nav active sync + "More" bottom sheet with focus trap, Escape & swipe-down dismiss
+(function(){
+  var p=location.pathname;
+  document.querySelectorAll('#mNav a[data-mtab]').forEach(function(a){
+    var h=a.getAttribute('href'),act=(h==='/')?(p==='/'):p.indexOf(h)===0;
+    a.classList.toggle('on',act);
+    if(act)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+})();
+var mBtn=document.getElementById('moreNavBtn'),msht=document.getElementById('moreSheet'),msCls=document.getElementById('msClose'),msBox=document.getElementById('msBox');
+if(mBtn&&msht&&msCls){
+  function openSheet(){
+    msht.hidden=false;mBtn.setAttribute('aria-expanded','true');mBtn.classList.add('on');
+    msCls.focus();
+  }
+  function closeSheet(){
+    msht.hidden=true;mBtn.setAttribute('aria-expanded','false');mBtn.classList.remove('on');
+    mBtn.focus();
+  }
+  mBtn.onclick=function(){msht.hidden?openSheet():closeSheet()};
+  msCls.onclick=closeSheet;
+  msht.onclick=function(e){if(e.target===msht)closeSheet()};
+  document.addEventListener('keydown',function(e){
+    if(msht.hidden)return;
+    if(e.key==='Escape'){closeSheet();return}
+    if(e.key==='Tab'){
+      var f=[].slice.call(msht.querySelectorAll('a,button')).filter(function(el){return !el.hidden&&el.offsetParent!==null});
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
+  });
+  var ty0=0;
+  if(msBox){
+    msBox.addEventListener('touchstart',function(e){if(msBox.scrollTop<=0&&e.touches[0])ty0=e.touches[0].clientY},{passive:true});
+    msBox.addEventListener('touchend',function(e){if(ty0&&e.changedTouches[0]&&(e.changedTouches[0].clientY-ty0)>65)closeSheet();ty0=0},{passive:true});
+  }
 }
-var defPwa=null,pBar=document.getElementById('pwaBar'),pInst=document.getElementById('pwaInst'),pDis=document.getElementById('pwaDismiss');
-addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault();
-  try{if(localStorage.ohPwaDismiss)return}catch(er){}
-  defPwa=e;if(pBar)pBar.hidden=false;
-});
-if(pInst)pInst.onclick=function(){if(!defPwa)return;defPwa.prompt();defPwa.userChoice.finally(function(){if(pBar)pBar.hidden=true;defPwa=null})};
-if(pDis)pDis.onclick=function(){if(pBar)pBar.hidden=true;try{localStorage.ohPwaDismiss='1'}catch(er){}};
+var defPwa=null,pFoot=document.getElementById('pwaFoot'),pInst=document.getElementById('pwaInst');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();defPwa=e;if(pFoot)pFoot.hidden=false});
+if(pInst)pInst.onclick=function(){if(!defPwa)return;defPwa.prompt();defPwa.userChoice.finally(function(){if(pFoot)pFoot.hidden=true;defPwa=null})};
 
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-copy]');
- if(b){var l=b.getAttribute('data-copy');var ok=function(){b.classList.add('ok');var oldT=b.title;b.title='लिंक कॉपी हो गया!';b.setAttribute('aria-label','लिंक कॉपी हो गया!');setTimeout(function(){b.classList.remove('ok');b.title=oldT||'लिंक कॉपी करें'},1600)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(ok).catch(function(){prompt('लिंक कॉपी करें:',l)})}else{prompt('लिंक कॉपी करें:',l)}}
+ if(b){
+  var l=b.getAttribute('data-copy'),st=b.getAttribute('data-share-title');
+  if(st&&navigator.share){navigator.share({title:st,url:l}).catch(function(){});return}
+  var ok=function(){b.classList.add('ok');var oldT=b.title;b.title='लिंक कॉपी हो गया!';b.setAttribute('aria-label','लिंक कॉपी हो गया!');setTimeout(function(){b.classList.remove('ok');b.title=oldT||'लिंक कॉपी करें'},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(ok).catch(function(){prompt('लिंक कॉपी करें:',l)})}else{prompt('लिंक कॉपी करें:',l)}
+ }
 });
 document.querySelectorAll('a[href^="http"]').forEach(function(a){try{if(new URL(a.href).origin!==location.origin){a.rel='noopener nofollow'}}catch(e){}});
 fetch('/api/manual-posts?overlay=1').then(function(r){return r.ok?r.json():null}).then(function(ov){
