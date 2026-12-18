@@ -1,22 +1,22 @@
 {
- "updated": "18/12/2026, 3:04:34 pm",
+ "updated": "18/12/2026, 3:21:26 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,559",
-   "raw": 108559,
+   "v": "₹1,08,420",
+   "raw": 108420,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,440",
-   "raw": 99440,
+   "v": "₹99,313",
+   "raw": 99313,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,26,417",
-   "raw": 126417,
+   "v": "₹1,26,152",
+   "raw": 126152,
    "cat": "bullion"
   },
   {
@@ -41,22 +41,22 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,28,271",
+   "v": "₹41,11,225",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,844.53",
+   "v": "83,864",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,777.75",
+   "v": "25,798.05",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$79.91",
+   "v": "$80.03",
    "cat": "market"
   }
  ],
@@ -66,7 +66,7 @@
    "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 168,
+   "aqi": 169,
    "aqiText": "खराब"
   },
   {
@@ -90,7 +90,7 @@
    "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 199,
+   "aqi": 198,
    "aqiText": "खराब"
   },
   {
@@ -98,7 +98,7 @@
    "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 155,
+   "aqi": 154,
    "aqiText": "खराब"
   },
   {
@@ -106,15 +106,15 @@
    "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 97,
+   "aqi": 98,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Bangladesh Women Under-19s v India Women Under-19s 45/1 *",
+  "[Live] Bangladesh Women Under-19s v India Women Under-19s 82/1 *",
   "[Result] Falcon Risers Hyderabad v Tiigers Of Kolkata",
   "[Result] Chennai Singams v Delhi Superheros",
   "[Live] Australia 108/2 * v New Zealand 384/10",
-  "[Live] Badureliya Sports Club 151/10 v Colts Cricket Club 369/4 *"
+  "[Live] Badureliya Sports Club 151/10 v Colts Cricket Club 383/4 *"
  ]
 }

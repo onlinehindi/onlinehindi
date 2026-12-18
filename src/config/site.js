@@ -2,10 +2,14 @@
 export const SITE_NAME = 'OnlineHindi';
 export const CONTACT_EMAIL = 'contact@onlinehindi.in';
 
-// TODO: अपना WhatsApp चैनल लिंक यहाँ डालें। खाली ('') छोड़ने पर फॉलो बटन अपने-आप छुप जाएगा।
-export const WA_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbReplaceWithYourChannel';
+// TODO: अपना असली WhatsApp चैनल लिंक यहाँ डालें (या PUBLIC_WA_CHANNEL_URL env var सेट करें)। खाली ('') होने पर टूटा हुआ लिंक छुपा रहेगा।
+export const WA_CHANNEL_URL = String(
+  (typeof import.meta !== 'undefined' && import.meta.env?.PUBLIC_WA_CHANNEL_URL) ||
+  (typeof process !== 'undefined' && process.env?.PUBLIC_WA_CHANNEL_URL) ||
+  ''
+).trim();
 
-export const HAS_WA_CHANNEL = Boolean(String(WA_CHANNEL_URL || '').trim());
+export const HAS_WA_CHANNEL = Boolean(WA_CHANNEL_URL);
 
 export function getSiteUrl() {
   const envUrl =

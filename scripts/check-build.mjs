@@ -22,6 +22,7 @@ const requiredFiles = [
   'lekhak/index.html', 'lekhak/rahul-sharma/index.html', 'lekhak/priya-verma/index.html',
   'lekhak/amit-tiwari/index.html', 'lekhak/onlinehindi-desk/index.html', 'search/index.html',
   'fonts/noto-sans-devanagari.woff2', 'fonts/noto-sans-latin.woff2',
+  'fonts/noto-sans-devanagari-bold.woff2', 'fonts/noto-sans-latin-bold.woff2',
   'authors/rahul-sharma.svg', 'authors/priya-verma.svg', 'authors/amit-tiwari.svg', 'authors/onlinehindi-desk.svg',
   'admin/index.html', 'news/manual/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt',
   ...CATS.filter(c => c.s !== 'latest').map(c => `category/${c.s}/index.html`)
@@ -47,6 +48,10 @@ const cssText = (fs.existsSync('dist/_astro')
   ? fs.readdirSync('dist/_astro').filter(f => f.endsWith('.css')).map(f => rd('dist/_astro/' + f) || '').join('\n')
   : '') + '\n' + home;
 if (!cssText.includes('min-height:50px') || !cssText.includes('min-width:44px')) fail('44x44px mobile tap target rule missing');
+if (!cssText.includes('object-position:center') || !cssText.includes('prefers-reduced-motion') || !cssText.includes('-webkit-tap-highlight-color')) fail('image safe-zone, ticker reduced-motion ya tap-highlight rule missing');
+if (home.includes('0029VbReplaceWithYourChannel')) fail('broken placeholder WhatsApp link abhi bhi HTML me hai');
+if (fs.statSync('dist/fonts/noto-sans-devanagari.woff2').size >= 60 * 1024) fail('Devanagari font >= 60KB hai');
+if (!((rd('dist/sw.js') || '').includes('oh-v2'))) fail('upgraded service worker missing');
 if (/<img[^>]+src="\/cats\//.test(home)) fail('homepage me plain category SVG <img> abhi bhi render ho raha hai');
 
 // 3. Quiz block check (must contain a real question & options, not news list)

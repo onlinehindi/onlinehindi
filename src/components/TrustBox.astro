@@ -13,7 +13,7 @@ const authorRole = author?.role || 'वरिष्ठ संपादकीय 
   </div>
   <div class="author-row">
     {author?.image ? (
-      <a href={authorHref} aria-label={authorName} style="flex:none"><img src={author.image} alt={authorName} width="44" height="44" loading="lazy" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--ac);display:block" /></a>
+      <a href={authorHref} aria-label={authorName} style="flex:none"><img src={author.image} alt={authorName} width="44" height="44" loading="lazy" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid var(--ac);display:block" /></a>
     ) : (
       <div class="author-av" aria-hidden="true">OH</div>
     )}
