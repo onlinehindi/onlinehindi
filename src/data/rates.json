@@ -1,47 +1,47 @@
 {
- "updated": "18/12/2026, 2:57:19 am",
+ "updated": "18/12/2026, 5:59:28 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,713",
-   "raw": 109713,
+   "v": "₹1,09,543",
+   "raw": 109543,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,497",
-   "raw": 100497,
+   "v": "₹1,00,342",
+   "raw": 100342,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,28,951",
-   "raw": 128951,
+   "v": "₹1,28,257",
+   "raw": 128257,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.21",
+   "v": "₹92.39",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹98.60",
+   "v": "₹98.99",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹117.71",
+   "v": "₹118.07",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.11",
+   "v": "₹25.16",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,33,507",
+   "v": "₹41,72,546",
    "cat": "market"
   },
   {
@@ -56,25 +56,25 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.58",
+   "v": "$80.54",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 11,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 201,
-   "aqiText": "बेहद खराब"
+   "aqi": 199,
+   "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 22,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 153,
+   "temp": 20,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 154,
    "aqiText": "खराब"
   },
   {
@@ -82,40 +82,40 @@
    "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 210,
+   "aqi": 215,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 12,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 204,
-   "aqiText": "बेहद खराब"
+   "aqi": 199,
+   "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 13,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 137,
+   "temp": 12,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 138,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 13,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 89,
+   "aqi": 90,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "Ahmedabad Lions 115/4 * v Delhi Superheros 112/10",
   "Bangladesh Women Under-19s v India Women Under-19s",
   "Falcon Risers Hyderabad v Tiigers Of Kolkata",
   "Chennai Singams v Delhi Superheros",
   "Australia v New Zealand 240/4 *",
-  "Badureliya Sports Club 151/10 v Colts Cricket Club 54 *"
+  "Badureliya Sports Club 151/10 v Colts Cricket Club 54 *",
+  "Nondescripts Cricket Club v Police Sports Club 282/3 *"
  ]
 }
