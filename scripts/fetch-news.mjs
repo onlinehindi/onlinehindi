@@ -1,7 +1,7 @@
 // Free Hindi News Pipeline: Source-mapped + Batch-AI categories -> 48h Jaccard dedupe -> Fact-checked AI rewrite (150-200w) -> Self-hosted WebP images
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
-import { endAtSentence } from '../src/lib/normalize.js';
+import { endAtSentence, isSarkariJobOrScheme, titleSimilarity } from '../src/lib/normalize.js';
 import { jaccard, isSaleOrAd } from './clean-news.mjs';
 
 const AI = process.env.GEMINI_KEY || '';
@@ -219,8 +219,8 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 - title: स्पष्ट सरल हिंदी शीर्षक (90 अक्षर तक)। किसी वेबसाइट, चैनल या अखबार का नाम न हो।
 - summary: 2 पूर्ण वाक्य (30-45 शब्द), हमेशा पूर्ण विराम (।) पर समाप्त हो, बीच में "..." न हो।
 - highlights: 3 सटीक मुख्य बिंदु (प्रत्येक में ठोस तथ्य)।
-- body: 150-220 शब्दों का सरल हिंदी समाचार लेख, 3-4 अनुच्छेद ("\\n\\n" से अलग)। कम से कम 3 ठोस तथ्य (नाम, संख्या, स्थान, तारीख या निर्णय) शामिल करो।
-- impact: 2-3 वाक्यों का मानव-दृष्टिकोण विश्लेषण ("आम आदमी या पाठकों पर इसका क्या सीधा असर पड़ेगा?") — केवल दिए गए तथ्यों पर आधारित।
+- body: 150-200 शब्दों का सरल हिंदी समाचार लेख, 3-4 अनुच्छेद ("\\n\\n" से अलग)। कम से कम 3 ठोस तथ्य (नाम, संख्या, स्थान, तारीख या निर्णय) शामिल करो। जहां लागू हो, एक छोटा स्थानीय/व्यावहारिक दृष्टिकोण जोड़ें ("इसका आप पर क्या असर होगा")।
+- impact: 2 वाक्यों का स्पष्ट विश्लेषण ("इसका आप पर क्या असर होगा") — केवल दिए गए तथ्यों पर आधारित।
 - faqs: पाठकों के लिए 3 छोटे सवाल-जवाब (People Also Ask के लिए, 1-2 वाक्य प्रति उत्तर)।
 - "जानकारी सामने आई है", "चर्चा का विषय बना है", "देखें पूरी जानकारी" जैसे खाली/अस्पष्ट वाक्य बिल्कुल मत लिखो।
 - मूल शब्दों में दोबारा लिखो (कॉपी-पेस्ट नहीं), कोई नया तथ्य मत गढ़ो, और किसी स्रोत वेबसाइट/अखबार का नाम या लिंक कभी मत लिखो।
@@ -259,6 +259,11 @@ async function selfHostWebp(remoteUrl, slug) {
         if (outBuf.length <= 95 * 1024) break;
       }
       fs.writeFileSync(`public/img/${slug}.webp`, outBuf);
+      // Responsive 400w WebP variant for fast mobile srcset delivery
+      try {
+        const mobBuf = await sh(buf).resize(400, 225, { fit: 'cover', position: 'north' }).webp({ quality: 68 }).toBuffer();
+        if (mobBuf.length > 500) fs.writeFileSync(`public/img/${slug}-400.webp`, mobBuf);
+      } catch {}
       return `/img/${slug}.webp`;
     }
     const ext = /png/i.test(res.headers.get('content-type') || '') ? 'png' : 'jpg';
@@ -349,14 +354,20 @@ const batchMap = await batchClassify(needClassify);
 const bySlug = {};
 for (const c of ALLOWED_SLUGS) bySlug[c] = [];
 for (const a of [...directFeeds.flat(), ...allShared]) {
-  const s = a.catSlug || batchMap[a.url] || '';
+  let s = a.catSlug || batchMap[a.url] || '';
+  if (s === 'sarkari-yojana-jobs' && !isSarkariJobOrScheme(a.title, a.desc)) {
+    s = batchMap[a.url] && batchMap[a.url] !== 'sarkari-yojana-jobs' ? batchMap[a.url] : 'desh';
+  }
   if (s && bySlug[s]) bySlug[s].push(a);
 }
 
 // Google News fallback per category only if direct pools are thin
 for (const c of CATS.filter(x => x.u && bySlug[x.s].length < 4)) {
   const g = await fetchRss(c.u, 8, c.s);
-  bySlug[c.s].push(...g);
+  for (const a of g) {
+    if (c.s === 'sarkari-yojana-jobs' && !isSarkariJobOrScheme(a.title, a.desc)) continue;
+    bySlug[c.s].push(a);
+  }
 }
 
 const cutoff48h = Date.now() - 48 * 3600 * 1000;
@@ -376,8 +387,8 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const rk = norm(a.title);
     if (!a.title || seenUrlKey.has(uKey) || seenT.has(rk) || hidden.has(uKey)) continue;
 
-    // 48h Jaccard fuzzy duplicate check (threshold 0.6)
-    const isFuzzyDup = [...recent48h, ...fresh].some(ex => jaccard(a.title, ex.title) >= 0.6);
+    // Deduplicate across sources (~0.78 similarity threshold)
+    const isFuzzyDup = [...recent48h, ...fresh].some(ex => Math.max(jaccard(a.title, ex.title), titleSimilarity(a.title, ex.title)) >= 0.78);
     if (isFuzzyDup) continue;
 
     if (!AI && !GROQ) continue;
@@ -401,9 +412,10 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false);
 
     seenUrlKey.add(uKey); seenT.add(norm(t)); n++;
+    const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
       id: uKey, slug: uKey, urlKey: uKey, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
-      cat: c.k, date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
+      cat: finalCat, date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);
   }
@@ -433,7 +445,7 @@ try {
   if (fs.existsSync('public/img')) {
     const activeSlugs = new Set(out.map(x => x.slug));
     for (const fn of fs.readdirSync('public/img')) {
-      if (!activeSlugs.has(fn.replace(/\.[^.]+$/, ''))) fs.unlinkSync(`public/img/${fn}`);
+      if (!activeSlugs.has(fn.replace(/(?:-400)?\.[^.]+$/, ''))) fs.unlinkSync(`public/img/${fn}`);
     }
   }
 } catch {}

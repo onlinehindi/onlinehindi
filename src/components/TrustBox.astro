@@ -1,16 +1,25 @@
 ---
-const { isManual = false } = Astro.props;
+import { HAS_WA_CHANNEL, WA_CHANNEL_URL } from '../config/site.js';
+const { isManual = false, author = null } = Astro.props;
+const authorHref = author?.slug ? `/lekhak/${author.slug}/` : '/lekhak/';
+const authorName = author?.name || `OnlineHindi संपादकीय डेस्क ${isManual ? '(विशेष डेस्क)' : '(न्यूज़ डेस्क)'}`;
+const authorRole = author?.role || 'वरिष्ठ संपादकीय टीम';
 ---
 <section class="trustbox" aria-label="सत्यापन और लेखक विवरण">
   <div class="trust-badges">
     <span class="tbadge ok">✅ तथ्य-सत्यापित (Fact-Checked)</span>
-    <span class="tbadge">📋 स्रोत नीति: <a href="/editorial-policy/">संपादकीय मानक देखें →</a></span>
+    <span class="tbadge">📋 संपादकीय मानक: <a href="/editorial-policy/">पूरी नीति देखें →</a></span>
+    {HAS_WA_CHANNEL && <a class="tbadge" style="background:#16a34a;color:#fff;border-color:#16a34a" href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow">💬 हमारा WhatsApp फॉलो करें</a>}
   </div>
   <div class="author-row">
-    <div class="author-av" aria-hidden="true">OH</div>
+    {author?.image ? (
+      <a href={authorHref} aria-label={authorName} style="flex:none"><img src={author.image} alt={authorName} width="44" height="44" loading="lazy" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--ac);display:block" /></a>
+    ) : (
+      <div class="author-av" aria-hidden="true">OH</div>
+    )}
     <div class="author-meta">
-      <strong>✍️ OnlineHindi संपादकीय डेस्क {isManual ? '(Special Desk)' : '(News Desk)'}</strong>
-      <p>देश, दुनिया और जनहित से जुड़ी खबरें कई विश्वसनीय तथ्यों की जांच के बाद सरल हिंदी में प्रस्तुत की जाती हैं। किसी सुधार के लिए <a href="/contact/">संपर्क करें</a> या <a href="/editorial-policy/">संपादकीय नीति</a> पढ़ें।</p>
+      <strong>✍️ <a href={authorHref}>{authorName}</a> <span style="font-weight:500;color:var(--mut);font-size:12.5px">· {authorRole}</span></strong>
+      <p>देश, दुनिया और जनहित से जुड़ी खबरें कई विश्वसनीय तथ्यों की जांच के बाद सरल हिंदी में प्रस्तुत की जाती हैं। <a href={authorHref}>लेखक के अन्य लेख देखें →</a> · <a href="/contact/">सुझाव या सुधार भेजें</a>।</p>
     </div>
   </div>
 </section>

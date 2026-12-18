@@ -8,7 +8,7 @@ import { CATS } from '../../cats.js';
 export const getStaticPaths = () => CATS.filter(c => c.s !== 'latest').map(c => ({ params: { slug: c.s }, props: { c } }));
 
 const { c } = Astro.props;
-const list = items.filter(n => n.cat === c.k);
+const list = items.filter(n => n.cat === c.k || (Array.isArray(n.cats) && n.cats.includes(c.k)));
 ---
 <Base title={`${c.h} समाचार`} desc={`${c.h} की ताज़ा और विस्तृत हिंदी खबरें – OnlineHindi पर।`}>
 <div class="wrap">
@@ -19,7 +19,7 @@ const list = items.filter(n => n.cat === c.k);
     <p class="empty">इस श्रेणी की खबरें जल्द आएंगी।</p>
   ) : (
     <>
-      <Cards items={list} hiddenAfter={15} />
+      <Cards items={list} hiddenAfter={15} displayCatKey={c.k} />
       {list.length > 15 && <button id="catMore" class="btn-more" type="button">और {c.h} खबरें देखें ↓</button>}
     </>
   )}

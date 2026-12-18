@@ -1,7 +1,7 @@
 // Shared Hindi tokenization, Jaccard similarity (48h dedupe), sale/ad filter, and one-time cleanup for news.json
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
-import { endAtSentence } from '../src/lib/normalize.js';
+import { endAtSentence, isSarkariJobOrScheme, titleSimilarity } from '../src/lib/normalize.js';
 
 const STOP = new Set(['का','की','के','को','में','से','पर','ने','है','हैं','था','थे','थी','और','एक','इस','यह','वह','कि','भी','ही','कर','करने','किया','गया','गई','गए','हो','होगा','होगी','हुआ','हुई','हुए','लिए','साथ','बाद','पहले','दिया','कहा','बताया','अब','तक','तो','नहीं','रहा','रही','रहे','वालों','वाले','वाली']);
 
@@ -36,7 +36,13 @@ export function isSaleOrAd(title, desc = '') {
 
 export function cleanNewsArray(raw) {
   const sorted = [...(Array.isArray(raw) ? raw : [])]
-    .map(n => ({ ...n, cat: CAT_ALIAS[n.cat] || n.cat }))
+    .map(n => {
+      let cat = CAT_ALIAS[n.cat] || n.cat;
+      if (cat === 'Sarkari' && !isSarkariJobOrScheme(n.title, `${n.summary || ''} ${n.body || ''}`)) {
+        cat = 'Desh';
+      }
+      return { ...n, cat };
+    })
     .filter(n => n.id && n.title && CATS.some(c => c.k === n.cat && c.k !== 'Latest'))
     .filter(n => !isSaleOrAd(n.title, n.summary))
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -56,8 +62,7 @@ export function cleanNewsArray(raw) {
     const isDup = kept.some(k => {
       const kTime = new Date(k.date).getTime() || 0;
       const within48h = Math.abs(itemTime - kTime) <= 48 * 3600 * 1000;
-      // Compare within 48h (threshold 0.6) or identical topic cluster across archive (threshold 0.65)
-      return jaccard(item.title, k.title) >= (within48h ? 0.6 : 0.65);
+      return Math.max(jaccard(item.title, k.title), titleSimilarity(item.title, k.title)) >= (within48h ? 0.72 : 0.78);
     });
     if (isDup) { dupesRemoved++; continue; }
 

@@ -7,7 +7,7 @@ export const CATS = [
   { k: 'Desh', s: 'desh', h: 'देश', e: '🇮🇳', c: '#ea580c', au: AU('india-news'), u: G('भारत OR देश OR "केंद्र सरकार" OR संसद OR सुप्रीम कोर्ट') },
   { k: 'Duniya', s: 'duniya', h: 'दुनिया', e: '🌍', c: '#2563eb', au: AU('world'), u: G('अंतरराष्ट्रीय OR दुनिया OR अमेरिका OR चीन OR रूस OR यूक्रेन') },
   { k: 'Delhi', s: 'delhi-ncr', h: 'दिल्ली-एनसीआर', e: '🏙️', c: '#0891b2', au: AU('delhi-ncr'), u: G('दिल्ली OR नोएडा OR गाज़ियाबाद OR गुरुग्राम OR फरीदाबाद') },
-  { k: 'Sarkari', s: 'sarkari-yojana-jobs', h: 'सरकारी योजना & जॉब्स', e: '📋', c: '#059669', au: AU('jobs'), u: G('सरकारी योजना OR सरकारी नौकरी OR भर्ती OR सरकारी जॉब OR रिजल्ट') },
+  { k: 'Sarkari', s: 'sarkari-yojana-jobs', h: 'सरकारी योजना & जॉब्स', e: '📋', c: '#059669', au: AU('jobs'), u: G('"सरकारी नौकरी" OR "सरकारी भर्ती" OR "एडमिट कार्ड" OR "सरकारी योजना" OR "ऑनलाइन आवेदन" OR वैकेंसी OR पेंशन OR छात्रवृत्ति OR "राशन कार्ड"') },
   { k: 'Tech', s: 'technology', h: 'टेक्नोलॉजी', e: '💻', c: '#7c3aed', au: AU('technology'), u: G('टेक्नोलॉजी OR स्मार्टफोन OR गैजेट OR AI OR इंटरनेट') },
   { k: 'Auto', s: 'automobile', h: 'ऑटोमोबाइल', e: '🚗', c: '#4f46e5', au: AU('automobiles'), u: G('ऑटोमोबाइल OR कार OR बाइक OR इलेक्ट्रिक वाहन OR SUV') },
   { k: 'Business', s: 'business', h: 'बिज़नेस', e: '💼', c: '#0d9488', au: AU('business'), u: G('बिज़नेस OR शेयर बाजार OR सेंसेक्स OR अर्थव्यवस्था OR RBI') },

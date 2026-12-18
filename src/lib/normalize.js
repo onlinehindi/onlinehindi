@@ -1,5 +1,7 @@
-// Pure function (no JSON/Astro imports) so Node can test it. Used by every page and clean-news.
+// Pure function (no JSON/Astro imports) so Node can test it. Used by every page, fetch-news and clean-news.
 import { CATS, CAT_ALIAS } from '../cats.js';
+
+const STOP = new Set(['का','की','के','को','में','से','पर','ने','है','हैं','था','थे','थी','और','एक','इस','यह','वह','कि','भी','ही','कर','करने','किया','गया','गई','गए','हो','होगा','होगी','हुआ','हुई','हुए','लिए','साथ','बाद','पहले','दिया','कहा','बताया','अब','तक','तो','नहीं','रहा','रही','रहे','वालों','वाले','वाली','तहत','दौरान','हुई','वाले']);
 
 const norm = s => String(s || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 const clean = s => String(s || '')
@@ -9,6 +11,39 @@ const clean = s => String(s || '')
   .replace(/[ \t]+\n/g, '\n')
   .trim();
 const wordCount = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+
+export function tokenizeHindiTitle(text) {
+  return String(text || '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(w => w.length > 1 && !STOP.has(w) && !/^\d+$/.test(w));
+}
+
+export function titleSimilarity(aText, bText) {
+  const A = new Set(tokenizeHindiTitle(aText));
+  const B = new Set(tokenizeHindiTitle(bText));
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  for (const x of A) if (B.has(x)) inter++;
+  const union = A.size + B.size - inter;
+  const jaccard = union > 0 ? inter / union : 0;
+  const overlap = inter / Math.min(A.size, B.size);
+  return inter >= 4 ? Math.max(jaccard, overlap * 0.95) : jaccard;
+}
+
+const SARKARI_ALLOW = /(भर्त[िी]|नौकर[िी]|वैकेंस[िी]|वैकेन्स[िी]|vacancy|vacancies|recruitment|रिक्रूटमेंट|रिक्ति|रिज?ल्ट|परिणाम|result|एडमिट\s*कार्ड|admit\s*card|प्रवेश\s*पत्र|सरकारी\s*नौकर[िी]|सरकारी\s*जॉब|योजना|आवेदन|अंतिम\s*तिथि|पात्रता|पेंशन|मुफ्त\s*राशन|निः?शुल्क\s*राशन|राशन\s*कार्ड|राशन\s*वितरण|राशन\s*योजना|अंत्योदय|उज्ज्वला|लाड़ली\s*बहना|मनरेगा|ई-श्रम|सब्सिडी|किसान\s*(?:सम्मान|निधि|क्रेडिट)|पीएम\s*(?:किसान|आवास|सूर्य|विश्वकर्मा)|छात्रवृत्त[िी]|स्कॉलरशिप|वजीफा|scholarship|परीक्षा\s*तिथि|चयन\s*सूची|चयन\s*प्रक्रिया|नोटिफिकेशन|रोजगार|आंगनवाड़ी|अग्निवीर|अप्रेंटिस|एसएससी|यूपीएससी|रेलवे\s*भर्त[िी]|आयुष्मान|वेतनमान|बेसिक\s*पे|सैलरी|पे\s*स्केल|नियुक्ति|मानदेय|कट\s*ऑफ|मेरिट\s*लिस्ट|आंसर\s*की|काउंसलिंग|सिलेबस|ऑनलाइन\s*फॉर्म|\b(?:ssc|upsc|ibps|rrb|rpf|nda|cds|ctet|uptet|tet|neet|jee|cuet|dsssb|hssc|bpsc|uppsc|rpsc|mppsc|kvs|nvs|agniveer)\b)/i;
+const SARKARI_BLOCK = /(दीक्षांत|convocation|रैली|चुनाव\s*प्रचार|गठबंधन|हत्या|मारपीट|बयानबाजी|संसद\s*हंगामा|क्रिकेट|बॉलीवुड|फिल्म)/i;
+
+export function isSarkariJobOrScheme(title = '', desc = '') {
+  const txt = `${title} ${desc}`;
+  if (!SARKARI_ALLOW.test(txt)) return false;
+  if (SARKARI_BLOCK.test(String(title)) && !/(भर्त[िी]|नौकर[िी]|वैकेंस[िी]|एडमिट|रिज?ल्ट|आवेदन|योजना|पेंशन|राशन|छात्रवृत्त[िी]|\bssc\b|\bupsc\b|\bibps\b|\brrb\b)/i.test(String(title))) {
+    return false;
+  }
+  return true;
+}
 
 export function endAtSentence(text, maxWords = 0) {
   const s = clean(text).replace(/\.\.\.+|…+$/g, '').trim();
@@ -37,6 +72,8 @@ export function normalize(raw) {
     const title = clean(r.title);
     const tk = norm(title);
     if (!title || seenSlug.has(slug) || seenTitle.has(tk)) continue;
+    // Deduplicate near-identical headlines across sources (~0.8 threshold)
+    if (out.some(ex => titleSimilarity(title, ex.title) >= 0.78)) continue;
     seenSlug.add(slug); seenTitle.add(tk);
     const d = new Date(r.date);
     const safeTs = isNaN(d.getTime()) ? 0 : Math.min(d.getTime(), Date.now());
@@ -51,7 +88,6 @@ export function normalize(raw) {
     const wc = wordCount(body || summary);
     const readTime = Math.max(1, Math.ceil(wc / 180));
     const rawImg = String(r.img || '');
-    // Never hotlink pollinations.ai at page load; only keep self-hosted or valid stock URLs
     const img = rawImg.includes('pollinations.ai') ? '' : rawImg;
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,

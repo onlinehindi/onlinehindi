@@ -78,20 +78,22 @@ if (Array.isArray(wRes)) {
   });
 }
 
-// Live Cricket Scores via free no-key Cricinfo RSS
+// Live Cricket Scores via free no-key Cricinfo RSS (only real matches with scores/status)
 const dec = s => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
 const cricket = [];
 try {
   const rss = await (await fetch('https://static.cricinfo.com/rss/livescores.xml', { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(10000) })).text();
   const matches = [...rss.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)]
     .map(m => dec(m[1]))
-    .filter(t => t && !/cricinfo/i.test(t));
-  // Prioritize India / IPL / major international or Indian domestic matches
+    .filter(t => t && !/cricinfo|preview|fixtures|schedule|points table/i.test(t) && (/\b(v|vs)\b/i.test(t) || /\d+\/\d+|\*/.test(t)));
   const sorted = [
     ...matches.filter(t => /\b(India|IND|Mumbai|Delhi|Chennai|Bengaluru|Kolkata|Rajasthan|Hyderabad|Punjab|Gujarat|Lucknow|Uttar Pradesh|Bihar|Maharashtra|Karnataka|Bengal)\b/i.test(t)),
     ...matches.filter(t => !/\b(India|IND|Mumbai|Delhi|Chennai|Bengaluru|Kolkata|Rajasthan|Hyderabad|Punjab|Gujarat|Lucknow|Uttar Pradesh|Bihar|Maharashtra|Karnataka|Bengal)\b/i.test(t))
   ];
-  for (const s of sorted.slice(0, 6)) cricket.push(s);
+  for (const s of sorted.slice(0, 5)) {
+    const tag = /\*|live|trail|lead|need|opt|day\s+\d/i.test(s) ? 'Live' : 'Result';
+    cricket.push(`[${tag}] ${s}`);
+  }
 } catch {}
 
 const updated = new Date().toLocaleString('hi-IN', { timeZone: 'Asia/Kolkata' });

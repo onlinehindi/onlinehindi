@@ -5,9 +5,11 @@ import Share from '../../components/Share.astro';
 import Ad from '../../components/Ad.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import TrustBox from '../../components/TrustBox.astro';
-import { items, newsPath, catPath, coverImg } from '../../lib/news.js';
+import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES } from '../../lib/news.js';
 import { catCover } from '../../lib/normalize.js';
 import { CATS, fmtIST } from '../../cats.js';
+import { authorForArticle } from '../../data/authors.js';
+import { canonicalUrl } from '../../lib/seo.js';
 
 export const getStaticPaths = () => items.map((n, i) => ({
   params: { slug: n.slug },
@@ -21,9 +23,12 @@ const GC_CAT = String(import.meta.env.PUBLIC_GISCUS_CAT_ID || '');
 const hasGiscus = !!(GC_REPO && GC_ID && GC_CAT);
 const c = CATS.find(x => x.k === n.cat);
 const site = Astro.site;
-const pageUrl = new URL(newsPath(n), site).href;
+const pageUrl = canonicalUrl(newsPath(n), site);
+const author = authorForArticle(n);
+const authorUrl = new URL(`/lekhak/${author.slug}/`, site).href;
 const fbImg = catCover(n.cat);
 const artImg = coverImg(n, 960, 540);
+const artSrcSet = imgSrcSet(n);
 const ogImg = new URL(n.img ? coverImg(n, 1200, 675) : '/og-image.png', site).href;
 const paras = (n.body || n.summary || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
 const isShort = !n.body || n.wc < 60;
@@ -53,7 +58,7 @@ const jsonld = [
     isAccessibleForFree: true,
     datePublished: n.date, dateModified: n.date, inLanguage: 'hi',
     mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-    author: { '@type': 'Organization', name: 'OnlineHindi Editorial Desk', url: new URL('/editorial-policy/', site).href },
+    author: { '@type': 'Person', name: author.name, url: authorUrl, jobTitle: author.role },
     publisher: { '@type': 'Organization', name: 'OnlineHindi', url: site.href, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href, width: 512, height: 512 } }
   },
   {
@@ -83,18 +88,19 @@ const jsonld = [
   <div class="meta">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
+      <a class="byline" href={`/lekhak/${author.slug}/`} style="font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px">✍️ {author.name}</a>
       <a href={catPath(c)} style="background:var(--soft);padding:3px 10px;border-radius:99px;font-weight:700">{c.e} {c.h}</a>
       <span>📖 {n.readTime || 1} मिनट पढ़ें</span>
     </div>
   </div>
 
   <div class="hi">
-    <img src={artImg} alt={n.title} loading="eager" fetchpriority="high" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
+    <img src={artImg} srcset={artSrcSet} sizes={HERO_IMG_SIZES} alt={n.title} loading="eager" fetchpriority="high" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
     {n.aiImg ? <span class="aibadge">AI image</span> : (n.img && <span class="brand-wm">OnlineHindi</span>)}
   </div>
 
   <div class="meta" style="margin-top:14px;padding-bottom:12px;border-bottom:1px solid var(--br)">
-    <Share title={n.title} path={newsPath(n)} prominent={true} />
+    <Share title={n.title} path={newsPath(n)} />
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="fctl" aria-label="फ़ॉन्ट आकार">
         <button type="button" id="fm" title="अक्षर छोटे करें">अ-</button>
@@ -144,10 +150,10 @@ const jsonld = [
 
   <div style="margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <strong style="font-size:14px">यह खबर दोस्तों के साथ शेयर करें:</strong>
-    <Share title={n.title} path={newsPath(n)} prominent={true} />
+    <Share title={n.title} path={newsPath(n)} />
   </div>
 
-  <TrustBox isManual={!!n.isManual} />
+  <TrustBox isManual={!!n.isManual} author={author} />
 
   <Newsletter compact={true} />
 

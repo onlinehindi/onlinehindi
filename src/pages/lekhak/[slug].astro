@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import { AUTHORS, authorForArticle } from '../../data/authors.js';
+import { items } from '../../lib/news.js';
+import { canonicalUrl } from '../../lib/seo.js';
+
+export const getStaticPaths = () => AUTHORS.map(a => ({ params: { slug: a.slug }, props: { author: a } }));
+
+const { author } = Astro.props;
+const site = Astro.site;
+const pageUrl = canonicalUrl(`/lekhak/${author.slug}/`, site);
+const imgUrl = canonicalUrl(author.image, site);
+const written = items.filter(n => authorForArticle(n).slug === author.slug).slice(0, 12);
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: author.name,
+    jobTitle: author.role,
+    description: author.bio,
+    image: imgUrl,
+    url: pageUrl,
+    worksFor: { '@type': 'Organization', name: 'OnlineHindi', url: canonicalUrl('/', site) },
+    knowsAbout: author.expertise,
+    sameAs: [author.social.x].filter(Boolean),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'होम', item: canonicalUrl('/', site) },
+      { '@type': 'ListItem', position: 2, name: 'हमारे लेखक', item: canonicalUrl('/lekhak/', site) },
+      { '@type': 'ListItem', position: 3, name: author.name, item: pageUrl },
+    ],
+  },
+];
+---
+<Base title={`${author.name} – ${author.role}`} desc={author.bio} image={imgUrl} jsonld={jsonld}>
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><a href="/lekhak/">लेखक</a><span>›</span><span>{author.name}</span></nav>
+
+<section class="stat" style="max-width:960px;margin-bottom:24px">
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <img src={author.image} alt={author.name} width="96" height="96" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ac)">
+    <div style="flex:1;min-width:220px">
+      <h1 style="margin:0 0 4px;font-size:25px">{author.name}</h1>
+      <p style="margin:0 0 8px;color:var(--ac);font-weight:700;font-size:15px">{author.role}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        {author.expertise.map(ex => <span class="tag" style="margin:0">{ex}</span>)}
+      </div>
+    </div>
+  </div>
+  <p style="margin:16px 0 12px;font-size:15.5px;line-height:1.8">{author.bio}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px">
+    <a class="more-lnk" href={`mailto:${author.email}`}>✉️ {author.email}</a>
+    <a class="more-lnk" href="/editorial-policy/">📋 संपादकीय नीति</a>
+    <a class="more-lnk" href="/contact/">📩 संपर्क करें</a>
+  </div>
+</section>
+
+<div class="sh"><h2>📰 {author.name} द्वारा हाल के लेख</h2><span class="sm">कुल {written.length} लेख</span></div>
+{written.length > 0 ? <Cards items={written} showAds={false} /> : <p class="empty">इस लेखक के नए लेख जल्द प्रकाशित होंगे।</p>}
+</Base>

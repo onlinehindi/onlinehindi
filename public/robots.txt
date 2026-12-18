@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://onlinehindi-three.vercel.app/sitemap.xml
-Sitemap: https://onlinehindi-three.vercel.app/news-sitemap.xml

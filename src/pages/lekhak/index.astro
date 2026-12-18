@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { AUTHORS } from '../../data/authors.js';
+import { items } from '../../lib/news.js';
+import { authorForArticle } from '../../data/authors.js';
+---
+<Base title="हमारे लेखक और संपादकीय टीम" desc="OnlineHindi के संपादकों और लेखकों से मिलें — हमारी तथ्य-सत्यापित हिंदी पत्रकारिता टीम।">
+<nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>हमारे लेखक</span></nav>
+<div class="sh"><h1>✍️ हमारे लेखक और संपादकीय टीम</h1><span class="sm">विश्वसनीय व तथ्य-आधारित हिंदी पत्रकारिता</span></div>
+
+<div class="grid">
+  {AUTHORS.map(a => {
+    const count = items.filter(n => authorForArticle(n).slug === a.slug).length;
+    return (
+      <article class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:14px;align-items:center">
+          <img src={a.image} alt={a.name} width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--ac)">
+          <div>
+            <h2 style="margin:0 0 3px;font-size:18px"><a class="cl" href={`/lekhak/${a.slug}/`}>{a.name}</a></h2>
+            <small style="color:var(--ac);font-weight:700;display:block">{a.role}</small>
+          </div>
+        </div>
+        <p style="margin:0;font-size:14px;color:var(--mut);line-height:1.65;-webkit-line-clamp:unset">{a.bio}</p>
+        <div class="ft" style="padding-top:10px;border-top:1px solid var(--br)">
+          <span>📰 {count} प्रकाशित लेख</span>
+          <span style="color:var(--ac);font-weight:700">प्रोफ़ाइल देखें →</span>
+        </div>
+      </article>
+    );
+  })}
+</div>
+</Base>

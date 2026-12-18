@@ -1,28 +1,39 @@
 ---
 import { CATS, fmtIST } from '../cats.js';
-import { newsPath, coverImg } from '../lib/news.js';
-import { catCover } from '../lib/normalize.js';
+import { newsPath, coverImg, imgSrcSet, CARD_IMG_SIZES } from '../lib/news.js';
+import { categoryHeadlineVariant } from '../lib/seo.js';
 import Ad from './Ad.astro';
 
-const { items, showAds = true, hiddenAfter = 999 } = Astro.props;
+const { items, showAds = true, hiddenAfter = 999, displayCatKey = '' } = Astro.props;
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
+const ico = Object.fromEntries(CATS.map(c => [c.k, c.e]));
 const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
 ---
 <div class="grid">
 {items.map((n, i) => {
-  const fb = catCover(n.cat);
-  const src = coverImg(n, 600, 340);
   const isHidden = i >= hiddenAfter;
   const accent = col[n.cat] || '#d90429';
+  const hasImg = Boolean(n.img);
+  const cardTitle = categoryHeadlineVariant(n, displayCatKey);
   return (<>
     <article class="card" id={n.slug} hidden={isHidden} data-card-item style={`border-top:3px solid ${accent}`}>
-      <div class="im">
-        <img src={src} alt={n.title} loading="lazy" decoding="async" width="600" height="340" onerror={`this.onerror=null;this.src='${fb}'`}>
-        <span class="chip" style={`background:${accent}`}>{lab[n.cat] || ''}</span>
-        {n.aiImg ? <span class="aibadge">AI image</span> : (n.img && <span class="brand-wm">OnlineHindi</span>)}
-      </div>
+      {hasImg ? (
+        <div class="im">
+          <img src={coverImg(n, 600, 340)} srcset={imgSrcSet(n)} sizes={CARD_IMG_SIZES} alt={cardTitle} loading="lazy" decoding="async" width="600" height="340" onerror="this.parentElement.classList.add('im-err');this.remove()">
+          <span class="chip" style={`background:${accent}`}>{lab[n.cat] || ''}</span>
+          {n.aiImg ? <span class="aibadge">AI image</span> : <span class="brand-wm">OnlineHindi</span>}
+        </div>
+      ) : (
+        <div class="im-brand" style={`--cc:${accent}`}>
+          <span class="chip" style={`background:${accent}`}>{lab[n.cat] || ''}</span>
+          <div class="imb-c">
+            <span class="imb-ic" aria-hidden="true">{ico[n.cat] || '📰'}</span>
+            <small>OnlineHindi</small>
+          </div>
+        </div>
+      )}
       <div class="bd">
-        <h2><a class="cl" href={newsPath(n)}>{n.title}</a></h2>
+        <h2><a class="cl" href={newsPath(n)}>{cardTitle}</a></h2>
         {n.summary && <p>{n.summary}</p>}
         <div class="ft">
           <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time>

@@ -161,12 +161,17 @@ import Base from '../../layouts/Base.astro';
       var target = valid[0];
       var distractors = valid.slice(1, 4).map(function(x) { return x.title; });
       var clueText = maskTitle(target.extract, target.title);
-      if (clueText.length > 260) clueText = clueText.slice(0, 257).trim() + '...';
+      if (clueText.length > 260) {
+        var sub = clueText.slice(0, 260);
+        var pEnd = Math.max(sub.lastIndexOf('।'), sub.lastIndexOf('. '));
+        clueText = pEnd > 80 ? sub.slice(0, pEnd + 1).trim() : sub.replace(/\s+\S*$/, '').trim() + '।';
+      }
+      var cleanDesc = target.description ? maskTitle(target.description, target.title).trim() : '';
 
       elStatus.textContent = 'लाइव हिंदी सामान्य ज्ञान (Hindi Wikipedia)';
       renderQuestion({
         question: 'नीचे दिया गया विवरण किस विषय / नाम से संबंधित है?',
-        clue: (target.description ? '[' + target.description + '] ' : '') + clueText,
+        clue: cleanDesc ? cleanDesc + ' — ' + clueText : clueText,
         answer: target.title,
         options: shuffle([target.title].concat(distractors)),
         fact: target.extract

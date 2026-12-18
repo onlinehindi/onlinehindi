@@ -1,16 +1,16 @@
 {
- "updated": "18/12/2026, 12:02:32 pm",
+ "updated": "18/12/2026, 1:34:02 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,093",
-   "raw": 109093,
+   "v": "₹1,09,133",
+   "raw": 109133,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,929",
-   "raw": 99929,
+   "v": "₹99,966",
+   "raw": 99966,
    "cat": "bullion"
   },
   {
@@ -41,40 +41,40 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,44,703",
+   "v": "₹41,39,227",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,944.13",
+   "v": "83,731.11",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,729.6",
+   "v": "25,734",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.56",
+   "v": "$80.63",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 175,
+   "aqi": 170,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 31,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 128,
+   "temp": 32,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 121,
    "aqiText": "मध्यम"
   },
   {
@@ -82,7 +82,7 @@
    "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 199,
+   "aqi": 196,
    "aqiText": "खराब"
   },
   {
@@ -90,20 +90,20 @@
    "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 196,
+   "aqi": 199,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 20,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 153,
+   "aqi": 155,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 22,
+   "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 97,
@@ -111,11 +111,10 @@
   }
  ],
  "cricket": [
-  "Bangladesh Women Under-19s v India Women Under-19s",
-  "Falcon Risers Hyderabad v Tiigers Of Kolkata",
-  "Chennai Singams v Delhi Superheros",
-  "Australia 57/1 * v New Zealand 384/10",
-  "Badureliya Sports Club 151/10 v Colts Cricket Club 214/4 *",
-  "Nondescripts Cricket Club v Police Sports Club 369/4 *"
+  "[Result] Bangladesh Women Under-19s v India Women Under-19s",
+  "[Result] Falcon Risers Hyderabad v Tiigers Of Kolkata",
+  "[Result] Chennai Singams v Delhi Superheros",
+  "[Live] Australia 108/2 * v New Zealand 384/10",
+  "[Live] Badureliya Sports Club 151/10 v Colts Cricket Club 239/4 *"
  ]
 }

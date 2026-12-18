@@ -4,11 +4,13 @@ import Cards from '../components/Cards.astro';
 import Rates from '../components/Rates.astro';
 import Share from '../components/Share.astro';
 import Newsletter from '../components/Newsletter.astro';
-import { items, newsPath, catPath, coverImg } from '../lib/news.js';
-import { catCover } from '../lib/normalize.js';
+import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES } from '../lib/news.js';
 import { CATS, fmtIST } from '../cats.js';
+import { HAS_WA_CHANNEL, WA_CHANNEL_URL } from '../config/site.js';
+import rf from '../data/rashifal.json';
 
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
+const ico = Object.fromEntries(CATS.map(c => [c.k, c.e]));
 const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
 const site = Astro.site.href;
 const jsonld = [{
@@ -18,35 +20,62 @@ const jsonld = [{
 
 const lead = items[0];
 const topSide = items.slice(1, 6);
-const feedItems = items.slice(6, 15);
+const feedItems = items.slice(6, 12);
 const storyByCat = [...new Map(items.map(n => [n.cat, n])).values()];
 const storyItems = (storyByCat.length >= 5 ? storyByCat : items).slice(0, 7);
 const digestItems = items.slice(0, 10);
 const tabCats = CATS.filter(c => c.k !== 'Latest' && items.some(n => n.cat === c.k));
 const firstTab = tabCats[0];
-const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0, 6) : [];
+const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0, 4) : [];
+
+const rashiList = Array.isArray(rf?.items) ? rf.items : [];
+const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz[0]?.opts) && rf.quiz[0].opts.length >= 2)
+  ? rf.quiz[0]
+  : {
+      q: 'भारत की राष्ट्रीय अंतरिक्ष एजेंसी (ISRO) का मुख्यालय किस शहर में स्थित है?',
+      opts: ['बेंगलुरु', 'नई दिल्ली', 'मुंबई', 'हैदराबाद'],
+      ans: 0,
+      exp: 'ISRO का मुख्यालय बेंगलुरु में स्थित है।'
+    };
 ---
 <Base jsonld={jsonld}>
+<div id="qResultsSec" hidden style="margin-bottom:20px;background:var(--card);border:1px solid var(--br);border-top:3px solid var(--ac);border-radius:14px;padding:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <strong id="qResultsHead" style="font-size:17px">🔍 खोज परिणाम</strong>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a id="qFullLnk" href="/search/" class="more-lnk">पूरी खोज पेज →</a>
+      <a href="/" class="more-lnk">साफ़ करें ✕</a>
+    </div>
+  </div>
+  <div id="qResultsGrid" class="grid"></div>
+</div>
 <div class="wrap">
 <div>
   {items.length === 0 && <p class="empty">खबरें जल्द आएंगी। GitHub → Actions → fetch-news चलाएं।</p>}
 
   <div class="sh" style="margin-top:6px">
     <h1>प्रमुख खबरें</h1>
-    {digestItems.length > 0 && <button id="fbtn" class="ibtn" type="button" style="height:34px;font-size:13px;background:var(--ac);color:#fff;border-color:var(--ac)">⚡ 1-मिनट बुलेटिन</button>}
+    {digestItems.length > 0 && <button id="fbtn" class="ibtn" type="button" style="min-height:44px;font-size:13px;background:var(--ac);color:#fff;border-color:var(--ac)">⚡ 1-मिनट बुलेटिन</button>}
   </div>
 
   {lead && (
     <section class="hero-sec" aria-label="मुख्य खबर">
       <article class="card hero-lead">
-        <div class="im">
-          <img src={coverImg(lead, 800, 450)} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror={`this.onerror=null;this.src='${catCover(lead.cat)}'`}>
-          <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
-          {lead.aiImg ? <span class="aibadge">AI image</span> : (lead.img && <span class="brand-wm">OnlineHindi</span>)}
-        </div>
+        {lead.img ? (
+          <div class="im">
+            <img src={coverImg(lead, 800, 450)} srcset={imgSrcSet(lead)} sizes={HERO_IMG_SIZES} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror="this.parentElement.classList.add('im-err');this.remove()">
+            <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
+            {lead.aiImg ? <span class="aibadge">AI image</span> : <span class="brand-wm">OnlineHindi</span>}
+          </div>
+        ) : (
+          <div class="im-brand" style={`--cc:${col[lead.cat] || '#d90429'}`}>
+            <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
+            <div class="imb-c"><span class="imb-ic" aria-hidden="true">{ico[lead.cat] || '📰'}</span><small>OnlineHindi</small></div>
+          </div>
+        )}
         <div class="bd">
-          <h2 style="font-size:22px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
-          {lead.summary && <p style="-webkit-line-clamp:3;font-size:15px">{lead.summary}</p>}
+          <h2 style="font-size:21px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
+          {lead.summary && <p style="-webkit-line-clamp:3;font-size:14.5px">{lead.summary}</p>}
           <div class="ft">
             <time datetime={lead.date} data-rel="1">{fmtIST(lead.date)}</time>
             <Share title={lead.title} path={newsPath(lead)} />
@@ -81,8 +110,8 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
       <div class="sh"><h2>वेब स्टोरीज़</h2><a class="more-lnk" href="/stories/">सभी देखें →</a></div>
       <div class="sstrip">
         {storyItems.map(n => (
-          <a class="scard" href={`/stories/${n.slug}/`}>
-            <img src={coverImg(n, 320, 520)} alt={n.title} loading="lazy" onerror={`this.onerror=null;this.src='${catCover(n.cat)}'`}>
+          <a class="scard" href={`/stories/${n.slug}/`} style={!n.img ? `background:linear-gradient(135deg,#0f172a,${col[n.cat] || '#d90429'})` : ''}>
+            {n.img && <img src={coverImg(n, 320, 520)} alt={n.title} width="320" height="520" loading="lazy" decoding="async" onerror="this.remove()">}
             <div class="ov"></div>
             <h4>{n.title}</h4>
           </a>
@@ -96,14 +125,48 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
       <div class="sh"><h2>ताज़ा खबरें</h2><a class="more-lnk" href="/archive/">आर्काइव →</a></div>
       <div id="dynManual" class="grid" style="margin-bottom:16px" hidden></div>
       <Cards items={feedItems} />
-      {items.length > 15 && <button id="moreBtn" class="btn-more" type="button">और ताज़ा खबरें लोड करें ↓</button>}
+      {items.length > 12 && <button id="moreBtn" class="btn-more" type="button" style="min-height:44px">और ताज़ा खबरें लोड करें ↓</button>}
       <div id="dynMore" class="grid" style="margin-top:16px"></div>
     </section>
   )}
 
-  <section id="trendsSec" hidden aria-label="भारत में ट्रेंडिंग विषय" style="margin-top:24px;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:18px 20px">
-    <div class="sh" style="margin:0 0 12px"><h2 style="font-size:18px;margin:0">🔥 Trending in India <small style="font-size:12px;font-weight:500;color:var(--mut)">(भारत में ट्रेंडिंग)</small></h2><span class="sm" style="color:var(--mut)">लाइव अपडेट</span></div>
-    <div id="trendsList" style="display:flex;flex-wrap:wrap;gap:9px"></div>
+  <!-- Compact Horizontal Rashifal + Interactive GK Quiz Teasers -->
+  <section class="teaser-grid" aria-label="राशिफल और GK क्विज़">
+    <div id="homeQuiz" class="teaser-card" data-ans={homeQ.ans}>
+      <div class="rates-hd" style="background:linear-gradient(135deg,#1e3a8a,#4338ca)">
+        <h4>🧠 आज का GK क्विज़</h4>
+        <a href="/quiz/">खेलें →</a>
+      </div>
+      <div class="rates-bd">
+        <strong style="display:block;font-size:14.5px;line-height:1.5">{homeQ.q}</strong>
+        <div class="hq-opts">
+          {homeQ.opts.map((opt, idx) => (
+            <button type="button" class="hq-btn" data-hqi={idx}>{opt}</button>
+          ))}
+        </div>
+        <p id="hqFeedback" hidden style="margin:10px 0 0;font-size:13px;font-weight:700;color:var(--ac)"></p>
+      </div>
+    </div>
+
+    <div class="teaser-card">
+      <div class="rates-hd" style="background:linear-gradient(135deg,#4c1d95,#9d174d)">
+        <h4>🔮 आज का राशिफल</h4>
+        <a href="/rashifal/">सभी 12 →</a>
+      </div>
+      <div class="rates-bd">
+        {rashiList.length > 0 ? (
+          <>
+            <select id="qr" aria-label="अपनी राशि चुनें">
+              {rashiList.map((x, idx) => <option value={idx}>{x.rashi}</option>)}
+            </select>
+            <p id="qrt" style="font-size:13.5px;color:var(--mut);margin:10px 0 6px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{rashiList[0].text}</p>
+            <small id="qrm" style="color:var(--mut)">शुभ रंग: {rashiList[0].color} · शुभ अंक: {rashiList[0].number}</small>
+          </>
+        ) : (
+          <p style="font-size:14px;color:var(--mut);margin:0">सभी 12 राशियों का दैनिक राशिफल, करियर और शुभ अंक देखने के लिए <a href="/rashifal/" style="color:var(--ac);font-weight:700">यहाँ क्लिक करें →</a></p>
+        )}
+      </div>
+    </div>
   </section>
 
   {tabCats.length > 0 && (
@@ -111,7 +174,7 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
       <div class="sh"><h2>श्रेणी के अनुसार पढ़ें</h2><a id="catAllLnk" class="more-lnk" href={catPath(firstTab)}>सभी देखें →</a></div>
       <div class="ctabs" role="tablist">
         {tabCats.map((c, idx) => (
-          <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} data-ck={c.k} data-cu={catPath(c)} data-cc={c.c} role="tab">{c.h}</button>
+          <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} style="min-height:44px" data-ck={c.k} data-cu={catPath(c)} data-cc={c.c} role="tab">{c.h}</button>
         ))}
       </div>
       <div id="catStatic"><Cards items={firstTabList} showAds={false} /></div>
@@ -119,7 +182,19 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     </section>
   )}
 
-  <Newsletter />
+  <section id="trendsSec" hidden aria-label="भारत में ट्रेंडिंग विषय" style="margin-top:20px;background:var(--card);border:1px solid var(--br);border-radius:14px;padding:14px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong style="font-size:15.5px">🔥 भारत में ट्रेंडिंग</strong><small style="color:var(--mut)">लाइव</small></div>
+    <div id="trendsList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  </section>
+
+  <div style="margin-top:20px;display:grid;gap:14px">
+    <Newsletter compact={true} />
+    {HAS_WA_CHANNEL && (
+      <div style="text-align:center">
+        <a class="wa-cta" href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow">💬 हमारा WhatsApp फॉलो करें</a>
+      </div>
+    )}
+  </div>
 </div>
 <Rates />
 </div>
@@ -129,7 +204,7 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     <div class="fbox">
       <div class="fhead">
         <h3>⚡ 1-मिनट बुलेटिन (मुख्य खबरें)</h3>
-        <button id="fclose" class="hbtn" type="button" style="height:32px;padding:0 10px">✕</button>
+        <button id="fclose" class="hbtn" type="button" style="min-width:44px;min-height:44px">✕</button>
       </div>
       <div class="flist">
         {digestItems.map((n, i) => (
@@ -143,7 +218,7 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
   </div>
 )}
 
-<script is:inline>
+<script is:inline define:vars={{ rlist: rashiList }}>
 (function(){
   var cache=null;
   function getIdx(cb){
@@ -151,14 +226,25 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     fetch('/search.json').then(function(r){return r.json()}).then(function(d){cache=d;cb(d)}).catch(function(){});
   }
   function mkCard(n,accent){
-    var c=accent||n.cc||'#d90429',fb=n.fb||'/placeholder.svg';
+    var c=accent||n.cc||'#d90429';
     var art=document.createElement('article');art.className='card';art.style.borderTop='3px solid '+c;
-    var im=document.createElement('div');im.className='im';
-    var img=document.createElement('img');img.src=n.i||fb;img.alt=n.t;img.loading='lazy';img.width=600;img.height=340;
-    img.onerror=function(){this.onerror=null;this.src=fb};
-    var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
-    im.appendChild(img);im.appendChild(ch);
-    if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI image';im.appendChild(ab)}
+    if(n.i){
+      var im=document.createElement('div');im.className='im';
+      var img=document.createElement('img');img.src=n.i;img.alt=n.t;img.loading='lazy';img.width=600;img.height=340;
+      img.onerror=function(){this.parentElement.classList.add('im-err');this.remove()};
+      var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
+      im.appendChild(img);im.appendChild(ch);
+      if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI image';im.appendChild(ab)}
+      art.appendChild(im);
+    }else{
+      var imb=document.createElement('div');imb.className='im-brand';imb.style.setProperty('--cc',c);
+      var ch2=document.createElement('span');ch2.className='chip';ch2.style.background=c;ch2.textContent=n.c||'';
+      var mid=document.createElement('div');mid.className='imb-c';
+      var ic=document.createElement('span');ic.className='imb-ic';ic.textContent=n.e||'📰';
+      var sm=document.createElement('small');sm.textContent='OnlineHindi';
+      mid.appendChild(ic);mid.appendChild(sm);imb.appendChild(ch2);imb.appendChild(mid);
+      art.appendChild(imb);
+    }
     var bd=document.createElement('div');bd.className='bd';
     var h2=document.createElement('h2');var a=document.createElement('a');a.className='cl';a.href=n.u;a.textContent=n.t;h2.appendChild(a);
     bd.appendChild(h2);
@@ -166,18 +252,18 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     var ft=document.createElement('div');ft.className='ft';
     var tm=document.createElement('span');tm.textContent=(n.r||1)+' मिनट पढ़ें';
     ft.appendChild(tm);bd.appendChild(ft);
-    art.appendChild(im);art.appendChild(bd);
+    art.appendChild(bd);
     return art;
   }
 
-  var mb=document.getElementById('moreBtn'),dm=document.getElementById('dynMore'),offset=15;
+  var mb=document.getElementById('moreBtn'),dm=document.getElementById('dynMore'),offset=12;
   if(mb&&dm){
     mb.onclick=function(){
       getIdx(function(all){
-        var slice=all.slice(offset,offset+9);
+        var slice=all.slice(offset,offset+6);
         slice.forEach(function(n){dm.appendChild(mkCard(n))});
-        offset+=9;
-        if(offset>=all.length||offset>=42){mb.textContent='सभी खबरें आर्काइव में देखें →';mb.onclick=function(){location.href='/archive/'}}
+        offset+=6;
+        if(offset>=all.length||offset>=36){mb.textContent='सभी खबरें आर्काइव में देखें →';mb.onclick=function(){location.href='/archive/'}}
       });
     };
   }
@@ -193,9 +279,31 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
       if(k===firstKey){cs.hidden=false;cd.hidden=true;return}
       getIdx(function(all){
         cs.hidden=true;cd.hidden=false;cd.textContent='';
-        all.filter(function(n){return n.k===k}).slice(0,6).forEach(function(n){cd.appendChild(mkCard(n,cc))});
+        all.filter(function(n){return n.k===k}).slice(0,4).forEach(function(n){cd.appendChild(mkCard(n,cc))});
       });
     });
+  }
+
+  var hq=document.getElementById('homeQuiz'),hqFb=document.getElementById('hqFeedback');
+  if(hq&&hqFb){
+    hq.addEventListener('click',function(e){
+      var b=e.target.closest('[data-hqi]');if(!b||hq.dataset.done)return;
+      hq.dataset.done='1';
+      var ans=parseInt(hq.dataset.ans,10),pick=parseInt(b.dataset.hqi,10);
+      hq.querySelectorAll('[data-hqi]').forEach(function(btn,i){
+        btn.disabled=true;
+        if(i===ans){btn.style.background='#16a34a';btn.style.color='#fff';btn.style.borderColor='#16a34a'}
+        else if(i===pick){btn.style.background='#dc2626';btn.style.color='#fff';btn.style.borderColor='#dc2626'}
+      });
+      hqFb.textContent=pick===ans?'✅ बिल्कुल सही उत्तर! सभी प्रश्न खेलने के लिए "खेलें →" दबाएं।':'❌ सही उत्तर हरे रंग में दिखाया गया है।';
+      hqFb.style.color=pick===ans?'#15803d':'#dc2626';
+      hqFb.hidden=false;
+    });
+  }
+
+  var qs=document.getElementById('qr'),qt=document.getElementById('qrt'),qm=document.getElementById('qrm');
+  if(qs&&qt&&qm&&Array.isArray(rlist)){
+    qs.onchange=function(){var x=rlist[qs.value];if(!x)return;qt.textContent=x.text;qm.textContent='शुभ रंग: '+x.color+' · शुभ अंक: '+x.number};
   }
 
   var fb=document.getElementById('fbtn'),fm=document.getElementById('fmodal'),fc=document.getElementById('fclose');
@@ -211,16 +319,12 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
     fetch('/api/trends.json').then(function(r){return r.ok?r.json():null}).then(function(d){
       if(!d||!d.ok||!Array.isArray(d.items)||!d.items.length)return;
       tl.textContent='';
-      d.items.slice(0,10).forEach(function(item,idx){
+      d.items.slice(0,8).forEach(function(item,idx){
         var pill=document.createElement('span');
-        pill.style.cssText='display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--br);font-size:13px;font-weight:600';
+        pill.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--br);font-size:12.5px;font-weight:600';
         var num=document.createElement('b');num.style.color='var(--ac)';num.textContent='#'+(idx+1);
         var txt=document.createElement('span');txt.textContent=item.title;
         pill.appendChild(num);pill.appendChild(txt);
-        if(item.traffic){
-          var tr=document.createElement('small');tr.style.cssText='color:var(--mut);font-weight:500;font-size:11px';tr.textContent='· '+item.traffic;
-          pill.appendChild(tr);
-        }
         tl.appendChild(pill);
       });
       ts.hidden=false;
@@ -236,13 +340,46 @@ const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0,
         var url='/news/'+p.slug+'/';
         if(document.querySelector('a[href="'+url+'"]'))return;
         dm2.appendChild(mkCard({
-          t:p.title,s:p.summary||'',u:url,c:p.category||'विशेष',cc:'#d90429',
-          i:p.image||'/cats/desh.svg',fb:'/cats/desh.svg',r:Math.max(1,Math.ceil(String(p.content||'').split(/\s+/).length/180))
+          t:p.title,s:p.summary||'',u:url,c:p.category||'विशेष',cc:'#d90429',e:'📰',
+          i:p.image||'',r:Math.max(1,Math.ceil(String(p.content||'').split(/\s+/).length/180))
         }));
         shown++;
       });
       if(shown>0)dm2.hidden=false;
     }).catch(function(){});
+  }
+
+  // Working /?q= SearchAction results right on homepage + set noindex dynamically
+  var qM=location.search.match(/[?&]q=([^&]*)/);
+  if(qM&&qM[1]){
+    try{
+      var qStr=decodeURIComponent(qM[1].replace(/\+/g,' ')).trim();
+      if(qStr){
+        if(!document.querySelector('meta[name="robots"]')){
+          var rm=document.createElement('meta');rm.name='robots';rm.content='noindex,follow';document.head.appendChild(rm);
+        }
+        var qSec=document.getElementById('qResultsSec'),qHead=document.getElementById('qResultsHead'),qGrid=document.getElementById('qResultsGrid'),qFull=document.getElementById('qFullLnk');
+        if(qSec&&qGrid&&qHead){
+          if(qFull)qFull.href='/search/?q='+encodeURIComponent(qStr);
+          getIdx(function(all){
+            var norm=function(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu,' ').replace(/\s+/g,' ').trim()};
+            var terms=norm(qStr).split(' ').filter(Boolean);
+            var hits=all.filter(function(d){
+              var hay=norm((d.t||'')+' '+(d.s||'')+' '+(d.c||'')+' '+(d.g||''));
+              return terms.every(function(w){return hay.indexOf(w)>-1});
+            }).slice(0,18);
+            qHead.textContent='🔍 "'+qStr+'" के लिए '+hits.length+' परिणाम';
+            qGrid.textContent='';
+            if(!hits.length){
+              var ep=document.createElement('p');ep.style.color='var(--mut)';ep.textContent='इस विषय से जुड़ी कोई खबर नहीं मिली। कृपया दूसरा शब्द खोजें।';qGrid.appendChild(ep);
+            }else{
+              hits.forEach(function(n){qGrid.appendChild(mkCard(n))});
+            }
+            qSec.hidden=false;
+          });
+        }
+      }
+    }catch(e){}
   }
 })();
 </script>
