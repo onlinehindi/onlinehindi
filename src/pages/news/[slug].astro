@@ -185,7 +185,7 @@ const jsonld = [
   function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.fs=fs}catch(e){}}
   applyFs();
   var fm=document.getElementById('fm'),fp=document.getElementById('fp');
-  if(fm)fm.onclick=function(){fs=Math.max(14,fs-1);applyFs()};
+  if(fm)fm.onclick=function(){fs=Math.max(16,fs-1);applyFs()};
   if(fp)fp.onclick=function(){fs=Math.min(23,fs+1);applyFs()};
 
   // Bookmark / Save for later

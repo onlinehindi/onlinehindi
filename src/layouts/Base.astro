@@ -266,7 +266,7 @@ input[type=number],select{width:100%;padding:10px 14px;font:inherit;font-size:14
 .qpill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--br);font-size:13.5px;font-weight:600;transition:.15s}.qpill:hover{border-color:var(--ac);color:var(--ac)}
 .stat{max-width:820px;margin:auto;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:22px}.stat h1{font-size:26px;margin-top:0}.stat p{font-size:16.5px;line-height:1.9}
 
-.art .sb{width:44px;height:44px}@media(max-width:768px){.art .meta{margin:14px 0 16px}.art .sb{width:40px;height:40px}}.teaser-grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:20px}@media(min-width:720px){.teaser-grid{grid-template-columns:1fr 1fr}}.teaser-card{background:var(--card);border:1px solid var(--br);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.hq-opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}@media(min-width:480px){.hq-opts{grid-template-columns:1fr 1fr}}.hq-btn{min-height:44px;padding:8px 11px;border-radius:10px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}.wa-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;background:#16a34a;color:#fff;font-weight:700;font-size:14px}
+.art .sb{width:44px;height:44px}@media(max-width:768px){.art .meta{margin:14px 0 16px}.art .sb{width:40px;height:40px}.art .tx p{font-size:max(16px,var(--fs,17.5px));line-height:2}.stat p{font-size:16.5px;line-height:1.95}}.teaser-grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:20px}@media(min-width:720px){.teaser-grid{grid-template-columns:1fr 1fr}}.teaser-card{background:var(--card);border:1px solid var(--br);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.hq-opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}@media(min-width:480px){.hq-opts{grid-template-columns:1fr 1fr}}.hq-btn{min-height:44px;padding:8px 11px;border-radius:10px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}.wa-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;background:#16a34a;color:#fff;font-weight:700;font-size:14px}
 /* Fixed 5-Tab Mobile Bottom Navigation + "More" Slide-up Sheet (<=768px) */
 .mnav{display:none}
 @media(max-width:768px){
@@ -314,7 +314,7 @@ footer a{color:#f8fafc;font-weight:600;padding:4px 0}footer a:hover{color:#fca5a
 </div>
 <nav aria-label="श्रेणियाँ"><div class="nw">{nav.map((n, i) => <>{(i === 5 || i === 8) && <span class="ndiv" aria-hidden="true"></span>}<a href={n.u} class={on(n.u) ? 'on' : ''}><span class="nl-m">{n.m}</span><span class="nl-d">{n.h}</span></a></>)}</div></nav>
 </div>
-<div class="tick"><b><span class="dot"></span> BREAKING</b><div class="tw"><div class="ttrack"><span class="tseg">{ticker.length ? ticker.map((n, i) => <><a href={newsPath(n)}>{n.title}</a><i>•</i></>) : <>OnlineHindi में आपका स्वागत है<i>•</i></>}</span><span class="tseg dup" aria-hidden="true">{ticker.length ? ticker.map((n, i) => <><a href={newsPath(n)} tabindex="-1">{n.title}</a><i>•</i></>) : <>OnlineHindi में आपका स्वागत है<i>•</i></>}</span></div></div></div>
+<div class="tick"><b><span class="dot"></span> बड़ी खबर</b><div class="tw"><div class="ttrack"><span class="tseg">{ticker.length ? ticker.map((n, i) => <><a href={newsPath(n)}>{n.title}</a><i>•</i></>) : <>OnlineHindi में आपका स्वागत है<i>•</i></>}</span><span class="tseg dup" aria-hidden="true">{ticker.length ? ticker.map((n, i) => <><a href={newsPath(n)} tabindex="-1">{n.title}</a><i>•</i></>) : <>OnlineHindi में आपका स्वागत है<i>•</i></>}</span></div></div></div>
 <div class="mstrip">
   <div id="mDate" class="mdate" data-ist-fallback={mobDateFallback}>{mobDateFallback}</div>
   <div class="mchips" role="navigation" aria-label="ट्रेंडिंग विषय">
@@ -439,19 +439,9 @@ if(sb&&sbar&&q&&box){
   if(m){try{sbar.hidden=false;q.value=decodeURIComponent(m[1].replace(/\+/g,' '));run()}catch(e){}}
 }
 
-// Active mobile category tab scroll into center + Hide-on-scroll header/tabs (<=768px)
+// Active mobile category tab scroll into center (sticky header remains pinned at top while scrolling)
 var actTab=document.querySelector('.nw a.on');
 if(actTab&&innerWidth<=768){try{actTab.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'})}catch(e){}}
-var siteTop=document.getElementById('siteTop'),lastY=scrollY||0;
-if(siteTop){
-  addEventListener('scroll',function(){
-    if(innerWidth>768||(sbar&&!sbar.hidden)){siteTop.classList.remove('hd-hide');lastY=scrollY;return}
-    var y=scrollY||0,dy=y-lastY;
-    if(y<56){siteTop.classList.remove('hd-hide');lastY=y;return}
-    if(dy>8){siteTop.classList.add('hd-hide');lastY=y}
-    else if(dy<-8){siteTop.classList.remove('hd-hide');lastY=y}
-  },{passive:true});
-}
 
 // Lazy Google Translate widget (desktop #gtBtn or mobile sheet #gtBtnMob)
 function initGT(btn,targetId){

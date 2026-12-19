@@ -2,11 +2,11 @@
 export const SITE_NAME = 'OnlineHindi';
 export const CONTACT_EMAIL = 'contact@onlinehindi.in';
 
-// TODO: अपना असली WhatsApp चैनल लिंक यहाँ डालें (या PUBLIC_WA_CHANNEL_URL env var सेट करें)। खाली ('') होने पर टूटा हुआ लिंक छुपा रहेगा।
+// WhatsApp चैनल / ग्रुप लिंक (PUBLIC_WA_CHANNEL_URL env var से ओवरराइड किया जा सकता है)
 export const WA_CHANNEL_URL = String(
   (typeof import.meta !== 'undefined' && import.meta.env?.PUBLIC_WA_CHANNEL_URL) ||
   (typeof process !== 'undefined' && process.env?.PUBLIC_WA_CHANNEL_URL) ||
-  ''
+  'https://chat.whatsapp.com/GA9I6JmIcXv3NVChfHZ3OZ'
 ).trim();
 
 export const HAS_WA_CHANNEL = Boolean(WA_CHANNEL_URL);
