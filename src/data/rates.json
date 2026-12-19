@@ -1,5 +1,5 @@
 {
- "updated": "19/12/2026, 2:16:04 pm",
+ "updated": "19/12/2026, 2:56:11 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,53,914",
+   "v": "₹43,45,528",
    "cat": "market"
   },
   {
@@ -66,16 +66,16 @@
    "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 166,
+   "aqi": 167,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 33,
+   "temp": 32,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 149,
-   "aqiText": "मध्यम"
+   "aqi": 151,
+   "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
@@ -98,7 +98,7 @@
    "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 145,
+   "aqi": 143,
    "aqiText": "मध्यम"
   },
   {
@@ -106,15 +106,15 @@
    "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 73,
+   "aqi": 72,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Bengal 442/4 * v Odisha",
-  "[Live] Karnataka v Assam 326/9 *",
-  "[Live] Puducherry 77/4 * v Uttar Pradesh 359/5",
+  "[Live] Bengal 442/4 v Odisha 135/2 *",
+  "[Live] Karnataka 118 * v Assam 327/9",
+  "[Live] Puducherry 134/7 * v Uttar Pradesh 359/5",
   "[Live] Andhra 375/5 * v Bihar",
-  "[Live] Gujarat 289/10 * v Hyderabad (India)"
+  "[Live] Gujarat 289/10 v Hyderabad (India) 79/2 *"
  ]
 }
