@@ -1,10 +1,17 @@
 // GET /api/auth/session -> reports login state & free KV/Blob readiness
-import { verifySession } from '../_lib/auth.js';
+// POST /api/auth/logout (rewritten to ?action=logout) -> clears admin session cookie
+import { verifySession, clearSessionCookie } from '../_lib/auth.js';
 import { isKvConfigured } from '../_lib/kv.js';
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
+  const url = String(req.url || '');
+  const isLogout = req.query?.action === 'logout' || url.includes('action=logout') || url.includes('/logout') || req.method === 'POST' || req.method === 'DELETE';
+  if (isLogout) {
+    clearSessionCookie(req, res);
+    return res.status(200).json({ ok: true });
+  }
   const sess = verifySession(req);
   return res.status(200).json({
     ok: true,

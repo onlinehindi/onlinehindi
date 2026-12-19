@@ -4,6 +4,9 @@
     { "source": "/api/trends.json", "destination": "/api/trends" },
     { "source": "/api/gold.json", "destination": "/api/gold" },
     { "source": "/api/weather.json", "destination": "/api/weather" },
+    { "source": "/api/authors", "destination": "/api/admin-config?resource=authors" },
+    { "source": "/api/categories", "destination": "/api/admin-config?resource=categories" },
+    { "source": "/api/auth/logout", "destination": "/api/auth/session?action=logout" },
     { "source": "/news/manual-:slug/", "destination": "/news/manual/?slug=manual-:slug" },
     { "source": "/news/manual-:slug", "destination": "/news/manual/?slug=manual-:slug" }
   ],

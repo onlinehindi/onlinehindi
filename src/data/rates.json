@@ -1,5 +1,5 @@
 {
- "updated": "19/12/2026, 9:57:27 am",
+ "updated": "19/12/2026, 10:19:26 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,41,774",
+   "v": "₹43,38,619",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 14,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 164,
@@ -71,7 +71,7 @@
   },
   {
    "city": "मुंबई",
-   "temp": 26,
+   "temp": 28,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 139,
@@ -79,7 +79,7 @@
   },
   {
    "city": "लखनऊ",
-   "temp": 15,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 162,
@@ -87,15 +87,15 @@
   },
   {
    "city": "पटना",
-   "temp": 16,
-   "icon": "⛅",
-   "label": "हल्के बादल",
+   "temp": 17,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 227,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 17,
+   "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 152,
@@ -103,18 +103,18 @@
   },
   {
    "city": "भोपाल",
-   "temp": 18,
-   "icon": "⛅",
-   "label": "हल्के बादल",
+   "temp": 20,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 80,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Bengal 28 * v Odisha",
-  "[Live] Karnataka v Assam 15/2 *",
-  "[Live] Puducherry v Uttar Pradesh 75/1 *",
-  "[Result] Andhra v Bihar",
+  "[Live] Bengal 131 * v Odisha",
+  "[Live] Karnataka v Assam 63/2 *",
+  "[Live] Puducherry v Uttar Pradesh 95/1 *",
+  "[Live] Andhra 78/1 * v Bihar",
   "[Live] Gujarat 17 * v Hyderabad (India)"
  ]
 }
