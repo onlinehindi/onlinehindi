@@ -253,16 +253,17 @@ async function selfHostWebp(remoteUrl, slug) {
     fs.mkdirSync('public/img', { recursive: true });
     const sh = await getSharp();
     if (sh) {
-      // Compress under 100KB WebP for mobile speed and crop cleanly with north/top focus
+      // Compress under 100KB WebP for mobile speed using Sharp attention crop so faces/subjects stay centered
+      const cropPos = sh.strategy?.attention || 'north';
       let outBuf = null;
       for (const q of [74, 62, 50]) {
-        outBuf = await sh(buf).resize(768, 432, { fit: 'cover', position: 'north' }).webp({ quality: q }).toBuffer();
+        outBuf = await sh(buf).resize(768, 432, { fit: 'cover', position: cropPos }).webp({ quality: q }).toBuffer();
         if (outBuf.length <= 95 * 1024) break;
       }
       fs.writeFileSync(`public/img/${slug}.webp`, outBuf);
       // Responsive 400w WebP variant for fast mobile srcset delivery
       try {
-        const mobBuf = await sh(buf).resize(400, 225, { fit: 'cover', position: 'north' }).webp({ quality: 68 }).toBuffer();
+        const mobBuf = await sh(buf).resize(400, 225, { fit: 'cover', position: cropPos }).webp({ quality: 68 }).toBuffer();
         if (mobBuf.length > 500) fs.writeFileSync(`public/img/${slug}-400.webp`, mobBuf);
       } catch {}
       return `/img/${slug}.webp`;
@@ -302,12 +303,18 @@ async function resolveImage(imgQuery, slug, isRealEvent = true) {
           const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&pithumbsize=900&format=json`;
           const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
           const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+          let fallbackSrc = '';
           for (const p of pages) {
             const src = p?.thumbnail?.source || '';
             const w = p?.thumbnail?.width || 0;
             const h = p?.thumbnail?.height || 1;
-            if (src && !BAD_IMG.test(src) && w >= 420 && (w / h) >= 0.7) { remoteUrl = src; break; }
+            const ratio = w / h;
+            if (src && !BAD_IMG.test(src) && w >= 420) {
+              if (ratio >= 1.15) { remoteUrl = src; break; }
+              if (!fallbackSrc && ratio >= 0.75) fallbackSrc = src;
+            }
           }
+          if (!remoteUrl && fallbackSrc) remoteUrl = fallbackSrc;
           if (remoteUrl) break;
         } catch {}
       }
@@ -316,12 +323,16 @@ async function resolveImage(imgQuery, slug, isRealEvent = true) {
       try {
         const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&format=json`;
         const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
+        let fallbackWm = '';
         for (const p of Object.values(j?.query?.pages || {})) {
           const ii = p?.imageinfo?.[0];
           if (ii && /^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(ii.url || '')) {
-            remoteUrl = ii.thumburl || ii.url; break;
+            const ratio = (ii.width || 0) / (ii.height || 1);
+            if (ratio >= 1.15) { remoteUrl = ii.thumburl || ii.url; break; }
+            if (!fallbackWm && ratio >= 0.75) fallbackWm = ii.thumburl || ii.url;
           }
         }
+        if (!remoteUrl && fallbackWm) remoteUrl = fallbackWm;
       } catch {}
     }
     // 2. Pollinations ONLY for generic non-real-event illustrations (downloaded locally as WebP, never hotlinked)

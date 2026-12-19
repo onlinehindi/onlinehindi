@@ -54,7 +54,7 @@ const cssText = (fs.existsSync('dist/_astro')
   ? fs.readdirSync('dist/_astro').filter(f => f.endsWith('.css')).map(f => rd('dist/_astro/' + f) || '').join('\n')
   : '') + '\n' + home;
 if (!cssText.includes('min-height:50px') || !cssText.includes('min-width:44px')) fail('44x44px mobile tap target rule missing');
-if (!cssText.includes('object-position:center') || !cssText.includes('prefers-reduced-motion') || !cssText.includes('-webkit-tap-highlight-color')) fail('image safe-zone, ticker reduced-motion ya tap-highlight rule missing');
+if ((!cssText.includes('object-position:50% 20%') && !cssText.includes('object-position:center') && !cssText.includes('object-position:top')) || !cssText.includes('prefers-reduced-motion') || !cssText.includes('-webkit-tap-highlight-color')) fail('image safe-zone, ticker reduced-motion ya tap-highlight rule missing');
 if (home.includes('0029VbReplaceWithYourChannel')) fail('broken placeholder WhatsApp link abhi bhi HTML me hai');
 if (!home.includes('https://chat.whatsapp.com/GA9I6JmIcXv3NVChfHZ3OZ')) fail('actual WhatsApp channel link missing');
 if (fs.statSync('dist/fonts/noto-sans-devanagari.woff2').size >= 60 * 1024) fail('Devanagari font >= 60KB hai');
