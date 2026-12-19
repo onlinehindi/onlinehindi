@@ -1,0 +1,87 @@
+import { verifySession, readJsonBody } from './_lib/auth.js';
+import { readRepoJson, writeRepoJson, isGitHubConfigured } from './_lib/github.js';
+
+const AUTHORS_PATH = 'src/data/authors.json';
+const cleanSlug = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+
+export default async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method === 'GET') {
+    const loaded = await readRepoJson(AUTHORS_PATH, []);
+    return res.status(200).json({ ok: true, items: Array.isArray(loaded.data) ? loaded.data : [], source: loaded.source, githubConfigured: isGitHubConfigured() });
+  }
+
+  const sess = verifySession(req);
+  if (!sess) return res.status(401).json({ ok: false, error: 'कृपया पहले लॉगिन करें।' });
+
+  const body = await readJsonBody(req);
+  const loaded = await readRepoJson(AUTHORS_PATH, []);
+  const list = Array.isArray(loaded.data) ? [...loaded.data] : [];
+
+  if (req.method === 'POST') {
+    const name = String(body.name || '').trim();
+    const id = cleanSlug(body.id || body.slug || name);
+    if (!name || !id) return res.status(400).json({ ok: false, error: 'लेखक का नाम और valid slug/id आवश्यक है।' });
+    if (list.some(a => a.id === id || a.slug === id)) {
+      return res.status(409).json({ ok: false, error: 'इस ID/slug वाला लेखक पहले से मौजूद है।' });
+    }
+    const cats = Array.isArray(body.categories) ? body.categories.map(x => String(x).trim()).filter(Boolean) : String(body.categories || '').split(',').map(x => x.trim()).filter(Boolean);
+    const entry = {
+      id,
+      slug: cleanSlug(body.slug || id),
+      name,
+      nameHi: String(body.nameHi || name).trim(),
+      role: String(body.role || 'संवाददाता').trim(),
+      bio: String(body.bio || `${name} OnlineHindi की संपादकीय टीम के लेखक हैं।`).trim(),
+      avatar: String(body.avatar || `/authors/${id}.svg`).trim(),
+      categories: cats,
+      expertise: Array.isArray(body.expertise) ? body.expertise : cats,
+      email: String(body.email || 'contact@onlinehindi.in').trim(),
+      social: { x: String(body.social?.x || 'https://x.com/onlinehindi').trim(), contact: '/contact/' },
+      isDefault: Boolean(body.isDefault),
+    };
+    if (entry.isDefault) list.forEach(a => { a.isDefault = false; });
+    list.push(entry);
+    const saved = await writeRepoJson(AUTHORS_PATH, list, `admin: add author ${entry.id}`);
+    return res.status(saved.ok ? 201 : 500).json({ ...saved, item: entry, items: list });
+  }
+
+  if (req.method === 'PUT') {
+    const id = String(body.id || body.slug || '').trim();
+    const idx = list.findIndex(a => a.id === id || a.slug === id);
+    if (idx === -1) return res.status(404).json({ ok: false, error: 'लेखक नहीं मिला।' });
+    const cats = body.categories !== undefined
+      ? (Array.isArray(body.categories) ? body.categories.map(x => String(x).trim()).filter(Boolean) : String(body.categories || '').split(',').map(x => x.trim()).filter(Boolean))
+      : list[idx].categories;
+    const isDefault = body.isDefault !== undefined ? Boolean(body.isDefault) : Boolean(list[idx].isDefault);
+    if (isDefault) list.forEach(a => { a.isDefault = false; });
+    list[idx] = {
+      ...list[idx],
+      name: String(body.name || list[idx].name).trim(),
+      nameHi: String(body.nameHi || list[idx].nameHi || list[idx].name).trim(),
+      role: String(body.role || list[idx].role).trim(),
+      bio: String(body.bio || list[idx].bio).trim(),
+      avatar: String(body.avatar || list[idx].avatar).trim(),
+      email: String(body.email || list[idx].email || 'contact@onlinehindi.in').trim(),
+      categories: cats,
+      isDefault,
+    };
+    if (!list.some(a => a.isDefault)) list[0].isDefault = true;
+    const saved = await writeRepoJson(AUTHORS_PATH, list, `admin: update author ${id}`);
+    return res.status(saved.ok ? 200 : 500).json({ ...saved, item: list[idx], items: list });
+  }
+
+  if (req.method === 'DELETE') {
+    const id = String(body.id || '').trim() || new URL(req.url || '/', 'http://localhost').searchParams.get('id') || '';
+    const idx = list.findIndex(a => a.id === id || a.slug === id);
+    if (idx === -1) return res.status(404).json({ ok: false, error: 'लेखक नहीं मिला।' });
+    if (list[idx].isDefault) return res.status(400).json({ ok: false, error: 'डिफ़ॉल्ट मुख्य संपादक को हटाया नहीं जा सकता।' });
+    list.splice(idx, 1);
+    const saved = await writeRepoJson(AUTHORS_PATH, list, `admin: delete author ${id}`);
+    return res.status(saved.ok ? 200 : 500).json({ ...saved, items: list });
+  }
+
+  return res.status(405).json({ ok: false, error: 'Method not allowed' });
+}

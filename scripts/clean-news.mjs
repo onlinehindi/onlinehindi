@@ -2,6 +2,7 @@
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
 import { endAtSentence, isSarkariJobOrScheme, titleSimilarity } from '../src/lib/normalize.js';
+import { getAuthorById, resolveAuthorIdForCategory } from '../src/data/authors.js';
 
 const STOP = new Set(['का','की','के','को','में','से','पर','ने','है','हैं','था','थे','थी','और','एक','इस','यह','वह','कि','भी','ही','कर','करने','किया','गया','गई','गए','हो','होगा','होगी','हुआ','हुई','हुए','लिए','साथ','बाद','पहले','दिया','कहा','बताया','अब','तक','तो','नहीं','रहा','रही','रहे','वालों','वाले','वाली']);
 
@@ -41,7 +42,8 @@ export function cleanNewsArray(raw) {
       if (cat === 'Sarkari' && !isSarkariJobOrScheme(n.title, `${n.summary || ''} ${n.body || ''}`)) {
         cat = 'Desh';
       }
-      return { ...n, cat };
+      const author_id = getAuthorById(n.author_id)?.id || resolveAuthorIdForCategory(cat);
+      return { ...n, cat, author_id };
     })
     .filter(n => n.id && n.title && CATS.some(c => c.k === n.cat && c.k !== 'Latest'))
     .filter(n => !isSaleOrAd(n.title, n.summary))

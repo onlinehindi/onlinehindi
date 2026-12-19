@@ -93,6 +93,7 @@ export function normalize(raw) {
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
       date: new Date(safeTs).toISOString(),
       img, ai: !!r.ai, aiImg: !!r.aiImg, is_breaking: !!r.is_breaking,
+      author_id: String(r.author_id || r.authorId || '').trim(),
       isManual: !!r.isManual, manualCat: r.manualCat || ''
     });
   }

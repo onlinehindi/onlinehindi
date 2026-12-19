@@ -2,6 +2,7 @@
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
 import { endAtSentence, isSarkariJobOrScheme, titleSimilarity } from '../src/lib/normalize.js';
+import { getAuthorById, resolveAuthorIdForCategory } from '../src/data/authors.js';
 import { jaccard, isSaleOrAd } from './clean-news.mjs';
 
 const AI = process.env.GEMINI_KEY || '';
@@ -415,7 +416,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
       id: uKey, slug: uKey, urlKey: uKey, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
-      cat: finalCat, date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
+      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);
   }
@@ -425,12 +426,13 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
 let backfilled = 0;
 const upgradedOld = [];
 for (const item of old) {
+  const validAuthorId = getAuthorById(item.author_id)?.id || resolveAuthorIdForCategory(item.cat);
   if (backfilled < BACKFILL_MAX && item.img && item.img.startsWith('http') && !item.img.includes('pollinations.ai')) {
     const localPath = await selfHostWebp(item.img, item.slug);
     backfilled++;
-    upgradedOld.push({ ...item, img: localPath || '' });
+    upgradedOld.push({ ...item, author_id: validAuthorId, img: localPath || '' });
   } else {
-    upgradedOld.push({ ...item, summary: endAtSentence(item.summary, 48) });
+    upgradedOld.push({ ...item, author_id: validAuthorId, summary: endAtSentence(item.summary, 48) });
   }
 }
 

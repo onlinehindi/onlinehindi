@@ -66,6 +66,9 @@ import Base from '../layouts/Base.astro';
     <div class="adm-tabs" role="tablist">
       <button type="button" class="adm-tab on" data-tab="write">✍️ नया लेखन</button>
       <button type="button" class="adm-tab" data-tab="list">📰 सभी लेख (<span id="postCount">0</span>)</button>
+      <button type="button" class="adm-tab" data-tab="authors">👤 लेखक प्रबंधन</button>
+      <button type="button" class="adm-tab" data-tab="categories">📂 श्रेणी प्रबंधन</button>
+      <button type="button" class="adm-tab" data-tab="overview">📋 ऑटो ओवरव्यू</button>
       <button type="button" class="adm-tab" data-tab="settings">⚙️ Settings</button>
     </div>
 
@@ -196,6 +199,61 @@ import Base from '../layouts/Base.astro';
         <h2 style="margin:0 0 8px;font-size:18px">📩 न्यूज़लेटर सब्सक्राइबर (<span id="nlCount">0</span>)</h2>
         <div id="nlSubsList" style="font-size:13.5px;color:var(--mut);max-height:220px;overflow-y:auto">लोड हो रहा है...</div>
       </div>
+    </div>
+
+    <!-- TAB 4: AUTHORS MANAGEMENT (GitHub REST API -> src/data/authors.json) -->
+    <div data-pane="authors" hidden>
+      <h2 style="margin:0 0 6px;font-size:18px">👤 लेखक प्रबंधन (authors.json)</h2>
+      <p id="ghStatusMsg" style="margin:0 0 14px;font-size:13px;color:var(--mut)">बदलाव सीधे GitHub रिपॉज़िटरी में सेव होते हैं (Vercel पर <code>GITHUB_TOKEN</code> व <code>GITHUB_REPO</code> env var आवश्यक)।</p>
+      <form id="authorForm" style="background:var(--soft);padding:14px;border-radius:12px;border:1px solid var(--br);margin-bottom:16px">
+        <input type="hidden" id="auMode" value="create">
+        <div class="adm-row">
+          <div class="adm-fld"><label for="auName">नाम *</label><input id="auName" class="adm-inp" required placeholder="उदा. Praveen"></div>
+          <div class="adm-fld"><label for="auId">ID / Slug *</label><input id="auId" class="adm-inp" required placeholder="उदा. praveen"></div>
+        </div>
+        <div class="adm-row">
+          <div class="adm-fld"><label for="auRole">भूमिका *</label><input id="auRole" class="adm-inp" required placeholder="उदा. मुख्य संपादक"></div>
+          <div class="adm-fld"><label for="auCats">श्रेणियाँ (कॉमा से अलग)</label><input id="auCats" class="adm-inp" placeholder="उदा. Desh, Duniya"></div>
+        </div>
+        <div class="adm-row">
+          <div class="adm-fld"><label for="auAvatar">अवतार URL</label><input id="auAvatar" class="adm-inp" placeholder="/authors/praveen.svg"></div>
+          <div class="adm-fld" style="display:flex;align-items:center;gap:8px;padding-top:24px"><input id="auDef" type="checkbox"><label for="auDef" style="margin:0;cursor:pointer">डिफ़ॉल्ट मुख्य संपादक (fallback)</label></div>
+        </div>
+        <div class="adm-fld"><label for="auBio">हिंदी बायो *</label><textarea id="auBio" class="adm-inp" rows="3" required placeholder="लेखक का संक्षिप्त परिचय हिंदी में..."></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="submit" id="auSaveBtn" class="adm-btn pri">💾 लेखक सेव करें</button>
+          <button type="button" id="auCancelBtn" class="adm-btn sec" hidden>रद्द करें</button>
+        </div>
+      </form>
+      <div id="authorsList" class="adm-plist">लोड हो रहा है...</div>
+    </div>
+
+    <!-- TAB 5: CATEGORIES MANAGEMENT (GitHub REST API -> src/data/categories.json) -->
+    <div data-pane="categories" hidden>
+      <h2 style="margin:0 0 6px;font-size:18px">📂 श्रेणी प्रबंधन (categories.json)</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--mut)">नई श्रेणी जोड़ें, हिंदी नाम/रंग बदलें या हटाएँ।</p>
+      <form id="catForm" style="background:var(--soft);padding:14px;border-radius:12px;border:1px solid var(--br);margin-bottom:16px">
+        <input type="hidden" id="catMode" value="create">
+        <div class="adm-row">
+          <div class="adm-fld"><label for="cKey">Key *</label><input id="cKey" class="adm-inp" required placeholder="उदा. Lifestyle"></div>
+          <div class="adm-fld"><label for="cSlug">Slug *</label><input id="cSlug" class="adm-inp" required placeholder="उदा. lifestyle"></div>
+        </div>
+        <div class="adm-row">
+          <div class="adm-fld"><label for="cLabel">हिंदी नाम *</label><input id="cLabel" class="adm-inp" required placeholder="उदा. जीवनशैली"></div>
+          <div class="adm-fld"><label for="cColor">रंग (Hex)</label><input id="cColor" class="adm-inp" type="color" value="#d90429" style="height:44px;padding:4px"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="submit" class="adm-btn pri">💾 श्रेणी सेव करें</button>
+          <button type="button" id="catCancelBtn" class="adm-btn sec" hidden>रद्द करें</button>
+        </div>
+      </form>
+      <div id="catsList" class="adm-plist">लोड हो रहा है...</div>
+    </div>
+
+    <!-- TAB 6: AUTO-POST OVERVIEW -->
+    <div data-pane="overview" hidden>
+      <h2 style="margin:0 0 10px;font-size:18px">📋 हालिया ऑटो-पोस्ट लेख ओवरव्यू</h2>
+      <div id="autoOverviewList" class="adm-plist">लोड हो रहा है...</div>
     </div>
   </section>
 </div>
@@ -677,6 +735,162 @@ import Base from '../layouts/Base.astro';
       showMsg(d.error || 'पासवर्ड बदलने में त्रुटि।', false);
     }
   };
+
+  var cachedAuthors = [];
+  function loadAuthors() {
+    var box = document.getElementById('authorsList');
+    if (!box) return;
+    fetch('/api/authors').then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) return;
+      cachedAuthors = d.items || [];
+      var gm = document.getElementById('ghStatusMsg');
+      if (gm) gm.textContent = d.githubConfigured ? '✅ GitHub REST API कनेक्टेड है — बदलाव सीधे रिपॉज़िटरी में कमिट होंगे।' : '⚠️ लोकल मोड: Vercel में GITHUB_TOKEN व GITHUB_REPO सेट करने पर बदलाव रिपॉज़िटरी में सेव होंगे।';
+      box.textContent = '';
+      cachedAuthors.forEach(function(a){
+        var row = document.createElement('div'); row.className = 'adm-pitem';
+        var info = document.createElement('div'); info.style.cssText = 'flex:1;min-width:220px;display:flex;gap:10px;align-items:center';
+        var im = document.createElement('img'); im.src = a.avatar || '/authors/praveen.svg'; im.alt = a.name; im.width = 44; im.height = 44; im.style.cssText = 'width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none';
+        var txt = document.createElement('div');
+        var nm = document.createElement('strong'); nm.textContent = a.name + (a.isDefault ? ' (डिफ़ॉल्ट)' : '');
+        var meta = document.createElement('div'); meta.style.cssText = 'font-size:12px;color:var(--mut)'; meta.textContent = a.role + ' · श्रेणियाँ: ' + ((a.categories || []).join(', ') || 'सभी फ़ॉलबैक');
+        txt.appendChild(nm); txt.appendChild(meta); info.appendChild(im); info.appendChild(txt);
+        var act = document.createElement('div'); act.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
+        var ed = document.createElement('button'); ed.type = 'button'; ed.className = 'adm-btn sec'; ed.textContent = '✏️ Edit';
+        ed.onclick = function(){
+          document.getElementById('auMode').value = 'edit';
+          document.getElementById('auId').value = a.id; document.getElementById('auId').readOnly = true;
+          document.getElementById('auName').value = a.name;
+          document.getElementById('auRole').value = a.role || '';
+          document.getElementById('auCats').value = (a.categories || []).join(', ');
+          document.getElementById('auAvatar').value = a.avatar || '';
+          document.getElementById('auBio').value = a.bio || '';
+          document.getElementById('auDef').checked = !!a.isDefault;
+          document.getElementById('auCancelBtn').hidden = false;
+        };
+        var lk = document.createElement('a'); lk.className = 'adm-btn sec'; lk.href = '/lekhak/' + a.slug + '/'; lk.target = '_blank'; lk.textContent = '👁️ पेज';
+        act.appendChild(ed); act.appendChild(lk);
+        if (!a.isDefault) {
+          var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'adm-btn sec'; dl.textContent = '🗑️';
+          dl.onclick = async function(){
+            if (!confirm('लेखक "' + a.name + '" को हटाएँ?')) return;
+            var rr = await fetch('/api/authors', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: a.id }) });
+            var jj = await rr.json();
+            showMsg(jj.ok ? 'लेखक हटा दिया गया।' : (jj.error || 'त्रुटि'), !!jj.ok);
+            if (jj.ok) loadAuthors();
+          };
+          act.appendChild(dl);
+        }
+        row.appendChild(info); row.appendChild(act); box.appendChild(row);
+      });
+    }).catch(function(){});
+  }
+
+  function loadCategories() {
+    var box = document.getElementById('catsList');
+    if (!box) return;
+    fetch('/api/categories').then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) return;
+      box.textContent = '';
+      (d.items || []).forEach(function(c){
+        var row = document.createElement('div'); row.className = 'adm-pitem';
+        var info = document.createElement('div');
+        var b = document.createElement('strong'); b.textContent = c.h + ' (' + c.s + ')';
+        var m = document.createElement('div'); m.style.cssText = 'font-size:12px;color:var(--mut)'; m.textContent = 'Key: ' + c.k + ' · रंग: ' + c.c;
+        info.appendChild(b); info.appendChild(m);
+        var act = document.createElement('div'); act.style.cssText = 'display:flex;gap:6px';
+        var ed = document.createElement('button'); ed.type = 'button'; ed.className = 'adm-btn sec'; ed.textContent = '✏️ Edit';
+        ed.onclick = function(){
+          document.getElementById('catMode').value = 'edit';
+          document.getElementById('cKey').value = c.k; document.getElementById('cKey').readOnly = true;
+          document.getElementById('cSlug').value = c.s; document.getElementById('cSlug').readOnly = true;
+          document.getElementById('cLabel').value = c.h;
+          document.getElementById('cColor').value = c.c || '#d90429';
+          document.getElementById('catCancelBtn').hidden = false;
+        };
+        act.appendChild(ed);
+        if (c.k !== 'Latest') {
+          var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'adm-btn sec'; dl.textContent = '🗑️';
+          dl.onclick = async function(){
+            if (!confirm('श्रेणी "' + c.h + '" हटाएँ?')) return;
+            var rr = await fetch('/api/categories', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: c.k }) });
+            var jj = await rr.json();
+            showMsg(jj.ok ? 'श्रेणी हटा दी गई।' : (jj.error || 'त्रुटि'), !!jj.ok);
+            if (jj.ok) loadCategories();
+          };
+          act.appendChild(dl);
+        }
+        row.appendChild(info); row.appendChild(act); box.appendChild(row);
+      });
+    }).catch(function(){});
+  }
+
+  function resolveAuthorLabel(cat) {
+    var def = cachedAuthors.find(function(a){ return a.isDefault; }) || cachedAuthors[0];
+    var sp = cachedAuthors.find(function(a){ return !a.isDefault && (a.categories || []).indexOf(cat) > -1; });
+    return (sp || def)?.name || 'Praveen';
+  }
+  function loadAutoOverview() {
+    var box = document.getElementById('autoOverviewList');
+    if (!box) return;
+    box.textContent = '';
+    var siteItems = (allPosts || []).filter(function(p){ return !p.isManual; }).slice(0, 30);
+    if (!siteItems.length) { box.textContent = 'कोई ऑटो-पोस्ट लेख अभी लोड नहीं है।'; return; }
+    siteItems.forEach(function(p){
+      var row = document.createElement('div'); row.className = 'adm-pitem';
+      var info = document.createElement('div'); info.style.cssText = 'flex:1;min-width:220px';
+      var t = document.createElement('strong'); t.textContent = p.title;
+      var m = document.createElement('div'); m.style.cssText = 'font-size:12px;color:var(--mut);margin-top:3px';
+      m.textContent = 'श्रेणी: ' + (p.category || p.cat || '') + ' · लेखक: ' + (p.author_id || resolveAuthorLabel(p.category || p.cat || ''));
+      info.appendChild(t); info.appendChild(m);
+      var lk = document.createElement('a'); lk.className = 'adm-btn sec'; lk.href = '/news/' + p.slug + '/'; lk.target = '_blank'; lk.textContent = 'देखें →';
+      row.appendChild(info); row.appendChild(lk); box.appendChild(row);
+    });
+  }
+
+  var auForm = document.getElementById('authorForm');
+  if (auForm) {
+    document.getElementById('auCancelBtn').onclick = function(){
+      auForm.reset(); document.getElementById('auMode').value = 'create'; document.getElementById('auId').readOnly = false; this.hidden = true;
+    };
+    auForm.onsubmit = async function(e){
+      e.preventDefault();
+      var isEdit = document.getElementById('auMode').value === 'edit';
+      var payload = {
+        id: document.getElementById('auId').value.trim(),
+        slug: document.getElementById('auId').value.trim(),
+        name: document.getElementById('auName').value.trim(),
+        role: document.getElementById('auRole').value.trim(),
+        categories: document.getElementById('auCats').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean),
+        avatar: document.getElementById('auAvatar').value.trim(),
+        bio: document.getElementById('auBio').value.trim(),
+        isDefault: document.getElementById('auDef').checked
+      };
+      var rr = await fetch('/api/authors', { method: isEdit ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      var jj = await rr.json();
+      showMsg(jj.ok ? ('✅ लेखक सेव हुआ!' + (jj.warning ? ' ' + jj.warning : '')) : (jj.error || 'त्रुटि'), !!jj.ok);
+      if (jj.ok) { auForm.reset(); document.getElementById('auMode').value = 'create'; document.getElementById('auId').readOnly = false; document.getElementById('auCancelBtn').hidden = true; loadAuthors(); }
+    };
+  }
+
+  var catForm = document.getElementById('catForm');
+  if (catForm) {
+    document.getElementById('catCancelBtn').onclick = function(){
+      catForm.reset(); document.getElementById('catMode').value = 'create'; document.getElementById('cKey').readOnly = false; document.getElementById('cSlug').readOnly = false; this.hidden = true;
+    };
+    catForm.onsubmit = async function(e){
+      e.preventDefault();
+      var isEdit = document.getElementById('catMode').value === 'edit';
+      var payload = { k: document.getElementById('cKey').value.trim(), s: document.getElementById('cSlug').value.trim(), h: document.getElementById('cLabel').value.trim(), c: document.getElementById('cColor').value };
+      var rr = await fetch('/api/categories', { method: isEdit ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      var jj = await rr.json();
+      showMsg(jj.ok ? ('✅ श्रेणी सेव हुई!' + (jj.warning ? ' ' + jj.warning : '')) : (jj.error || 'त्रुटि'), !!jj.ok);
+      if (jj.ok) { catForm.reset(); document.getElementById('catMode').value = 'create'; document.getElementById('cKey').readOnly = false; document.getElementById('cSlug').readOnly = false; document.getElementById('catCancelBtn').hidden = true; loadCategories(); }
+    };
+  }
+
+  document.querySelectorAll('[data-tab="authors"]').forEach(function(b){ b.addEventListener('click', loadAuthors); });
+  document.querySelectorAll('[data-tab="categories"]').forEach(function(b){ b.addEventListener('click', loadCategories); });
+  document.querySelectorAll('[data-tab="overview"]').forEach(function(b){ b.addEventListener('click', function(){ loadAuthors(); loadAutoOverview(); }); });
 
   updateCounts();
   checkSession();

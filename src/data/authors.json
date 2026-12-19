@@ -1,0 +1,58 @@
+[
+  {
+    "id": "praveen",
+    "slug": "praveen",
+    "name": "Praveen",
+    "nameHi": "प्रवीण",
+    "role": "मुख्य संपादक",
+    "bio": "प्रवीण OnlineHindi के मुख्य संपादक हैं। वे दिल्ली-एनसीआर, सरकारी योजनाओं व रोजगार, व्यापार, खेल और ताज़ा जनहित से जुड़ी खबरों का संपादन व तथ्य-सत्यापन करते हैं ताकि पाठकों तक सरल, सटीक और भरोसेमंद हिंदी पत्रकारिता पहुँचे।",
+    "avatar": "/authors/praveen.svg",
+    "categories": ["Delhi", "Sarkari", "Business", "Khel", "Latest"],
+    "expertise": ["मुख्य संपादन", "दिल्ली-एनसीआर", "सरकारी योजनाएं व जॉब्स", "खेल व व्यापार"],
+    "email": "contact@onlinehindi.in",
+    "social": { "x": "https://x.com/onlinehindi", "contact": "/contact/" },
+    "isDefault": true
+  },
+  {
+    "id": "pooja-kumari",
+    "slug": "pooja-kumari",
+    "name": "Pooja Kumari",
+    "nameHi": "पूजा कुमारी",
+    "role": "मनोरंजन और जीवनशैली संवाददाता",
+    "bio": "पूजा कुमारी मनोरंजन जगत, बॉलीवुड, वेब सीरीज़, जीवनशैली, धर्म और दैनिक राशिफल से जुड़ी खबरों पर सरल, रोचक और संतुलित भाषा में लिखती हैं।",
+    "avatar": "/authors/pooja-kumari.svg",
+    "categories": ["Manoranjan", "Dharm", "Lifestyle", "Rashifal"],
+    "expertise": ["मनोरंजन", "जीवनशैली", "धर्म व राशिफल"],
+    "email": "contact@onlinehindi.in",
+    "social": { "x": "https://x.com/onlinehindi", "contact": "/contact/" },
+    "isDefault": false
+  },
+  {
+    "id": "rahul-kumar",
+    "slug": "rahul-kumar",
+    "name": "Rahul Kumar",
+    "nameHi": "राहुल कुमार",
+    "role": "तकनीक और ऑटोमोबाइल विशेषज्ञ",
+    "bio": "राहुल कुमार स्मार्टफोन, आर्टिफिशियल इंटेलिजेंस (AI), डिजिटल इंडिया, साइबर सुरक्षा और ऑटोमोबाइल सेक्टर (इलेक्ट्रिक वाहन, कार व बाइक) से जुड़ी तकनीकी खबरों का सहज और उपयोगी विश्लेषण प्रस्तुत करते हैं।",
+    "avatar": "/authors/rahul-kumar.svg",
+    "categories": ["Tech", "Auto"],
+    "expertise": ["टेक्नोलॉजी व AI", "गैजेट्स", "ऑटोमोबाइल व EV"],
+    "email": "contact@onlinehindi.in",
+    "social": { "x": "https://x.com/onlinehindi", "contact": "/contact/" },
+    "isDefault": false
+  },
+  {
+    "id": "deepesh-satti",
+    "slug": "deepesh-satti",
+    "name": "Deepesh Satti",
+    "nameHi": "दीपेश सत्ती",
+    "role": "राष्ट्रीय और अंतर्राष्ट्रीय संवाददाता",
+    "bio": "दीपेश सत्ती देश की प्रमुख नीतिगत खबरों, प्रशासनिक निर्णयों और अंतर्राष्ट्रीय घटनाक्रमों की निष्पक्ष, तथ्यात्मक और गहन रिपोर्टिंग सरल हिंदी में करते हैं।",
+    "avatar": "/authors/deepesh-satti.svg",
+    "categories": ["Desh", "Duniya"],
+    "expertise": ["राष्ट्रीय समाचार", "अंतर्राष्ट्रीय मामले", "नीतिगत विश्लेषण"],
+    "email": "contact@onlinehindi.in",
+    "social": { "x": "https://x.com/onlinehindi", "contact": "/contact/" },
+    "isDefault": false
+  }
+]

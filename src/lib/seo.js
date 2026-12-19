@@ -4,9 +4,13 @@ import { getSiteUrl } from '../config/site.js';
 export function canonicalUrl(pathname = '/', siteObj = null) {
   const base = siteObj?.href || getSiteUrl();
   try {
-    return new URL(pathname, base).href;
+    const u = new URL(pathname, base);
+    u.search = '';
+    u.hash = '';
+    return u.href;
   } catch {
-    return `${getSiteUrl()}${pathname.startsWith('/') ? '' : '/'}${pathname}`;
+    const cleanPath = String(pathname || '/').split('?')[0].split('#')[0];
+    return `${getSiteUrl()}${cleanPath.startsWith('/') ? '' : '/'}${cleanPath}`;
   }
 }
 

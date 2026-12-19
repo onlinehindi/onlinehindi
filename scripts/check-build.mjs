@@ -2,6 +2,7 @@
 import fs from 'fs';
 import zlib from 'zlib';
 import { isSarkariJobOrScheme, titleSimilarity, normalize } from '../src/lib/normalize.js';
+import { resolveAuthorIdForCategory } from '../src/data/authors.js';
 import { CATS } from '../src/cats.js';
 
 const fail = m => { console.error('::error::AUTO-TEST FAIL: ' + m); process.exit(1); };
@@ -22,11 +23,11 @@ const requiredFiles = [
   'rashifal/index.html', 'quiz/index.html', 'quiz/daily/index.html', 'stories/index.html',
   'saved/index.html', 'contact/index.html', 'about/index.html', 'editorial-policy/index.html',
   'privacy-policy/index.html', 'privacy/index.html', 'disclaimer/index.html', 'dmca/index.html', 'terms/index.html',
-  'lekhak/index.html', 'lekhak/rahul-sharma/index.html', 'lekhak/priya-verma/index.html',
-  'lekhak/amit-tiwari/index.html', 'lekhak/onlinehindi-desk/index.html', 'search/index.html',
+  'lekhak/index.html', 'lekhak/praveen/index.html', 'lekhak/pooja-kumari/index.html',
+  'lekhak/rahul-kumar/index.html', 'lekhak/deepesh-satti/index.html', 'search/index.html',
   'fonts/noto-sans-devanagari.woff2', 'fonts/noto-sans-latin.woff2',
   'fonts/noto-sans-devanagari-bold.woff2', 'fonts/noto-sans-latin-bold.woff2',
-  'authors/rahul-sharma.svg', 'authors/priya-verma.svg', 'authors/amit-tiwari.svg', 'authors/onlinehindi-desk.svg',
+  'authors/praveen.svg', 'authors/pooja-kumari.svg', 'authors/rahul-kumar.svg', 'authors/deepesh-satti.svg',
   'admin/index.html', 'news/manual/index.html', '8f3a9c2e1b4d7a6f0e5c2b9a4d1e7c3f.txt',
   ...CATS.filter(c => c.s !== 'latest').map(c => `category/${c.s}/index.html`)
 ];
@@ -94,7 +95,11 @@ if (!sm.includes('/lekhak/') || !sm.includes('/privacy-policy/')) fail('sitemap 
 if (sm.includes('/search/')) fail('/search/ noindex page sitemap me nahi hona chahiye');
 const searchHtml = rd('dist/search/index.html') || fail('dist/search/index.html missing');
 if (!searchHtml.includes('noindex')) fail('/search/ page par noindex meta missing');
-const lekhakHtml = rd('dist/lekhak/rahul-sharma/index.html') || fail('author page missing');
+if (resolveAuthorIdForCategory('Manoranjan') !== 'pooja-kumari') fail('Manoranjan author mapping failed');
+if (resolveAuthorIdForCategory('Tech') !== 'rahul-kumar') fail('Tech author mapping failed');
+if (resolveAuthorIdForCategory('Desh') !== 'deepesh-satti') fail('Desh author mapping failed');
+if (resolveAuthorIdForCategory('Delhi') !== 'praveen') fail('Default fallback author mapping failed');
+const lekhakHtml = rd('dist/lekhak/praveen/index.html') || fail('author page missing');
 if (!lekhakHtml.includes('"@type":"Person"')) fail('author page par Person JSON-LD schema missing');
 
 const art = rd(`dist/news/${dirs[0]}/index.html`);

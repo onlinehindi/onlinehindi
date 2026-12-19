@@ -7,6 +7,16 @@
     { "source": "/news/manual-:slug/", "destination": "/news/manual/?slug=manual-:slug" },
     { "source": "/news/manual-:slug", "destination": "/news/manual/?slug=manual-:slug" }
   ],
+  "redirects": [
+    { "source": "/lekhak/rahul-sharma", "destination": "/lekhak/praveen/", "permanent": true },
+    { "source": "/lekhak/rahul-sharma/", "destination": "/lekhak/praveen/", "permanent": true },
+    { "source": "/lekhak/priya-verma", "destination": "/lekhak/rahul-kumar/", "permanent": true },
+    { "source": "/lekhak/priya-verma/", "destination": "/lekhak/rahul-kumar/", "permanent": true },
+    { "source": "/lekhak/amit-tiwari", "destination": "/lekhak/deepesh-satti/", "permanent": true },
+    { "source": "/lekhak/amit-tiwari/", "destination": "/lekhak/deepesh-satti/", "permanent": true },
+    { "source": "/lekhak/onlinehindi-desk", "destination": "/lekhak/praveen/", "permanent": true },
+    { "source": "/lekhak/onlinehindi-desk/", "destination": "/lekhak/praveen/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
