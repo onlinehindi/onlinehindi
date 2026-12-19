@@ -1,5 +1,5 @@
 {
- "updated": "19/12/2026, 11:35:35 am",
+ "updated": "19/12/2026, 11:57:44 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,50,815",
+   "v": "₹43,34,219",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 165,
@@ -71,7 +71,7 @@
   },
   {
    "city": "मुंबई",
-   "temp": 31,
+   "temp": 32,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 144,
@@ -88,8 +88,8 @@
   {
    "city": "पटना",
    "temp": 19,
-   "icon": "☀️",
-   "label": "साफ़",
+   "icon": "⛅",
+   "label": "हल्के बादल",
    "aqi": 229,
    "aqiText": "बेहद खराब"
   },
@@ -103,7 +103,7 @@
   },
   {
    "city": "भोपाल",
-   "temp": 22,
+   "temp": 23,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 76,
@@ -113,8 +113,8 @@
  "cricket": [
   "[Live] Bengal 241/1 * v Odisha",
   "[Live] Karnataka v Assam 189/4 *",
-  "[Live] Puducherry v Uttar Pradesh 239/2 *",
-  "[Live] Andhra 227/2 * v Bihar",
+  "[Live] Puducherry v Uttar Pradesh 282/3 *",
+  "[Live] Andhra 242/2 * v Bihar",
   "[Live] Gujarat 167/4 * v Hyderabad (India)"
  ]
 }
