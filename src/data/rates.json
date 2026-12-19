@@ -1,47 +1,47 @@
 {
- "updated": "19/12/2026, 2:53:48 am",
+ "updated": "19/12/2026, 5:58:55 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,443",
-   "raw": 108443,
+   "v": "₹1,08,745",
+   "raw": 108745,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,333",
-   "raw": 99333,
+   "v": "₹99,610",
+   "raw": 99610,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,26,885",
-   "raw": 126885,
+   "v": "₹1,27,561",
+   "raw": 127561,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.39",
+   "v": "₹92.47",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹98.99",
+   "v": "₹98.87",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.07",
+   "v": "₹118.16",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.16",
+   "v": "₹25.18",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,05,935",
+   "v": "₹42,25,205",
    "cat": "market"
   },
   {
@@ -56,49 +56,49 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.02",
+   "v": "$81.05",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 11,
-   "icon": "☀️",
-   "label": "साफ़",
+   "temp": 10,
+   "icon": "⛅",
+   "label": "हल्के बादल",
    "aqi": 159,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 23,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 123,
+   "aqi": 133,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 10,
+   "temp": 9,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 169,
+   "aqi": 168,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 11,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 209,
+   "aqi": 219,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 13,
+   "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 160,
+   "aqi": 154,
    "aqiText": "खराब"
   },
   {
@@ -106,15 +106,15 @@
    "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 105,
-   "aqiText": "मध्यम"
+   "aqi": 89,
+   "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Chennai Singams 79/1 * v Delhi Superheros 73/5",
   "[Result] Bengal v Odisha",
   "[Result] Karnataka v Assam",
   "[Result] Puducherry v Uttar Pradesh",
-  "[Result] Andhra v Bihar"
+  "[Result] Andhra v Bihar",
+  "[Result] Gujarat v Hyderabad (India)"
  ]
 }
