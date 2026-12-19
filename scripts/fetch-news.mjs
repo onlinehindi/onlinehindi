@@ -244,6 +244,15 @@ async function getSharp() {
   return sharpMod;
 }
 
+async function make16x9Webp(sh, buf, w, h, quality, isPortrait) {
+  if (isPortrait) {
+    const bg = await sh(buf).rotate().resize(w, h, { fit: 'cover', position: 'center' }).blur(22).modulate({ brightness: 0.45 }).toBuffer();
+    const fg = await sh(buf).rotate().resize(w, h, { fit: 'inside' }).toBuffer();
+    return sh(bg).composite([{ input: fg, gravity: 'center' }]).webp({ quality }).toBuffer();
+  }
+  return sh(buf).rotate().resize(w, h, { fit: 'cover', position: 'north' }).webp({ quality }).toBuffer();
+}
+
 async function selfHostWebp(remoteUrl, slug) {
   try {
     const res = await fetch(remoteUrl, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(15000) });
@@ -253,17 +262,18 @@ async function selfHostWebp(remoteUrl, slug) {
     fs.mkdirSync('public/img', { recursive: true });
     const sh = await getSharp();
     if (sh) {
-      // Compress under 100KB WebP for mobile speed using Sharp attention crop so faces/subjects stay centered
-      const cropPos = sh.strategy?.attention || 'north';
+      const meta = await sh(buf).rotate().metadata();
+      const isPortrait = (meta.width || 0) < (meta.height || 0) * 1.15;
+      // Compress under 100KB WebP; never crop portrait faces (blurred 16:9 frame), and use north-crop for landscape
       let outBuf = null;
       for (const q of [74, 62, 50]) {
-        outBuf = await sh(buf).resize(768, 432, { fit: 'cover', position: cropPos }).webp({ quality: q }).toBuffer();
+        outBuf = await make16x9Webp(sh, buf, 768, 432, q, isPortrait);
         if (outBuf.length <= 95 * 1024) break;
       }
       fs.writeFileSync(`public/img/${slug}.webp`, outBuf);
       // Responsive 400w WebP variant for fast mobile srcset delivery
       try {
-        const mobBuf = await sh(buf).resize(400, 225, { fit: 'cover', position: cropPos }).webp({ quality: 68 }).toBuffer();
+        const mobBuf = await make16x9Webp(sh, buf, 400, 225, 68, isPortrait);
         if (mobBuf.length > 500) fs.writeFileSync(`public/img/${slug}-400.webp`, mobBuf);
       } catch {}
       return `/img/${slug}.webp`;
