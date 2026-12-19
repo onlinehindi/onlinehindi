@@ -1,5 +1,5 @@
 {
- "updated": "19/12/2026, 11:50:33 pm",
+ "updated": "20/12/2026, 2:49:28 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,20,889",
+   "v": "₹43,68,253",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 174,
@@ -71,50 +71,50 @@
   },
   {
    "city": "मुंबई",
-   "temp": 26,
+   "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 152,
+   "aqi": 151,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 12,
+   "temp": 11,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 166,
+   "aqi": 167,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 13,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 226,
+   "temp": 12,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 221,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 15,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 137,
+   "aqi": 138,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 16,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 73,
+   "aqi": 74,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Bengal 442/4 v Odisha 394/10 *",
-  "[Live] Karnataka 330/2 * v Assam 327/9",
-  "[Live] Puducherry 180/10 * v Uttar Pradesh 359/5",
-  "[Live] Andhra 375/5 v Bihar 286/10 *",
-  "[Live] Gujarat 289/10 v Hyderabad (India) 265/10 *"
+  "[Live] India 314/1 * v Sri Lanka 311/5",
+  "[Live] South Africa Women 236/10 * v India Women 366/5",
+  "[Live] Falcon Risers Hyderabad 60/10 v Majhi Mumbai 67/3 *",
+  "[Result] India Women Under-19s v Sri Lanka Women Under-19s",
+  "[Result] Bengaluru Strikers v Tiigers Of Kolkata"
  ]
 }
