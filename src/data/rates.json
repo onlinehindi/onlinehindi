@@ -1,5 +1,5 @@
 {
- "updated": "19/12/2026, 5:12:08 pm",
+ "updated": "19/12/2026, 5:56:01 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,66,856",
+   "v": "₹43,55,711",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 169,
@@ -71,23 +71,23 @@
   },
   {
    "city": "मुंबई",
-   "temp": 30,
+   "temp": 29,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 153,
+   "aqi": 179,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 18,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 162,
+   "temp": 17,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 163,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 231,
@@ -95,15 +95,15 @@
   },
   {
    "city": "जयपुर",
-   "temp": 21,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 144,
+   "aqi": 143,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 22,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 71,
@@ -114,7 +114,7 @@
   "[Live] Bengal 442/4 v Odisha 394/10 *",
   "[Live] Karnataka 330/2 * v Assam 327/9",
   "[Live] Puducherry 180/10 * v Uttar Pradesh 359/5",
-  "[Live] Andhra 375/5 v Bihar 164/3 *",
+  "[Live] Andhra 375/5 v Bihar 286/10 *",
   "[Live] Gujarat 289/10 v Hyderabad (India) 265/10 *"
  ]
 }
