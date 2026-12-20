@@ -1,47 +1,47 @@
 {
- "updated": "20/12/2026, 2:49:28 am",
+ "updated": "20/12/2026, 5:50:07 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,745",
-   "raw": 108745,
+   "v": "₹1,08,977",
+   "raw": 108977,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,610",
-   "raw": 99610,
+   "v": "₹99,823",
+   "raw": 99823,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,561",
-   "raw": 127561,
+   "v": "₹1,27,833",
+   "raw": 127833,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.47",
+   "v": "₹92.67",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹98.87",
+   "v": "₹99.05",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.16",
+   "v": "₹118.40",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.18",
+   "v": "₹25.23",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,68,253",
+   "v": "₹43,43,452",
    "cat": "market"
   },
   {
@@ -63,39 +63,39 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 12,
+   "temp": 11,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 174,
+   "aqi": 179,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 24,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 151,
+   "aqi": 157,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 11,
+   "temp": 10,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 167,
+   "aqi": 180,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 12,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 221,
+   "temp": 11,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 240,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 13,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 138,
@@ -103,18 +103,18 @@
   },
   {
    "city": "भोपाल",
-   "temp": 14,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 74,
+   "aqi": 81,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] India 314/1 * v Sri Lanka 311/5",
   "[Live] South Africa Women 236/10 * v India Women 366/5",
-  "[Live] Falcon Risers Hyderabad 60/10 v Majhi Mumbai 67/3 *",
   "[Result] India Women Under-19s v Sri Lanka Women Under-19s",
-  "[Result] Bengaluru Strikers v Tiigers Of Kolkata"
+  "[Result] Bengaluru Strikers v Tiigers Of Kolkata",
+  "[Result] Chennai Singams v Srinagar Ke Veer",
+  "[Live] Australia 363/10 v New Zealand 384/10 & 25 *"
  ]
 }
