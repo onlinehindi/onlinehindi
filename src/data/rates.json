@@ -1,5 +1,5 @@
 {
- "updated": "21/12/2026, 12:05:44 am",
+ "updated": "21/12/2026, 3:03:28 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,27,156",
+   "v": "₹43,19,860",
    "cat": "market"
   },
   {
@@ -63,34 +63,34 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 198,
-   "aqiText": "खराब"
-  },
-  {
-   "city": "मुंबई",
-   "temp": 25,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 220,
+   "aqi": 204,
    "aqiText": "बेहद खराब"
   },
   {
-   "city": "लखनऊ",
-   "temp": 13,
+   "city": "मुंबई",
+   "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 191,
+   "aqi": 165,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "लखनऊ",
+   "temp": 11,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 192,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 13,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 221,
+   "aqi": 214,
    "aqiText": "बेहद खराब"
   },
   {
@@ -98,7 +98,7 @@
    "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 141,
+   "aqi": 136,
    "aqiText": "मध्यम"
   },
   {
@@ -106,15 +106,15 @@
    "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 91,
+   "aqi": 93,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] India Women Under-19s 172/4 v Sri Lanka Women Under-19s 107/9 *",
-  "[Live] Chennai Singams 99/8 v Srinagar Ke Veer 69/6 *",
   "[Result] Karnataka v Keralam",
   "[Result] Puducherry v Bengal",
-  "[Result] Uttar Pradesh v Odisha"
+  "[Result] Uttar Pradesh v Odisha",
+  "[Result] Madhya Pradesh v Bihar",
+  "[Result] Gujarat v Haryana"
  ]
 }
