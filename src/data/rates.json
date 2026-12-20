@@ -1,5 +1,5 @@
 {
- "updated": "20/12/2026, 8:58:31 am",
+ "updated": "20/12/2026, 10:29:22 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,90,309",
+   "v": "₹42,96,498",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 12,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 180,
@@ -71,42 +71,42 @@
   },
   {
    "city": "मुंबई",
-   "temp": 24,
+   "temp": 29,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 157,
+   "aqi": 158,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 13,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 184,
+   "aqi": 185,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 14,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 237,
+   "temp": 17,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 236,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 15,
+   "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 142,
+   "aqi": 144,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 16,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 84,
+   "aqi": 85,
    "aqiText": "संतोषजनक"
   }
  ],
@@ -114,7 +114,7 @@
   "[Result] India Women Under-19s v Sri Lanka Women Under-19s",
   "[Result] Bengaluru Strikers v Tiigers Of Kolkata",
   "[Result] Chennai Singams v Srinagar Ke Veer",
-  "[Live] Australia 363/10 v New Zealand 131/3 & 384/10 *",
-  "[Live] Badureliya Sports Club 151/10 & 50/4 * v Colts Cricket Club 416/4"
+  "[Live] Australia 363/10 v New Zealand 384/10 & 194/5 *",
+  "[Live] Badureliya Sports Club 50/4 & 151/10 * v Colts Cricket Club 416/4"
  ]
 }
