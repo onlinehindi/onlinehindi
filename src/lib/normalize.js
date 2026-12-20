@@ -57,9 +57,27 @@ export function endAtSentence(text, maxWords = 0) {
 
 export const sized = (u, w, h) => !u ? '' : String(u).replace(/width=\d+/, 'width=' + w).replace(/height=\d+/, 'height=' + h);
 
+const FALLBACK_MAP = {
+  Desh: 'desh',
+  Duniya: 'duniya',
+  Delhi: 'delhi-ncr',
+  Sarkari: 'jobs',
+  Tech: 'tech',
+  Auto: 'auto',
+  Business: 'business',
+  Manoranjan: 'entertainment',
+  Khel: 'sports',
+  Dharm: 'dharm',
+};
+
+export function isFallbackImg(src) {
+  const s = String(src || '').trim();
+  return !s || s.startsWith('/images/fallback/') || s.startsWith('/cats/') || s === '/placeholder.svg';
+}
+
 export function catCover(catKey) {
-  const c = CATS.find(x => x.k === catKey);
-  return c ? `/cats/${c.s}.svg` : '/placeholder.svg';
+  const name = FALLBACK_MAP[catKey] || 'default';
+  return `/images/fallback/${name}.svg`;
 }
 
 export function normalize(raw) {
@@ -72,8 +90,8 @@ export function normalize(raw) {
     const title = clean(r.title);
     const tk = norm(title);
     if (!title || seenSlug.has(slug) || seenTitle.has(tk)) continue;
-    // Deduplicate near-identical headlines across sources (~0.8 threshold)
-    if (out.some(ex => titleSimilarity(title, ex.title) >= 0.78)) continue;
+    // Deduplicate near-identical headlines across sources (0.55 similarity threshold)
+    if (out.some(ex => titleSimilarity(title, ex.title) >= 0.55)) continue;
     seenSlug.add(slug); seenTitle.add(tk);
     const d = new Date(r.date);
     const safeTs = isNaN(d.getTime()) ? 0 : Math.min(d.getTime(), Date.now());

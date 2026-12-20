@@ -4,13 +4,13 @@ import Cards from '../components/Cards.astro';
 import Rates from '../components/Rates.astro';
 import Share from '../components/Share.astro';
 import Newsletter from '../components/Newsletter.astro';
-import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES } from '../lib/news.js';
+import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES, dedupeArticles, hasRealPhoto } from '../lib/news.js';
 import { CATS, fmtIST } from '../cats.js';
 import { HAS_WA_CHANNEL, WA_CHANNEL_URL } from '../config/site.js';
+import { authorForArticle } from '../data/authors.js';
 import rf from '../data/rashifal.json';
 
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
-const ico = Object.fromEntries(CATS.map(c => [c.k, c.e]));
 const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
 const site = Astro.site.href;
 const jsonld = [{
@@ -18,15 +18,23 @@ const jsonld = [{
   potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: site + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' }
 }];
 
-const lead = items[0];
-const topSide = items.slice(1, 6);
-const feedItems = items.slice(6, 12);
-const storyByCat = [...new Map(items.map(n => [n.cat, n])).values()];
-const storyItems = (storyByCat.length >= 5 ? storyByCat : items).slice(0, 7);
-const digestItems = items.slice(0, 10);
-const tabCats = CATS.filter(c => c.k !== 'Latest' && items.some(n => n.cat === c.k));
+const allItems = dedupeArticles(items);
+const HERO_CATS = new Set(['Desh', 'Delhi', 'Duniya', 'Sarkari']);
+const lead = allItems.find(n => HERO_CATS.has(n.cat) && hasRealPhoto(n))
+  || allItems.find(hasRealPhoto)
+  || allItems[0];
+const leadAuthor = lead ? authorForArticle(lead) : null;
+const rest = allItems.filter(n => n.slug !== lead?.slug);
+const topSide = rest.slice(0, 5);
+const feedItems = rest.slice(5, 11);
+const duniyaItems = rest.filter(n => n.cat === 'Duniya').slice(0, 4);
+const photoItems = allItems.filter(hasRealPhoto);
+const storyByCat = [...new Map(photoItems.map(n => [n.cat, n])).values()];
+const storyItems = (storyByCat.length >= 5 ? storyByCat : photoItems).slice(0, 7);
+const digestItems = allItems.slice(0, 10);
+const tabCats = CATS.filter(c => c.k !== 'Latest' && allItems.some(n => n.cat === c.k));
 const firstTab = tabCats[0];
-const firstTabList = firstTab ? items.filter(n => n.cat === firstTab.k).slice(0, 4) : [];
+const firstTabList = firstTab ? allItems.filter(n => n.cat === firstTab.k).slice(0, 4) : [];
 
 const rashiList = Array.isArray(rf?.items) ? rf.items : [];
 const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz[0]?.opts) && rf.quiz[0].opts.length >= 2)
@@ -61,23 +69,19 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
   {lead && (
     <section class="hero-sec" aria-label="मुख्य खबर">
       <article class="card hero-lead">
-        {lead.img ? (
-          <div class="im">
-            <img src={coverImg(lead, 800, 450)} srcset={imgSrcSet(lead)} sizes={HERO_IMG_SIZES} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror="this.parentElement.classList.add('im-err');this.remove()">
-            <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
-            {lead.aiImg ? <span class="aibadge">AI image</span> : <span class="brand-wm">OnlineHindi</span>}
-          </div>
-        ) : (
-          <div class="im-brand" style={`--cc:${col[lead.cat] || '#d90429'}`}>
-            <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
-            <div class="imb-c"><span class="imb-ic" aria-hidden="true">{ico[lead.cat] || '📰'}</span><small>OnlineHindi</small></div>
-          </div>
-        )}
+        <div class="im">
+          <img src={coverImg(lead, 800, 450)} srcset={imgSrcSet(lead)} sizes={HERO_IMG_SIZES} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">
+          <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
+          {lead.aiImg ? <span class="aibadge">AI image</span> : (hasRealPhoto(lead) && <span class="brand-wm">OnlineHindi</span>)}
+        </div>
         <div class="bd">
           <h2 style="font-size:21px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
           {lead.summary && <p style="-webkit-line-clamp:3;font-size:14.5px">{lead.summary}</p>}
           <div class="ft">
-            <time datetime={lead.date} data-rel="1">{fmtIST(lead.date)}</time>
+            <span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">
+              {leadAuthor && <a href={`/lekhak/${leadAuthor.slug}/`} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {leadAuthor.nameHi || leadAuthor.name}</a>}
+              <time datetime={lead.date} data-rel="1">{fmtIST(lead.date)}</time>
+            </span>
             <Share title={lead.title} path={newsPath(lead)} nativeShare={true} />
           </div>
         </div>
@@ -127,6 +131,13 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       <Cards items={feedItems} />
       {items.length > 12 && <button id="moreBtn" class="btn-more" type="button" style="min-height:44px">और ताज़ा खबरें लोड करें ↓</button>}
       <div id="dynMore" class="grid" style="margin-top:16px"></div>
+    </section>
+  )}
+
+  {duniyaItems.length > 0 && (
+    <section aria-label="दुनिया की बड़ी खबरें">
+      <div class="sh"><h2>🌍 दुनिया की बड़ी खबरें</h2><a class="more-lnk" href="/category/duniya/">सभी देखें →</a></div>
+      <Cards items={duniyaItems} showAds={false} />
     </section>
   )}
 
@@ -230,26 +241,25 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
     var art=document.createElement('article');art.className='card';art.style.borderTop='3px solid '+c;
     if(n.i){
       var im=document.createElement('div');im.className='im';
-      var img=document.createElement('img');img.src=n.i;img.alt=n.t;img.loading='lazy';img.width=600;img.height=340;
-      img.onerror=function(){this.parentElement.classList.add('im-err');this.remove()};
+      var img=document.createElement('img');img.src=n.i||'/images/fallback/default.svg';img.alt=n.t||'';img.loading='lazy';img.width=600;img.height=340;
+      img.onerror=function(){this.onerror=null;this.src='/images/fallback/default.svg'};
       var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
       im.appendChild(img);im.appendChild(ch);
       if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI image';im.appendChild(ab)}
       art.appendChild(im);
     }else{
-      var imb=document.createElement('div');imb.className='im-brand';imb.style.setProperty('--cc',c);
+      var imf=document.createElement('div');imf.className='im';
+      var imgf=document.createElement('img');imgf.src='/images/fallback/default.svg';imgf.alt=n.t||'';imgf.loading='lazy';imgf.width=600;imgf.height=340;
       var ch2=document.createElement('span');ch2.className='chip';ch2.style.background=c;ch2.textContent=n.c||'';
-      var mid=document.createElement('div');mid.className='imb-c';
-      var ic=document.createElement('span');ic.className='imb-ic';ic.textContent=n.e||'📰';
-      var sm=document.createElement('small');sm.textContent='OnlineHindi';
-      mid.appendChild(ic);mid.appendChild(sm);imb.appendChild(ch2);imb.appendChild(mid);
-      art.appendChild(imb);
+      imf.appendChild(imgf);imf.appendChild(ch2);
+      art.appendChild(imf);
     }
     var bd=document.createElement('div');bd.className='bd';
     var h2=document.createElement('h2');var a=document.createElement('a');a.className='cl';a.href=n.u;a.textContent=n.t;h2.appendChild(a);
     bd.appendChild(h2);
     if(n.s){var p=document.createElement('p');p.textContent=n.s;bd.appendChild(p)}
     var ft=document.createElement('div');ft.className='ft';
+    if(n.au&&n.aus){var al=document.createElement('a');al.href='/lekhak/'+n.aus+'/';al.style.cssText='position:relative;z-index:2;font-weight:700;color:var(--fg)';al.textContent='✍️ '+n.au;ft.appendChild(al)}
     var tm=document.createElement('span');tm.textContent=(n.r||1)+' मिनट पढ़ें';
     ft.appendChild(tm);bd.appendChild(ft);
     art.appendChild(bd);

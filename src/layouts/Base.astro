@@ -43,7 +43,7 @@ const foot = [['about', 'हमारे बारे में (About)'], ['edi
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131722">
 <title>{full}</title><meta name="description" content={desc}><link rel="canonical" href={url}>
-{noindex && <meta name="robots" content="noindex,follow">}
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="OnlineHindi RSS" href="/rss.xml">
 <meta property="og:site_name" content="OnlineHindi"><meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content={ogType}><meta property="og:locale" content="hi_IN"><meta property="og:url" content={url}><meta property="og:image" content={ogImg}>
@@ -130,11 +130,13 @@ nav[aria-label="श्रेणियाँ"]{background:var(--nav);border-botto
   .tick{min-height:38px;height:38px;font-size:13px}
   .tick b{padding:0 10px;height:100%;font-size:11px}
   .tw .tseg:first-child{padding-left:8px}
-  .mstrip{display:block;background:var(--bg);padding:8px 12px 2px;max-width:1240px;margin:auto}
-  .mdate{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.mchips::-webkit-scrollbar{display:none}
+  .mstrip{display:block;background:var(--bg);padding:6px 12px 0;max-width:1240px;margin:auto}
+  .mdate{font-size:11.5px;color:var(--mut);font-weight:600;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.mchips::-webkit-scrollbar{display:none}
   .mchip{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:99px;background:var(--card);border:1px solid var(--br);color:var(--fg);font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.04)}
   .mchip:hover{border-color:var(--ac);color:var(--ac)}
+  main{padding:10px 12px}
+  .sh{margin:14px 0 10px}
 }
 
 main{max-width:1240px;margin:auto;padding:16px}

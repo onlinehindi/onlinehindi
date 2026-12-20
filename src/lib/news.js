@@ -1,11 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import raw from '../data/news.json';
-import { normalize, sized, catCover, titleSimilarity } from './normalize.js';
+import { normalize, sized, catCover, isFallbackImg, titleSimilarity } from './normalize.js';
 import { loadManualPosts } from './manual.js';
 
+export { isFallbackImg };
+export const hasRealPhoto = n => Boolean(n?.img) && !isFallbackImg(n.img);
+
+export function dedupeArticles(list = []) {
+  const out = [];
+  for (const cand of Array.isArray(list) ? list : []) {
+    if (!cand || !cand.title) continue;
+    const matchIdx = out.findIndex(
+      ex => ex.slug === cand.slug || titleSimilarity(ex.title, cand.title) >= 0.55
+    );
+    if (matchIdx === -1) {
+      out.push(cand);
+    } else if (!hasRealPhoto(out[matchIdx]) && hasRealPhoto(cand)) {
+      out[matchIdx] = cand;
+    }
+  }
+  return out;
+}
+
 const manualItems = loadManualPosts();
-export const items = normalize([...manualItems, ...(Array.isArray(raw) ? raw : [])]);
+export const items = dedupeArticles(normalize([...manualItems, ...(Array.isArray(raw) ? raw : [])]));
 export const newsPath = n => `/news/${n.slug}/`;
 export const catPath = c => `/category/${c.s}/`;
 export const imgSized = sized;
@@ -17,7 +36,7 @@ export const HERO_IMG_SIZES = '(max-width: 900px) 100vw, 760px';
 /** Build zero-404 responsive srcset (400w, 800w, 1200w) for local WebP or resizable remote images. */
 export function imgSrcSet(n) {
   const src = String(n?.img || '').trim();
-  if (!src) return undefined;
+  if (!src || isFallbackImg(src)) return undefined;
   if (/^\/img\/[^/]+\.webp$/i.test(src)) {
     const src400 = src.replace(/\.webp$/i, '-400.webp');
     const has400 = fs.existsSync(path.join(process.cwd(), 'public', src400.slice(1)));
@@ -31,10 +50,10 @@ export function imgSrcSet(n) {
 
 export const tickerItems = (n = 6) => {
   const breaking = items.filter(x => x.is_breaking);
-  const pool = breaking.length ? [...breaking, ...items] : items;
+  const pool = dedupeArticles(breaking.length ? [...breaking, ...items] : items);
   const uniq = [];
   for (const cand of pool) {
-    if (uniq.some(u => u.slug === cand.slug || titleSimilarity(u.title, cand.title) >= 0.72)) continue;
+    if (uniq.some(u => u.slug === cand.slug || titleSimilarity(u.title, cand.title) >= 0.55)) continue;
     uniq.push(cand);
     if (uniq.length >= n) break;
   }

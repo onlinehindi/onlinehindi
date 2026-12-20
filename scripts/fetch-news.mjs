@@ -1,7 +1,7 @@
 // Free Hindi News Pipeline: Source-mapped + Batch-AI categories -> 48h Jaccard dedupe -> Fact-checked AI rewrite (150-200w) -> Self-hosted WebP images
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
-import { endAtSentence, isSarkariJobOrScheme, titleSimilarity } from '../src/lib/normalize.js';
+import { endAtSentence, isSarkariJobOrScheme, titleSimilarity, catCover } from '../src/lib/normalize.js';
 import { getAuthorById, resolveAuthorIdForCategory } from '../src/data/authors.js';
 import { jaccard, isSaleOrAd } from './clean-news.mjs';
 
@@ -10,8 +10,9 @@ const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
 const UNSPLASH = process.env.UNSPLASH_KEY || '';
 const PER_CAT = 3;
+const DUNIYA_PER_CAT = 5;
 const BACKFILL_MAX = 4;
-const MAX_AI_CALLS = 28; // Hard per-run cap so free-tier quotas are never exceeded
+const MAX_AI_CALLS = 32; // Hard per-run cap so free-tier quotas are never exceeded
 const DEADLINE = Date.now() + 16 * 60 * 1000;
 let aiCalls = 0;
 let geminiBlocked = false;
@@ -41,10 +42,28 @@ const stripSource = s => String(s || '')
   .trim();
 
 const old = readJson(file, []).map(n => {
-  const { url, source, sourceUrl, ...rest } = n;
+  const { url, source, ...rest } = n;
   const cat = CAT_ALIAS[rest.cat] || rest.cat;
   return { ...rest, cat, slug: rest.slug || rest.id };
 }).filter(n => n.id && n.title && CATS.some(c => c.k === n.cat && c.k !== 'Latest'));
+
+const isGoodRemoteImg = u => {
+  const s = String(u || '').trim();
+  if (!/^https?:\/\//i.test(s) || BAD_IMG.test(s)) return false;
+  if (/news\.google\.com|googleusercontent\.com\/.*=s(?:16|24|32|48|64)\b|gstatic\.com/i.test(s)) return false;
+  return true;
+};
+
+function extractRssImage(itemXml) {
+  const candidates = [
+    itemXml.match(/<media:content[^>]+url=["']([^"']+)["']/i)?.[1],
+    itemXml.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1],
+    itemXml.match(/<enclosure[^>]+type=["']image\/[^"']+["'][^>]+url=["']([^"']+)["']/i)?.[1],
+    itemXml.match(/<enclosure[^>]+url=["']([^"']+\.(?:jpe?g|png|webp)(?:\?[^"']*)?)["']/i)?.[1],
+    dec(tag(itemXml, 'description') + ' ' + tag(itemXml, 'content:encoded')).match(/<img[^>]+src=["']([^"']+)["']/i)?.[1],
+  ];
+  return candidates.find(isGoodRemoteImg) || '';
+}
 
 // Map source feed URL path or RSS <category> tag directly to the fixed 10 slugs (no brittle keyword guessing)
 function mapSourceCategory(url, rssCats = []) {
@@ -66,33 +85,39 @@ async function fetchRss(u, limit = 15, forcedSlug = '') {
   if (!u) return [];
   try {
     const x = await (await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) })).text();
-    return [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, limit).map(m => {
+    return [...x.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].slice(0, limit).map(m => {
       const i = m[1];
       const src = i.match(/<source url="[^"]*"[^>]*>([\s\S]*?)<\/source>/);
       const sn = src ? dec(src[1]) : '';
       let t = tag(i, 'title');
       if (sn && t.endsWith(' - ' + sn)) t = t.slice(0, -(sn.length + 3));
-      const d = new Date(tag(i, 'pubDate'));
+      const d = new Date(tag(i, 'pubDate') || tag(i, 'dc:date'));
       const rawDesc = tag(i, 'description').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const link = tag(i, 'link');
+      const rssImg = extractRssImage(i);
       const rssCats = [...i.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map(cm => dec(cm[1]));
       const catSlug = forcedSlug || mapSourceCategory(link, rssCats);
       const safeDate = new Date(d.getTime() ? Math.min(d.getTime(), Date.now()) : Date.now()).toISOString();
-      return { title: t, url: link, desc: rawDesc, date: safeDate, catSlug };
+      return { title: t, url: link, desc: rawDesc, date: safeDate, catSlug, rssImg };
     }).filter(a => a.title && a.url && !isSaleOrAd(a.title, a.desc));
   } catch (e) { console.log('feed error', u.slice(0, 50), e.message); return []; }
 }
 
-async function extractArticleText(url, fallbackDesc = '') {
-  if (!url || url.includes('news.google.com')) return fallbackDesc;
+async function extractArticleInfo(url, fallbackDesc = '') {
+  if (!url || url.includes('news.google.com')) return { text: fallbackDesc, ogImg: '' };
+  let ogImg = '';
   try {
     const html = await (await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'hi-IN,hi;q=0.9,en;q=0.8' }, signal: AbortSignal.timeout(12000) })).text();
+    const rawOg = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)?.[1]
+      || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i)?.[1];
+    if (isGoodRemoteImg(rawOg)) ogImg = dec(rawOg);
+
     for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
         const parsed = JSON.parse(m[1]);
         for (const item of (Array.isArray(parsed) ? parsed : [parsed])) {
           if (item?.articleBody && String(item.articleBody).length > 200) {
-            return dec(String(item.articleBody).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').slice(0, 3200);
+            return { text: dec(String(item.articleBody).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').slice(0, 3200), ogImg };
           }
         }
       } catch {}
@@ -101,12 +126,14 @@ async function extractArticleText(url, fallbackDesc = '') {
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
       .replace(/<(nav|header|footer|aside|noscript)[\s\S]*?<\/\1>/gi, ' ');
-    const paras = [...cleaned.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+    const allParas = [...cleaned.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
       .map(m => dec(m[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim())
-      .filter(p => p.length > 45 && /[\u0900-\u097F]/.test(p) && !/कॉपीराइट|subscribe|सब्सक्राइब|ई-पेपर|ऐप डाउनलोड/i.test(p));
-    if (paras.length >= 2) return paras.slice(0, 14).join('\n').slice(0, 3200);
+      .filter(p => p.length > 45 && !/कॉपीराइट|subscribe|सब्सक्राइब|ई-पेपर|ऐप डाउनलोड|cookie|privacy policy/i.test(p));
+    const hiParas = allParas.filter(p => /[\u0900-\u097F]/.test(p));
+    const paras = hiParas.length >= 2 ? hiParas : allParas.filter(p => /[a-zA-Z]/.test(p));
+    if (paras.length >= 2) return { text: paras.slice(0, 14).join('\n').slice(0, 3200), ogImg };
   } catch {}
-  return fallbackDesc;
+  return { text: fallbackDesc, ogImg };
 }
 
 function parseAiJson(txt) {
@@ -216,11 +243,12 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 }
 
 कड़े नियम:
-- शुद्ध हिंदी (केवल देवनागरी लिपि, अन्य भाषाओं जैसे तमिल/गुरुमुखी/थाई के अक्षर कभी मत मिलाओ)।
-- title: स्पष्ट सरल हिंदी शीर्षक (90 अक्षर तक)। किसी वेबसाइट, चैनल या अखबार का नाम न हो।
+- शुद्ध, स्वाभाविक भारतीय पत्रकारिता वाली हिंदी (दैनिक भास्कर / आज तक शैली) में लिखो — चाहे स्रोत हिंदी में हो या अंग्रेज़ी में (केवल देवनागरी लिपि, तमिल/गुरुमुखी/थाई अक्षर कभी मत मिलाओ)।
+- मशीनी अनुवाद से सख्ती से बचो ("सुविधाजनक तरीके से", "दिलचस्प रूप से", या अजीब passive वाक्य बिल्कुल मत लिखो)।
+- title: 8 से 13 शब्दों का तेज़, स्वाभाविक और क्लिक-योग्य शीर्षक (बिना झूठे clickbait के)। शीर्षक में संख्याएँ हमेशा अंकों में लिखो (जैसे "55 साल", "70 हजार", "10,000mAh"), शब्दों में ("पचपन साल") कभी नहीं। किसी वेबसाइट/चैनल/अखबार का नाम न हो।
 - summary: 2 पूर्ण वाक्य (30-45 शब्द), हमेशा पूर्ण विराम (।) पर समाप्त हो, बीच में "..." न हो।
 - highlights: 3 सटीक मुख्य बिंदु (प्रत्येक में ठोस तथ्य)।
-- body: 150-200 शब्दों का सरल हिंदी समाचार लेख, 3-4 अनुच्छेद ("\\n\\n" से अलग)। कम से कम 3 ठोस तथ्य (नाम, संख्या, स्थान, तारीख या निर्णय) शामिल करो। जहां लागू हो, एक छोटा स्थानीय/व्यावहारिक दृष्टिकोण जोड़ें ("इसका आप पर क्या असर होगा")।
+- body: 150-200 शब्दों का सरल हिंदी समाचार लेख, अनुच्छेद ("\\n\\n" से अलग)। शुरुआत में 2 साफ़ वाक्यों की लीड लिखो जिसमें कौन, क्या, कहाँ और कब स्पष्ट हो। कम से कम 3 ठोस तथ्य शामिल करो और अंत में "खास बातें" शीर्षक के साथ 3 संक्षिप्त बुलेट बिंदु (- ...) जोड़ो।
 - impact: 2 वाक्यों का स्पष्ट विश्लेषण ("इसका आप पर क्या असर होगा") — केवल दिए गए तथ्यों पर आधारित।
 - faqs: पाठकों के लिए 3 छोटे सवाल-जवाब (People Also Ask के लिए, 1-2 वाक्य प्रति उत्तर)।
 - "जानकारी सामने आई है", "चर्चा का विषय बना है", "देखें पूरी जानकारी" जैसे खाली/अस्पष्ट वाक्य बिल्कुल मत लिखो।
@@ -256,7 +284,8 @@ async function make16x9Webp(sh, buf, w, h, quality, isPortrait) {
 async function selfHostWebp(remoteUrl, slug) {
   try {
     const res = await fetch(remoteUrl, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(15000) });
-    if (!res.ok) return '';
+    const ct = String(res.headers.get('content-type') || '').toLowerCase();
+    if (!res.ok || !ct.startsWith('image/')) return '';
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length < 2500) return '';
     fs.mkdirSync('public/img', { recursive: true });
@@ -284,13 +313,23 @@ async function selfHostWebp(remoteUrl, slug) {
   } catch { return ''; }
 }
 
-async function resolveImage(imgQuery, slug, isRealEvent = true) {
+async function resolveImage(imgQuery, slug, isRealEvent = true, rssImg = '', ogImg = '', catKey = '') {
+  const tryHost = async (u) => (isGoodRemoteImg(u) && slug) ? await selfHostWebp(u, slug) : '';
+
+  // 1. RSS item image (<media:content>, <media:thumbnail>, <enclosure>, <img>)
+  const fromRss = await tryHost(rssImg);
+  if (fromRss) return { img: fromRss, aiImg: false };
+
+  // 2. Article og:image / twitter:image
+  const fromOg = await tryHost(ogImg);
+  if (fromOg) return { img: fromOg, aiImg: false };
+
   const q = String(imgQuery || '').trim();
   let remoteUrl = '';
   let aiImg = false;
 
   if (q) {
-    // 1. Free real stock photos (Pexels / Unsplash if keys provided, plus Wikipedia/Wikimedia)
+    // 3. Free real stock photos (Pexels / Unsplash if keys provided, plus Wikipedia/Wikimedia)
     if (PEXELS) {
       try {
         const j = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
@@ -356,7 +395,7 @@ async function resolveImage(imgQuery, slug, isRealEvent = true) {
     const localPath = await selfHostWebp(remoteUrl, slug);
     if (localPath) return { img: localPath, aiImg };
   }
-  return { img: '', aiImg: false };
+  return { img: catCover(catKey), aiImg: false };
 }
 
 // 1. Fetch source-mapped category feeds + shared direct feeds
@@ -383,7 +422,14 @@ for (const a of [...directFeeds.flat(), ...allShared]) {
   if (s && bySlug[s]) bySlug[s].push(a);
 }
 
-// Google News fallback per category only if direct pools are thin
+// Google News fallback per category + dedicated multi-feed International (Duniya) boost
+const [duniyaG, duniyaBbc, duniyaDw] = await Promise.all([
+  fetchRss('https://news.google.com/rss/headlines/section/topic/WORLD?hl=hi&gl=IN&ceid=IN:hi', 12, 'duniya'),
+  fetchRss('https://feeds.bbci.co.uk/news/world/rss.xml', 12, 'duniya'),
+  fetchRss('https://rss.dw.com/rdf/rss-en-top', 12, 'duniya')
+]);
+bySlug['duniya'].push(...duniyaG, ...duniyaBbc, ...duniyaDw);
+
 for (const c of CATS.filter(x => x.u && bySlug[x.s].length < 4)) {
   const g = await fetchRss(c.u, 8, c.s);
   for (const a of g) {
@@ -392,29 +438,31 @@ for (const c of CATS.filter(x => x.u && bySlug[x.s].length < 4)) {
   }
 }
 
-const cutoff48h = Date.now() - 48 * 3600 * 1000;
-const recent48h = old.filter(n => (new Date(n.date).getTime() || 0) >= cutoff48h);
+const cutoff7d = Date.now() - 7 * 24 * 3600 * 1000;
+const recent7d = old.filter(n => (new Date(n.date).getTime() || 0) >= cutoff7d);
 const seenUrlKey = new Set(old.map(n => n.urlKey || n.id));
+const seenSourceUrl = new Set(old.map(n => n.sourceUrl).filter(Boolean));
 const seenT = new Set(old.map(n => norm(n.title)));
 const fresh = [];
 let stop = false;
 
 for (const c of CATS.filter(x => x.k !== 'Latest')) {
   if (stop) break;
+  const catQuota = c.s === 'duniya' ? DUNIYA_PER_CAT : PER_CAT;
   let n = 0;
   for (const a of (bySlug[c.s] || [])) {
-    if (n >= PER_CAT) break;
+    if (n >= catQuota) break;
     if (Date.now() > DEADLINE || aiCalls >= MAX_AI_CALLS) { stop = true; break; }
     const uKey = id(a.url);
     const rk = norm(a.title);
-    if (!a.title || seenUrlKey.has(uKey) || seenT.has(rk) || hidden.has(uKey)) continue;
+    if (!a.title || seenUrlKey.has(uKey) || seenSourceUrl.has(a.url) || seenT.has(rk) || hidden.has(uKey)) continue;
 
-    // Deduplicate across sources (~0.78 similarity threshold)
-    const isFuzzyDup = [...recent48h, ...fresh].some(ex => Math.max(jaccard(a.title, ex.title), titleSimilarity(a.title, ex.title)) >= 0.78);
+    // Cross-category 7-day duplicate check BEFORE calling Gemini (>= 0.55 overlap)
+    const isFuzzyDup = [...recent7d, ...fresh].some(ex => Math.max(jaccard(a.title, ex.title), titleSimilarity(a.title, ex.title)) >= 0.55);
     if (isFuzzyDup) continue;
 
     if (!AI && !GROQ) continue;
-    const contextText = await extractArticleText(a.url, a.desc);
+    const { text: contextText, ogImg } = await extractArticleInfo(a.url, a.desc);
     // Skip articles with too little source detail
     if (String(contextText || '').trim().length < 180) continue;
 
@@ -431,12 +479,12 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
       : [];
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
-    const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false);
+    const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, a.rssImg, ogImg, c.k);
 
-    seenUrlKey.add(uKey); seenT.add(norm(t)); n++;
+    seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
-      id: uKey, slug: uKey, urlKey: uKey, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
+      id: uKey, slug: uKey, urlKey: uKey, sourceUrl: a.url, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
       cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);

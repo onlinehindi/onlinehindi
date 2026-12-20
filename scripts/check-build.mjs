@@ -1,7 +1,7 @@
 // Auto-test after `npm run build`. Exit 1 on any problem so workflow stops before commit/push.
 import fs from 'fs';
 import zlib from 'zlib';
-import { isSarkariJobOrScheme, titleSimilarity, normalize } from '../src/lib/normalize.js';
+import { isSarkariJobOrScheme, titleSimilarity, normalize, isFallbackImg } from '../src/lib/normalize.js';
 import { resolveAuthorIdForCategory } from '../src/data/authors.js';
 import { CATS } from '../src/cats.js';
 
@@ -106,7 +106,7 @@ const art = rd(`dist/news/${dirs[0]}/index.html`);
 for (const k of ['property="og:title"', 'property="og:image"', 'twitter:card" content="summary_large_image"', 'rel="canonical"', '"NewsArticle"', '"@type":"Person"', 'datePublished', 'dateModified', 'href="/lekhak/']) {
   if (!art.includes(k)) fail('article page me missing: ' + k);
 }
-const imgSlugs = dirs.filter(d => Boolean(bySlug.get(d)?.img));
+const imgSlugs = dirs.filter(d => { const im = bySlug.get(d)?.img; return Boolean(im) && !isFallbackImg(im); });
 for (const sl of imgSlugs.slice(0, 5)) {
   const imgArt = rd(`dist/news/${sl}/index.html`) || '';
   if (!imgArt.includes('srcset="')) fail(`article page me img hone par srcset missing: ${sl}`);
