@@ -1,22 +1,22 @@
 {
- "updated": "22/12/2026, 12:00:11 am",
+ "updated": "22/12/2026, 2:58:31 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,733",
-   "raw": 107733,
+   "v": "₹1,07,740",
+   "raw": 107740,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,684",
-   "raw": 98684,
+   "v": "₹98,690",
+   "raw": 98690,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,312",
-   "raw": 125312,
+   "v": "₹1,25,181",
+   "raw": 125181,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,49,847",
+   "v": "₹41,53,528",
    "cat": "market"
   },
   {
@@ -56,17 +56,17 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.22",
+   "v": "$81.77",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 14,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 247,
+   "aqi": 241,
    "aqiText": "बेहद खराब"
   },
   {
@@ -74,15 +74,15 @@
    "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 167,
+   "aqi": 165,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 13,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 252,
+   "aqi": 254,
    "aqiText": "बेहद खराब"
   },
   {
@@ -90,31 +90,31 @@
    "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 206,
+   "aqi": 205,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 121,
+   "aqi": 128,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 87,
+   "aqi": 88,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Karnataka 225/4 * v Keralam 221/10",
-  "[Live] Puducherry 286/4 * v Bengal 285/8",
-  "[Live] Uttar Pradesh 350/6 * v Odisha 344/10",
-  "[Live] Madhya Pradesh 338/8 v Bihar 214/10 *",
-  "[Live] Gujarat 174/10 v Haryana 175/3 *"
+  "[Live] Falcon Risers Hyderabad 103/7 v Majhi Mumbai 104/2 *",
+  "[Result] Bengaluru Strikers v Majhi Mumbai",
+  "[Result] India v Sri Lanka",
+  "[Result] Delhi Superheros v Tiigers Of Kolkata",
+  "[Result] Sydney Sixers v Melbourne Renegades"
  ]
 }
