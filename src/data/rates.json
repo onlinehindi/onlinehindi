@@ -1,22 +1,22 @@
 {
- "updated": "21/12/2026, 6:08:20 am",
+ "updated": "21/12/2026, 9:13:18 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,09,691",
-   "raw": 109691,
+   "v": "₹1,08,694",
+   "raw": 108694,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹1,00,477",
-   "raw": 100477,
+   "v": "₹99,564",
+   "raw": 99564,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,29,337",
-   "raw": 129337,
+   "v": "₹1,27,871",
+   "raw": 127871,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,72,120",
+   "v": "₹42,20,482",
    "cat": "market"
   },
   {
@@ -51,67 +51,67 @@
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,728.55",
+   "v": "25,730.15",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.22",
+   "v": "$81.08",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 11,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 235,
+   "aqi": 244,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 23,
+   "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 173,
+   "aqi": 174,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 10,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 222,
+   "aqi": 232,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 11,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 216,
+   "aqi": 212,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 14,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 117,
+   "aqi": 111,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 14,
+   "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 87,
+   "aqi": 88,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Result] Karnataka v Keralam",
+  "[Live] Karnataka v Keralam 25/1 *",
   "[Result] Puducherry v Bengal",
   "[Result] Uttar Pradesh v Odisha",
   "[Result] Madhya Pradesh v Bihar",
