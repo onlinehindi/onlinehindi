@@ -524,7 +524,7 @@ fetch('/api/manual-posts?overlay=1').then(function(r){return r.ok?r.json():null}
     var o=ovm[sl];if(o){
       if(o.title)a.textContent=o.title;
       var p=box.querySelector('p');if(p&&o.summary)p.textContent=o.summary;
-      var im=box.querySelector('img');if(im&&o.image)im.src=o.image;
+      var im=box.querySelector('img');if(im&&o.image){im.removeAttribute('srcset');im.src=o.image}
     }
   });
 }).catch(function(){});

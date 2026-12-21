@@ -314,23 +314,13 @@ async function selfHostWebp(remoteUrl, slug) {
   } catch { return ''; }
 }
 
-async function resolveImage(imgQuery, slug, isRealEvent = true, rssImg = '', ogImg = '', catKey = '') {
-  const tryHost = async (u) => (isGoodRemoteImg(u) && slug) ? await selfHostWebp(u, slug) : '';
-
-  // 1. RSS item image (<media:content>, <media:thumbnail>, <enclosure>, <img>)
-  const fromRss = await tryHost(rssImg);
-  if (fromRss) return { img: fromRss, aiImg: false };
-
-  // 2. Article og:image / twitter:image
-  const fromOg = await tryHost(ogImg);
-  if (fromOg) return { img: fromOg, aiImg: false };
-
+async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
   const q = String(imgQuery || '').trim();
   let remoteUrl = '';
   let aiImg = false;
 
   if (q) {
-    // 3. Free real stock photos (Pexels / Unsplash if keys provided, plus Wikipedia/Wikimedia)
+    // 1. Copyright-free stock & public-domain sources ONLY (Pexels / Unsplash / Wikipedia / Wikimedia Commons)
     if (PEXELS) {
       try {
         const j = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
@@ -385,9 +375,10 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, rssImg = '', ogI
         if (!remoteUrl && fallbackWm) remoteUrl = fallbackWm;
       } catch {}
     }
-    // 2. Pollinations ONLY for generic non-real-event illustrations (downloaded locally as WebP, never hotlinked)
-    if (!remoteUrl && isRealEvent === false) {
-      remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(q + ', clean editorial illustration, no text')}?width=800&height=450&nologo=true&seed=${parseInt(slug, 36) % 9999}`;
+    // 2. Pollinations AI fallback (100% copyright-free editorial illustration, downloaded locally as WebP, never hotlinked)
+    if (!remoteUrl) {
+      const styleHint = isRealEvent ? 'editorial news photography style, clean composition, no text, no watermark' : 'clean editorial illustration, no text, no watermark';
+      remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(`${q}, ${styleHint}`)}?width=1200&height=675&nologo=true&seed=${parseInt(slug, 36) % 9999}`;
       aiImg = true;
     }
   }
@@ -463,7 +454,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     if (isFuzzyDup) continue;
 
     if (!AI && !GROQ) continue;
-    const { text: contextText, ogImg } = await extractArticleInfo(a.url, a.desc);
+    const { text: contextText } = await extractArticleInfo(a.url, a.desc);
     // Skip articles with too little source detail
     if (String(contextText || '').trim().length < 180) continue;
 
@@ -480,7 +471,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
       : [];
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
-    const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, a.rssImg, ogImg, c.k);
+    const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;

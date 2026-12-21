@@ -289,7 +289,7 @@ const jsonld = [
       if(res&&res.ok&&res.post){
         var p=res.post;
         var h1=document.getElementById('artH1');if(h1&&p.title)h1.textContent=p.title;
-        if(p.image){var im=document.querySelector('.art .hi img');if(im)im.src=p.image}
+        if(p.image){var im=document.querySelector('.art .hi img');if(im){im.removeAttribute('srcset');im.src=p.image}}
         if(p.content)applyArticleBody(p.content);
         if(p.summary&&!p.edited){var hb=document.getElementById('hlBox'),hl=document.getElementById('hlList');if(hb&&hl&&!hl.children.length){var li=document.createElement('li');li.textContent=p.summary;hl.appendChild(li);hb.hidden=false}}
         runRewrite(p.title||x.dataset.title,p.content||rawTxt);

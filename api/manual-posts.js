@@ -26,12 +26,12 @@ export default async function handler(req, res) {
     }
 
     if (isOverlayReq) {
-      res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=30');
+      res.setHeader('Cache-Control', 'public, s-maxage=3, stale-while-revalidate=10');
       const overlay = await getPublicOverlay();
       return res.status(200).json({ ok: true, ...overlay });
     }
 
-    res.setHeader('Cache-Control', 'public, s-maxage=20, stale-while-revalidate=40');
+    res.setHeader('Cache-Control', 'public, s-maxage=3, stale-while-revalidate=10');
     if (slugFilter) {
       const resSlug = await getAnyPostBySlug(slugFilter);
       return res.status(200).json({ ok: !!resSlug.post, post: resSlug.post, deleted: resSlug.deleted });

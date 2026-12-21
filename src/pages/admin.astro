@@ -384,7 +384,12 @@ import Base from '../layouts/Base.astro';
     }
   }
 
-  dropZone.onclick = function(){ imgFile.click(); };
+  dropZone.onclick = function(){ imgFile.value = ''; imgFile.click(); };
+  pImg.addEventListener('input', function(){
+    var u = (pImg.value || '').trim();
+    if (u) { imgPreview.src = u; imgPreview.hidden = false; imgStatus.textContent = '✅ इमेज URL सेट है'; }
+    else { imgPreview.hidden = true; imgStatus.textContent = 'JPG / PNG / WebP'; }
+  });
   imgFile.onchange = function(){ if (imgFile.files[0]) handleFileUpload(imgFile.files[0]); };
   dropZone.addEventListener('dragover', function(e){ e.preventDefault(); dropZone.classList.add('drag'); });
   dropZone.addEventListener('dragleave', function(){ dropZone.classList.remove('drag'); });
@@ -492,6 +497,7 @@ import Base from '../layouts/Base.astro';
         editId.value = p.id || p.slug;
         editSlug.value = p.slug || '';
         editIsSite.value = p.isManual ? '0' : '1';
+        imgFile.value = '';
         pTitle.value = p.title || '';
         var catOpts = [].slice.call(pCat.options).map(function(o){ return o.value; });
         pCat.value = catOpts.indexOf(p.category) > -1 ? p.category : 'अन्य';
