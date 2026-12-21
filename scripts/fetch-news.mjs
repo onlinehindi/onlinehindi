@@ -508,6 +508,7 @@ try {
   if (fs.existsSync('public/img')) {
     const activeSlugs = new Set(out.map(x => x.slug));
     for (const fn of fs.readdirSync('public/img')) {
+      if (fn.startsWith('upload-') || fn.startsWith('manual-')) continue;
       if (!activeSlugs.has(fn.replace(/(?:-400)?\.[^.]+$/, ''))) fs.unlinkSync(`public/img/${fn}`);
     }
   }

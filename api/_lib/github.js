@@ -47,6 +47,47 @@ export async function readRepoJson(repoPath, fallback = []) {
   return { data: fallback, sha: null, source: 'fallback' };
 }
 
+export function getGitHubRawBase() {
+  if (!isGitHubConfigured()) return '';
+  const { repo, branch } = getGhConfig();
+  return `https://raw.githubusercontent.com/${repo}/${branch}`;
+}
+
+export async function writeRepoBinary(repoPath, buffer, commitMessage = 'chore: upload media via OnlineHindi Admin') {
+  if (!isGitHubConfigured()) return { ok: false, error: 'GitHub not configured' };
+  const { token, repo, branch } = getGhConfig();
+  const apiUrl = `https://api.github.com/repos/${repo}/contents/${repoPath}`;
+  let sha = undefined;
+  try {
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'OnlineHindi-Admin/2.0' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (getRes.ok) sha = (await getRes.json()).sha;
+  } catch {}
+  const putRes = await fetch(apiUrl, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'OnlineHindi-Admin/2.0',
+    },
+    body: JSON.stringify({
+      message: commitMessage,
+      content: Buffer.from(buffer).toString('base64'),
+      branch,
+      ...(sha ? { sha } : {}),
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!putRes.ok) {
+    const errTxt = await putRes.text().catch(() => '');
+    return { ok: false, error: `GitHub upload error (${putRes.status}): ${errTxt.slice(0, 140)}` };
+  }
+  return { ok: true, mode: 'github', rawUrl: `${getGitHubRawBase()}/${repoPath}` };
+}
+
 export async function writeRepoJson(repoPath, data, commitMessage = 'chore: update config via OnlineHindi Admin') {
   const jsonText = JSON.stringify(data, null, 2) + '\n';
 

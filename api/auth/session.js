@@ -2,6 +2,7 @@
 // POST /api/auth/logout (rewritten to ?action=logout) -> clears admin session cookie
 import { verifySession, clearSessionCookie } from '../_lib/auth.js';
 import { isKvConfigured } from '../_lib/kv.js';
+import { isGitHubConfigured } from '../_lib/github.js';
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -18,6 +19,7 @@ export default async function handler(req, res) {
     authenticated: !!sess,
     user: sess?.u || null,
     kvReady: isKvConfigured(),
+    githubReady: isGitHubConfigured(),
     blobReady: !!process.env.BLOB_READ_WRITE_TOKEN,
     geminiReady: !!(process.env.GEMINI_API_KEY || process.env.GEMINI_KEY),
   });

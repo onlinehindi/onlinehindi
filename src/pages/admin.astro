@@ -62,6 +62,10 @@ import Base from '../layouts/Base.astro';
         <button id="logoutBtn" type="button" class="adm-btn sec">🚪 लॉगआउट</button>
       </div>
     </div>
+    <div id="persistWarn" hidden style="display:flex;gap:10px;align-items:flex-start;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.55;margin-bottom:14px">
+      <span>⚠️</span>
+      <div><strong>स्थायी सेव (Permanent Save) अभी बंद है:</strong> अभी बदलाव अस्थायी मेमोरी में जा रहे हैं, इसलिए कुछ देर बाद रीसेट हो सकते हैं। स्थायी सेव के लिए Vercel → Settings → Environment Variables में <code>GITHUB_TOKEN</code> और <code>GITHUB_REPO</code> (जैसे <code>onlinehindi/onlinehindi</code>) जोड़कर Redeploy करें।</div>
+    </div>
 
     <div class="adm-tabs" role="tablist">
       <button type="button" class="adm-tab on" data-tab="write">✍️ नया लेखन</button>
@@ -114,7 +118,7 @@ import Base from '../layouts/Base.astro';
             <div id="dropText">📁 यहाँ इमेज ड्रॉप करें या <b>ब्राउज़ करने के लिए क्लिक करें</b> (मुफ़्त Vercel Blob अपलोड)</div>
             <img id="imgPreview" alt="Preview" hidden>
           </div>
-          <input id="pImg" class="adm-inp" type="url" style="margin-top:8px" placeholder="या सीधे इमेज URL पेस्ट करें (अपलोड होने पर अपने-आप भरेगा)">
+          <input id="pImg" class="adm-inp" type="text" style="margin-top:8px" placeholder="इमेज पाथ (/img/...) या URL पेस्ट करें (अपलोड होने पर अपने-आप भरेगा)">
         </div>
 
         <div class="adm-fld">
@@ -563,38 +567,35 @@ import Base from '../layouts/Base.astro';
     var d = await r.json();
     var list = (d.ok && Array.isArray(d.items)) ? d.items : [];
 
-    // Fallback merge from /search.json if serverless function didn't see static news.json
-    var hasSitePosts = list.some(function(p){ return !p.isManual; });
-    if (!hasSitePosts) {
-      try {
-        var [sArr, ov] = await Promise.all([
-          fetch('/search.json').then(function(x){ return x.ok ? x.json() : []; }),
-          fetch('/api/manual-posts?overlay=1').then(function(x){ return x.ok ? x.json() : {}; })
-        ]);
-        var delSet = {};
-        ((ov && ov.deleted) || []).forEach(function(k){ delSet[k] = true; });
-        var existingSlugs = {};
-        list.forEach(function(p){ existingSlugs[p.slug] = true; });
-        (Array.isArray(sArr) ? sArr : []).forEach(function(s){
-          var slug = String(s.u || '').replace(/^\/news\/|\/$/g, '');
-          if (!slug || existingSlugs[slug] || delSet[slug]) return;
-          list.push({
-            id: slug,
-            slug: slug,
-            title: s.t,
-            summary: s.s || '',
-            content: '',
-            category: s.c || 'अन्य',
-            image: s.i || '',
-            tags: String(s.g || '').split(/\s+/).filter(Boolean),
-            date: s.d || new Date().toISOString(),
-            status: 'published',
-            isManual: false,
-            fromSearchFallback: true
-          });
+    // Always merge missing site posts from /search.json (serverless function may only have overrides)
+    try {
+      var [sArr, ov] = await Promise.all([
+        fetch('/search.json').then(function(x){ return x.ok ? x.json() : []; }),
+        fetch('/api/manual-posts?overlay=1').then(function(x){ return x.ok ? x.json() : {}; })
+      ]);
+      var delSet = {};
+      ((ov && ov.deleted) || []).forEach(function(k){ delSet[k] = true; });
+      var existingSlugs = {};
+      list.forEach(function(p){ existingSlugs[p.slug] = true; });
+      (Array.isArray(sArr) ? sArr : []).forEach(function(s){
+        var slug = String(s.u || '').replace(/^\/news\/|\/$/g, '');
+        if (!slug || existingSlugs[slug] || delSet[slug]) return;
+        list.push({
+          id: slug,
+          slug: slug,
+          title: s.t,
+          summary: s.s || '',
+          content: '',
+          category: s.c || 'अन्य',
+          image: s.i || '',
+          tags: String(s.g || '').split(/\s+/).filter(Boolean),
+          date: s.d || new Date().toISOString(),
+          status: 'published',
+          isManual: false,
+          fromSearchFallback: true
         });
-      } catch {}
-    }
+      });
+    } catch {}
 
     allPosts = list;
     renderPosts();
@@ -607,7 +608,9 @@ import Base from '../layouts/Base.astro';
       if (d.authenticated) {
         loginView.hidden = true;
         dashView.hidden = false;
-        sysStatus.textContent = 'KV: ' + (d.kvReady ? '✅ सक्रिय' : '⚠️ फ़ॉलबैक') + ' · Blob: ' + (d.blobReady ? '✅ सक्रिय' : '⚠️ लोकल') + ' · Gemini AI: ' + (d.geminiReady ? '✅ सक्रिय' : '⚠️ कुंजी अनुपस्थित');
+        sysStatus.textContent = 'सेव: ' + (d.kvReady ? '✅ KV' : (d.githubReady ? '✅ GitHub' : '⚠️ अस्थायी')) + ' · इमेज: ' + (d.blobReady ? '✅ Blob' : (d.githubReady ? '✅ GitHub' : '⚠️ लोकल')) + ' · Gemini AI: ' + (d.geminiReady ? '✅ सक्रिय' : '⚠️ कुंजी अनुपस्थित');
+        var pw = document.getElementById('persistWarn');
+        if (pw) pw.hidden = !!(d.kvReady || d.githubReady);
         loadPosts();
         fetch('/api/newsletter').then(function(nr){ return nr.ok ? nr.json() : null; }).then(function(nd){
           if (!nd || !nd.ok) return;

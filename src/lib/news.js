@@ -23,8 +23,36 @@ export function dedupeArticles(list = []) {
   return out;
 }
 
+import { resolveManualCat } from './manual.js';
+
+function loadAdminState() {
+  try {
+    const p = path.join(process.cwd(), 'data', 'admin-state.json');
+    if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8')) || {};
+  } catch {}
+  return {};
+}
+
+const adminState = loadAdminState();
+const manDeleted = new Set(Array.isArray(adminState['oh:manual:deleted']) ? adminState['oh:manual:deleted'] : []);
+const siteDeleted = new Set(Array.isArray(adminState['oh:site:deleted']) ? adminState['oh:site:deleted'] : []);
+const siteOverrides = (adminState['oh:site:overrides'] && typeof adminState['oh:site:overrides'] === 'object') ? adminState['oh:site:overrides'] : {};
+const kvManualPosts = (Array.isArray(adminState['oh:manual:posts']) ? adminState['oh:manual:posts'] : [])
+  .filter(p => p && p.status !== 'draft' && !manDeleted.has(p.id) && !manDeleted.has(p.slug))
+  .map(p => ({ ...p, cat: p.catKey || resolveManualCat(p.category || p.cat), body: p.content || p.body || '', img: p.image || p.img || '', isManual: true }));
+
 const manualItems = loadManualPosts();
-export const items = dedupeArticles(normalize([...manualItems, ...(Array.isArray(raw) ? raw : [])]));
+const mergedSite = (Array.isArray(raw) ? raw : [])
+  .filter(n => !siteDeleted.has(n.slug || n.id) && !siteDeleted.has(n.id))
+  .map(n => {
+    const ov = siteOverrides[n.slug || n.id] || siteOverrides[n.id];
+    if (!ov) return n;
+    if (ov.status === 'draft') return null;
+    return { ...n, title: ov.title || n.title, summary: ov.summary || n.summary, body: ov.content || n.body, img: ov.image !== undefined ? ov.image : n.img, cat: ov.catKey || n.cat, tags: Array.isArray(ov.tags) && ov.tags.length ? ov.tags : n.tags };
+  })
+  .filter(Boolean);
+
+export const items = dedupeArticles(normalize([...kvManualPosts, ...manualItems, ...mergedSite]));
 export const newsPath = n => `/news/${n.slug}/`;
 export const catPath = c => `/category/${c.s}/`;
 export const imgSized = sized;

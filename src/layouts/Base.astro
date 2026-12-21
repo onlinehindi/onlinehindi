@@ -517,7 +517,7 @@ fetch('/api/manual-posts?overlay=1').then(function(r){return r.ok?r.json():null}
   var del={};(ov.deleted||[]).forEach(function(s){del[s]=true});
   var ovm=ov.overrides||{};
   if(!Object.keys(del).length&&!Object.keys(ovm).length)return;
-  document.querySelectorAll('.card,.hitem,.scard,.fcard').forEach(function(box){
+  document.querySelectorAll('.card,.hitem,.scard,.fcard,.ttrack a[href^="/news/"]').forEach(function(box){
     var a=box.matches('a')?box:box.querySelector('a[href^="/news/"]');if(!a)return;
     var sl=String(a.getAttribute('href')||'').replace(/^\/news\/|\/$/g,'');if(!sl)return;
     if(del[sl]){box.hidden=true;return}

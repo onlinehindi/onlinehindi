@@ -1,9 +1,11 @@
-// Free Vercel KV / Upstash Redis REST wrapper with safe /tmp fallback for local/unlinked mode
+// Free Vercel KV / Upstash Redis REST wrapper with permanent GitHub Repo fallback (data/admin-state.json) + /tmp local fallback
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { isGitHubConfigured, readRepoJson, writeRepoJson } from './github.js';
 
 const FALLBACK_FILE = path.join(os.tmpdir(), 'onlinehindi-kv-fallback.json');
+const GH_STATE_PATH = 'data/admin-state.json';
 
 function getKvCreds() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
@@ -62,6 +64,12 @@ export async function kvGet(key) {
       return res;
     } catch {}
   }
+  if (isGitHubConfigured()) {
+    try {
+      const { data } = await readRepoJson(GH_STATE_PATH, {});
+      if (data && typeof data === 'object' && key in data) return data[key];
+    } catch {}
+  }
   const db = readLocal();
   const entry = db[key];
   return entry ? entry.val : null;
@@ -73,6 +81,15 @@ export async function kvSet(key, val, exSeconds = 0) {
     const cmd = exSeconds > 0 ? ['SET', key, payload, 'EX', String(exSeconds)] : ['SET', key, payload];
     await upstashCmd(cmd);
     return true;
+  }
+  if (isGitHubConfigured() && exSeconds === 0) {
+    try {
+      const { data } = await readRepoJson(GH_STATE_PATH, {});
+      const state = data && typeof data === 'object' && !Array.isArray(data) ? { ...data } : {};
+      state[key] = val;
+      const saved = await writeRepoJson(GH_STATE_PATH, state, `admin: save ${key}`);
+      if (saved.ok) return true;
+    } catch {}
   }
   const db = readLocal();
   db[key] = { val, exp: exSeconds > 0 ? Date.now() + exSeconds * 1000 : 0 };

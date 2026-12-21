@@ -1,6 +1,7 @@
 // POST /api/upload-image -> admin-only image upload to Vercel Blob Free (with safe size/type validation)
 import { put } from '@vercel/blob';
 import { verifySession, readJsonBody } from './_lib/auth.js';
+import { isGitHubConfigured, writeRepoBinary } from './_lib/github.js';
 
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 const MAX_BYTES = 4 * 1024 * 1024; // 4 MB limit
@@ -41,6 +42,15 @@ export default async function handler(req, res) {
         addRandomSuffix: true,
       });
       return res.status(200).json({ ok: true, url: blob.url, storage: 'vercel-blob' });
+    }
+
+    // Commit image directly to GitHub repo (free, permanent, instant raw URL) when Blob isn't linked
+    if (isGitHubConfigured()) {
+      const ghName = `public/img/upload-${Date.now()}-${String(body.filename || 'image').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 32) || 'cover'}.${ext}`;
+      const up = await writeRepoBinary(ghName, buf, `admin: upload image ${ghName}`);
+      if (up.ok) {
+        return res.status(200).json({ ok: true, url: up.rawUrl, storage: 'github' });
+      }
     }
 
     // Fallback when Blob token isn't linked yet (local testing / small compressed WebP)
