@@ -1,22 +1,22 @@
 {
- "updated": "21/12/2026, 12:08:22 pm",
+ "updated": "21/12/2026, 12:25:36 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,814",
-   "raw": 108814,
+   "v": "₹1,08,751",
+   "raw": 108751,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,673",
-   "raw": 99673,
+   "v": "₹99,616",
+   "raw": 99616,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,777",
-   "raw": 127777,
+   "v": "₹1,27,761",
+   "raw": 127761,
    "cat": "bullion"
   },
   {
@@ -41,22 +41,22 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,55,853",
+   "v": "₹42,41,769",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,277.01",
+   "v": "83,220.75",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,582.65",
+   "v": "25,559",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.84",
+   "v": "$80.74",
    "cat": "market"
   }
  ],
@@ -111,10 +111,10 @@
   }
  ],
  "cricket": [
-  "[Live] Karnataka v Keralam 205/6 *",
+  "[Live] Karnataka v Keralam 221/10 *",
   "[Live] Puducherry v Bengal 131/3 *",
   "[Live] Uttar Pradesh v Odisha 191/4 *",
-  "[Live] Madhya Pradesh 50 * v Bihar",
+  "[Live] Madhya Pradesh 253/5 * v Bihar",
   "[Live] Gujarat 102/8 * v Haryana"
  ]
 }
