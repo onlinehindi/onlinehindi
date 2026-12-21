@@ -48,7 +48,7 @@ const foot = [['about', 'हमारे बारे में (About)'], ['edi
 <link rel="alternate" type="application/rss+xml" title="OnlineHindi RSS" href="/rss.xml">
 <meta property="og:site_name" content="OnlineHindi"><meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content={ogType}><meta property="og:locale" content="hi_IN"><meta property="og:url" content={url}><meta property="og:image" content={ogImg}>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={full}><meta name="twitter:description" content={desc}><meta name="twitter:image" content={ogImg}>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-devanagari.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-devanagari.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-devanagari-bold.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-latin.woff2" crossorigin>
 {jsonld.map(o => <script is:inline type="application/ld+json" set:html={J(o)}></script>)}
 {gaOk && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}');addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA}';document.head.appendChild(s)},400)});`}></script>}
 {gcOk && <script is:inline data-goatcounter={`https://${GC}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>}

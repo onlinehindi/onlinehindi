@@ -27,14 +27,14 @@ const leadAuthor = lead ? authorForArticle(lead) : null;
 const rest = allItems.filter(n => n.slug !== lead?.slug);
 const topSide = rest.slice(0, 5);
 const feedItems = rest.slice(5, 11);
-const duniyaItems = rest.filter(n => n.cat === 'Duniya').slice(0, 4);
+const duniyaItems = rest.filter(n => n.cat === 'Duniya').slice(0, 3);
 const photoItems = allItems.filter(hasRealPhoto);
 const storyByCat = [...new Map(photoItems.map(n => [n.cat, n])).values()];
 const storyItems = (storyByCat.length >= 5 ? storyByCat : photoItems).slice(0, 7);
 const digestItems = allItems.slice(0, 10);
 const tabCats = CATS.filter(c => c.k !== 'Latest' && allItems.some(n => n.cat === c.k));
 const firstTab = tabCats[0];
-const firstTabList = firstTab ? allItems.filter(n => n.cat === firstTab.k).slice(0, 4) : [];
+const firstTabList = firstTab ? allItems.filter(n => n.cat === firstTab.k).slice(0, 3) : [];
 
 const rashiList = Array.isArray(rf?.items) ? rf.items : [];
 const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz[0]?.opts) && rf.quiz[0].opts.length >= 2)
@@ -115,7 +115,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       <div class="sstrip">
         {storyItems.map(n => (
           <a class="scard" href={`/stories/${n.slug}/`} style={!n.img ? `background:linear-gradient(135deg,#0f172a,${col[n.cat] || '#d90429'})` : ''}>
-            {n.img && <img src={coverImg(n, 320, 520)} alt={n.title} width="320" height="520" loading="lazy" decoding="async" onerror="this.remove()">}
+            {n.img && <img src={coverImg(n, 400, 225)} srcset={imgSrcSet(n)} sizes="160px" alt={n.title} width="156" height="150" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">}
             <div class="ov"></div>
             <h4>{n.title}</h4>
           </a>
@@ -289,7 +289,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       if(k===firstKey){cs.hidden=false;cd.hidden=true;return}
       getIdx(function(all){
         cs.hidden=true;cd.hidden=false;cd.textContent='';
-        all.filter(function(n){return n.k===k}).slice(0,4).forEach(function(n){cd.appendChild(mkCard(n,cc))});
+        all.filter(function(n){return n.k===k}).slice(0,3).forEach(function(n){cd.appendChild(mkCard(n,cc))});
       });
     });
   }

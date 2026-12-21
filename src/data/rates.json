@@ -1,22 +1,22 @@
 {
- "updated": "21/12/2026, 3:15:20 pm",
+ "updated": "21/12/2026, 4:13:09 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,676",
-   "raw": 108676,
+   "v": "₹1,08,521",
+   "raw": 108521,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,547",
-   "raw": 99547,
+   "v": "₹99,405",
+   "raw": 99405,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,263",
-   "raw": 127263,
+   "v": "₹1,27,583",
+   "raw": 127583,
    "cat": "bullion"
   },
   {
@@ -41,29 +41,29 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,02,551",
+   "v": "₹41,82,432",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "83,194.95",
+   "v": "83,277.82",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,544.55",
+   "v": "25,562.55",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.62",
+   "v": "$80.64",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 23,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 255,
@@ -71,15 +71,15 @@
   },
   {
    "city": "मुंबई",
-   "temp": 30,
+   "temp": 29,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 175,
+   "aqi": 176,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 22,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 245,
@@ -90,7 +90,7 @@
    "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 210,
+   "aqi": 208,
    "aqiText": "बेहद खराब"
   },
   {
@@ -98,23 +98,23 @@
    "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 105,
+   "aqi": 107,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 26,
+   "temp": 25,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 86,
+   "aqi": 85,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Karnataka 127/2 * v Keralam 221/10",
-  "[Live] Puducherry 28/1 * v Bengal 285/8",
-  "[Live] Uttar Pradesh 56 * v Odisha 344/10",
-  "[Live] Madhya Pradesh 338/8 v Bihar 36/2 *",
+  "[Live] Karnataka 204/4 * v Keralam 221/10",
+  "[Live] Puducherry 156/2 * v Bengal 285/8",
+  "[Live] Uttar Pradesh 207/4 * v Odisha 344/10",
+  "[Live] Madhya Pradesh 338/8 v Bihar 195/6 *",
   "[Live] Gujarat 174/10 v Haryana 175/3 *"
  ]
 }

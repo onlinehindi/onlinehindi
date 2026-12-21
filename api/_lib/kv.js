@@ -6,6 +6,15 @@ import { isGitHubConfigured, readRepoJson, writeRepoJson } from './github.js';
 
 const FALLBACK_FILE = path.join(os.tmpdir(), 'onlinehindi-kv-fallback.json');
 const GH_STATE_PATH = 'data/admin-state.json';
+let ghCache = { data: null, ts: 0 };
+
+async function readGhState() {
+  if (ghCache.data && Date.now() - ghCache.ts < 30000) return ghCache.data;
+  const { data } = await readRepoJson(GH_STATE_PATH, {});
+  const obj = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  ghCache = { data: obj, ts: Date.now() };
+  return obj;
+}
 
 function getKvCreds() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
@@ -66,8 +75,8 @@ export async function kvGet(key) {
   }
   if (isGitHubConfigured()) {
     try {
-      const { data } = await readRepoJson(GH_STATE_PATH, {});
-      if (data && typeof data === 'object' && key in data) return data[key];
+      const data = await readGhState();
+      if (key in data) return data[key];
     } catch {}
   }
   const db = readLocal();
@@ -84,11 +93,11 @@ export async function kvSet(key, val, exSeconds = 0) {
   }
   if (isGitHubConfigured() && exSeconds === 0) {
     try {
-      const { data } = await readRepoJson(GH_STATE_PATH, {});
-      const state = data && typeof data === 'object' && !Array.isArray(data) ? { ...data } : {};
-      state[key] = val;
+      ghCache.ts = 0;
+      const data = await readGhState();
+      const state = { ...data, [key]: val };
       const saved = await writeRepoJson(GH_STATE_PATH, state, `admin: save ${key}`);
-      if (saved.ok) return true;
+      if (saved.ok) { ghCache = { data: state, ts: Date.now() }; return true; }
     } catch {}
   }
   const db = readLocal();
