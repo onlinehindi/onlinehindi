@@ -17,12 +17,11 @@ const clab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + c.h]));
 ) : (
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(156px,1fr))">
     {stories.map(n => (
-      <a class="card" href={`/stories/${n.slug}/`} style="aspect-ratio:9/15;position:relative;color:#fff;background:#111827">
-        <img src={coverImg(n, 450, 750)} alt={n.title} loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.75" onerror={`this.onerror=null;this.src='${catCover(n.cat)}'`}>
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.88) 100%)"></div>
+      <a class="card" href={`/stories/${n.slug}/`} style="aspect-ratio:9/15;position:relative;color:#fff;background:#0b0f17;display:flex;flex-direction:column;border:2px solid var(--ac)">
+        <img src={coverImg(n, 450, 750)} alt={n.title} loading="lazy" style="width:100%;height:58%;flex:none;object-fit:cover;object-position:50% 20%" onerror={`this.onerror=null;this.src='${catCover(n.cat)}'`}>
         <span class="chip" style="z-index:2">{clab[n.cat] || ''}</span>
-        <div style="position:relative;z-index:2;margin-top:auto;padding:16px">
-          <h2 style="font-size:16.5px;line-height:1.4;margin:0 0 8px;color:#fff">{n.title}</h2>
+        <div style="position:relative;z-index:2;height:42%;padding:12px;background:linear-gradient(180deg,#181f2e,#0b0f17);display:flex;flex-direction:column;justify-content:space-between">
+          <h2 style="font-size:14.5px;line-height:1.38;margin:0;color:#fff;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">{n.title}</h2>
           <small style="color:#fca5a5;font-weight:700">स्टोरी देखें →</small>
         </div>
       </a>

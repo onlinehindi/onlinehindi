@@ -50,7 +50,8 @@ const old = readJson(file, []).map(n => {
 const isGoodRemoteImg = u => {
   const s = String(u || '').trim();
   if (!/^https?:\/\//i.test(s) || BAD_IMG.test(s)) return false;
-  if (/news\.google\.com|googleusercontent\.com\/.*=s(?:16|24|32|48|64)\b|gstatic\.com/i.test(s)) return false;
+  // Skip tiny Google icons and competitor baked-text/logo graphic cards (Amar Ujala, Bhaskar, Jagran)
+  if (/news\.google\.com|googleusercontent\.com\/.*=s(?:16|24|32|48|64)\b|gstatic\.com|amarujala\.com|bhaskarassets\.com|jagranimages\.com/i.test(s)) return false;
   return true;
 };
 
@@ -293,11 +294,11 @@ async function selfHostWebp(remoteUrl, slug) {
     if (sh) {
       const meta = await sh(buf).rotate().metadata();
       const isPortrait = (meta.width || 0) < (meta.height || 0) * 1.15;
-      // Compress under 100KB WebP; never crop portrait faces (blurred 16:9 frame), and use north-crop for landscape
+      // Compress under 115KB WebP at 1200x675 (Google Discover >=1200px); never crop portrait faces (blurred 16:9 frame)
       let outBuf = null;
       for (const q of [74, 62, 50]) {
-        outBuf = await make16x9Webp(sh, buf, 768, 432, q, isPortrait);
-        if (outBuf.length <= 95 * 1024) break;
+        outBuf = await make16x9Webp(sh, buf, 1200, 675, q, isPortrait);
+        if (outBuf.length <= 115 * 1024) break;
       }
       fs.writeFileSync(`public/img/${slug}.webp`, outBuf);
       // Responsive 400w WebP variant for fast mobile srcset delivery

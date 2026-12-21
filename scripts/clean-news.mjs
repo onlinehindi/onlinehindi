@@ -63,8 +63,8 @@ export function cleanNewsArray(raw) {
     const itemTime = new Date(item.date).getTime() || 0;
     const isDup = kept.some(k => {
       const kTime = new Date(k.date).getTime() || 0;
-      const within48h = Math.abs(itemTime - kTime) <= 48 * 3600 * 1000;
-      return Math.max(jaccard(item.title, k.title), titleSimilarity(item.title, k.title)) >= (within48h ? 0.72 : 0.78);
+      const within7d = Math.abs(itemTime - kTime) <= 7 * 24 * 3600 * 1000;
+      return Math.max(jaccard(item.title, k.title), titleSimilarity(item.title, k.title)) >= (within7d ? 0.55 : 0.62);
     });
     if (isDup) { dupesRemoved++; continue; }
 

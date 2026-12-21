@@ -2,7 +2,7 @@
 import { HAS_WA_CHANNEL, WA_CHANNEL_URL } from '../config/site.js';
 const { isManual = false, author = null } = Astro.props;
 const authorHref = author?.slug ? `/lekhak/${author.slug}/` : '/lekhak/';
-const authorName = author?.name || `OnlineHindi संपादकीय डेस्क ${isManual ? '(विशेष डेस्क)' : '(न्यूज़ डेस्क)'}`;
+const authorName = author?.nameHi || author?.name || `OnlineHindi संपादकीय डेस्क ${isManual ? '(विशेष डेस्क)' : '(न्यूज़ डेस्क)'}`;
 const authorRole = author?.role || 'वरिष्ठ संपादकीय टीम';
 ---
 <section class="trustbox" aria-label="सत्यापन और लेखक विवरण">

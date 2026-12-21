@@ -88,7 +88,7 @@ const jsonld = [
   <div class="meta">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
-      <a class="byline" href={`/lekhak/${author.slug}/`} style="font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px">✍️ {author.name}</a>
+      <a class="byline" href={`/lekhak/${author.slug}/`} style="font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px">✍️ {author.nameHi || author.name}</a>
       <a href={catPath(c)} style="background:var(--soft);padding:3px 10px;border-radius:99px;font-weight:700">{c.e} {c.h}</a>
       <span>📖 {n.readTime || 1} मिनट पढ़ें</span>
     </div>
@@ -151,6 +151,17 @@ const jsonld = [
   <div style="margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <strong style="font-size:14px">यह खबर दोस्तों के साथ शेयर करें:</strong>
     <Share title={n.title} path={newsPath(n)} />
+  </div>
+
+  <div class="rxbox" id="rxBox" data-slug={n.slug} aria-label="पाठक प्रतिक्रिया">
+    <strong style="font-size:14.5px">इस खबर पर आपकी प्रतिक्रिया क्या है?</strong>
+    <div class="rxrow">
+      <button type="button" class="rxbtn" data-rx="useful">👍 उपयोगी</button>
+      <button type="button" class="rxbtn" data-rx="imp">🔥 महत्वपूर्ण</button>
+      <button type="button" class="rxbtn" data-rx="think">🤔 सोचनीय</button>
+      <button type="button" class="rxbtn" data-rx="like">❤️ पसंद आया</button>
+    </div>
+    <small id="rxMsg" style="display:block;margin-top:8px;color:var(--mut);font-weight:600" hidden></small>
   </div>
 
   <TrustBox isManual={!!n.isManual} author={author} />
@@ -286,6 +297,20 @@ const jsonld = [
       }
       runRewrite(x.dataset.title,rawTxt);
     }).catch(function(){runRewrite(x.dataset.title,rawTxt)});
+  }
+  var rxb=document.getElementById('rxBox'),rxm=document.getElementById('rxMsg');
+  if(rxb){
+    var rxKey='oh_rx_'+(rxb.dataset.slug||'');
+    var paintRx=function(val){
+      rxb.querySelectorAll('.rxbtn').forEach(function(btn){btn.classList.toggle('on',btn.dataset.rx===val)});
+      if(rxm&&val){rxm.textContent='✅ आपकी प्रतिक्रिया दर्ज हो गई है। धन्यवाद!';rxm.hidden=false}
+    };
+    try{var savedRx=localStorage.getItem(rxKey);if(savedRx)paintRx(savedRx)}catch(e){}
+    rxb.addEventListener('click',function(e){
+      var b=e.target.closest('.rxbtn');if(!b)return;
+      try{localStorage.setItem(rxKey,b.dataset.rx)}catch(e){}
+      paintRx(b.dataset.rx);
+    });
   }
 })();
 </script>
