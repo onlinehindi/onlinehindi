@@ -86,3 +86,5 @@ export function authorForArticle(n) {
   const resolved = getAuthorById(resolveAuthorIdForCategory(n.cat)) || DEFAULT_AUTHOR;
   return resolved?.real ? resolved : DESK_AUTHOR;
 }
+
+export const authorHref = a => (a?.slug ? `/lekhak/${a.slug}/` : '/lekhak/');

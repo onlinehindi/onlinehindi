@@ -7,7 +7,7 @@ import Newsletter from '../components/Newsletter.astro';
 import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES, dedupeArticles, hasRealPhoto } from '../lib/news.js';
 import { CATS, fmtIST } from '../cats.js';
 import { HAS_WA_CHANNEL, WA_CHANNEL_URL } from '../config/site.js';
-import { authorForArticle } from '../data/authors.js';
+import { authorForArticle, authorHref } from '../data/authors.js';
 import rf from '../data/rashifal.json';
 
 const lab = Object.fromEntries(CATS.map(c => [c.k, c.h]));
@@ -82,7 +82,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
           {lead.summary && <p style="-webkit-line-clamp:3;font-size:14.5px">{lead.summary}</p>}
           <div class="ft">
             <span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">
-              {leadAuthor && <a href={`/lekhak/${leadAuthor.slug}/`} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {leadAuthor.nameHi || leadAuthor.name}</a>}
+              {leadAuthor && <a href={authorHref(leadAuthor)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {leadAuthor.nameHi || leadAuthor.name}</a>}
               <time datetime={lead.date} data-rel="1">{fmtIST(lead.date)}</time>
             </span>
             <Share title={lead.title} path={newsPath(lead)} nativeShare={true} />

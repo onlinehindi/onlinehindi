@@ -2,7 +2,7 @@
 import { CATS, fmtIST } from '../cats.js';
 import { newsPath, coverImg, imgSrcSet, CARD_IMG_SIZES, hasRealPhoto } from '../lib/news.js';
 import { categoryHeadlineVariant } from '../lib/seo.js';
-import { authorForArticle } from '../data/authors.js';
+import { authorForArticle, authorHref } from '../data/authors.js';
 import Ad from './Ad.astro';
 
 const { items, showAds = true, hiddenAfter = 999, displayCatKey = '' } = Astro.props;
@@ -27,7 +27,7 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
         <h2><a class="cl" href={newsPath(n)}>{cardTitle}</a></h2>
         {n.summary && <p>{n.summary}</p>}
         <div class="ft">
-          <a href={`/lekhak/${author.slug}/`} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {author.nameHi || author.name}</a>
+          <a href={authorHref(author)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {author.nameHi || author.name}</a>
           <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time>
         </div>
       </div>

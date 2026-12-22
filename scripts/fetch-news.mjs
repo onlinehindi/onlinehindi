@@ -358,6 +358,8 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
         if (remoteUrl) { imageSource = 'Unsplash'; imageLicense = 'Unsplash License'; }
       } catch {}
     }
+    const ARCHIVE_NOISE = /(?:19[0-8]\d|18\d\d|johnson|kennedy|nixon|reagan|swearing[_ -]?in|oath[_ -]?of[_ -]?office|assassination|signature|coat[_ -]?of[_ -]?arms|emblem|flag[_ -]?of|map[_ -]?of)/i;
+    const qWords = q.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
     if (!remoteUrl) {
       for (const lang of ['en', 'hi']) {
         try {
@@ -367,6 +369,9 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
           let fallbackSrc = '';
           for (const p of pages) {
             const src = p?.thumbnail?.source || '';
+            const pTitle = String(p?.title || '');
+            if (ARCHIVE_NOISE.test(src) || ARCHIVE_NOISE.test(pTitle)) continue;
+            if (lang === 'en' && qWords.length && !qWords.some(w => pTitle.toLowerCase().includes(w) || src.toLowerCase().includes(w))) continue;
             const w = p?.thumbnail?.width || 0;
             const h = p?.thumbnail?.height || 1;
             const ratio = w / h;
@@ -387,10 +392,12 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
         let fallbackWm = '';
         for (const p of Object.values(j?.query?.pages || {})) {
           const ii = p?.imageinfo?.[0];
-          if (ii && /^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(ii.url || '')) {
+          const uStr = ii?.url || '';
+          if (ARCHIVE_NOISE.test(uStr) || ARCHIVE_NOISE.test(String(p?.title || ''))) continue;
+          if (ii && /^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(uStr)) {
             const ratio = (ii.width || 0) / (ii.height || 1);
-            if (ratio >= 1.15) { remoteUrl = ii.thumburl || ii.url; break; }
-            if (!fallbackWm && ratio >= 0.75) fallbackWm = ii.thumburl || ii.url;
+            if (ratio >= 1.15) { remoteUrl = ii.thumburl || uStr; break; }
+            if (!fallbackWm && ratio >= 0.75) fallbackWm = ii.thumburl || uStr;
           }
         }
         if (!remoteUrl && fallbackWm) remoteUrl = fallbackWm;
