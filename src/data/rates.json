@@ -1,22 +1,22 @@
 {
- "updated": "22/12/2026, 5:35:55 pm",
+ "updated": "22/12/2026, 5:58:54 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,759",
-   "raw": 106759,
+   "v": "₹1,06,764",
+   "raw": 106764,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,791",
-   "raw": 97791,
+   "v": "₹97,796",
+   "raw": 97796,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,22,037",
-   "raw": 122037,
+   "v": "₹1,22,167",
+   "raw": 122167,
    "cat": "bullion"
   },
   {
@@ -41,12 +41,12 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,87,742",
+   "v": "₹41,99,453",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,756.25",
+   "v": "82,831.56",
    "cat": "market"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$82.76",
+   "v": "$82.87",
    "cat": "market"
   }
  ],
@@ -71,7 +71,7 @@
   },
   {
    "city": "मुंबई",
-   "temp": 28,
+   "temp": 27,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 158,
@@ -111,8 +111,8 @@
   }
  ],
  "cricket": [
-  "[Live] South Africa Women v India Women 8 *",
-  "[Live] Bengaluru Strikers v Majhi Mumbai 21 *",
+  "[Live] South Africa Women v India Women 30/1 *",
+  "[Live] Bengaluru Strikers v Majhi Mumbai 49/2 *",
   "[Result] India v Sri Lanka",
   "[Result] Delhi Superheros v Tiigers Of Kolkata",
   "[Live] Sydney Sixers 203/8 * v Melbourne Renegades 228/9"
