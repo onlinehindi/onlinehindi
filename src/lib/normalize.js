@@ -113,10 +113,14 @@ export function normalize(raw) {
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
       date: new Date(safeTs).toISOString(),
-      img, ai: !!r.ai, aiImg: !!r.aiImg, is_breaking: !!r.is_breaking,
+      published_at: new Date(safeTs).toISOString(),
+      img, ai: !!r.ai, aiImg: !!r.aiImg || r.image_type === 'ai',
+      image_type: (r.image_type === 'ai' || r.aiImg) ? 'ai' : 'real',
+      is_breaking: !!r.is_breaking,
       imageCredit: clean(r.imageCredit || ''),
       imageSource: clean(r.imageSource || ''),
       imageLicense: clean(r.imageLicense || ''),
+      source: clean(r.source || ''),
       author_id: String(r.author_id || r.authorId || '').trim(),
       isManual: !!r.isManual, manualCat: r.manualCat || ''
     });

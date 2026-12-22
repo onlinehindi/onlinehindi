@@ -4,10 +4,13 @@ import Cards from '../../components/Cards.astro';
 import { AUTHORS, authorForArticle } from '../../data/authors.js';
 import { items } from '../../lib/news.js';
 import { canonicalUrl } from '../../lib/seo.js';
+import { CATS } from '../../cats.js';
 
 export const getStaticPaths = () => AUTHORS.map(a => ({ params: { slug: a.slug }, props: { author: a } }));
 
 const { author } = Astro.props;
+const catName = Object.fromEntries(CATS.map(c => [c.k, c.h]));
+const canonicalCats = (author.categories || []).map(k => catName[k]).filter(Boolean);
 const site = Astro.site;
 const pageUrl = canonicalUrl(`/lekhak/${author.slug}/`, site);
 const imgUrl = canonicalUrl(author.image, site);
@@ -47,7 +50,7 @@ const jsonld = [
       <h1 style="margin:0 0 4px;font-size:25px">{author.name}</h1>
       <p style="margin:0 0 8px;color:var(--ac);font-weight:700;font-size:15px">{author.role}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        {author.expertise.map(ex => <span class="tag" style="margin:0">{ex}</span>)}
+        {(canonicalCats.length > 0 ? canonicalCats : author.expertise).map(ex => <span class="tag" style="margin:0">{ex}</span>)}
       </div>
     </div>
   </div>
@@ -59,6 +62,6 @@ const jsonld = [
   </div>
 </section>
 
-<div class="sh"><h2>📰 {author.name} द्वारा हाल के लेख</h2><span class="sm">कुल {written.length} लेख</span></div>
+<div class="sh"><h2>📰 {author.name} द्वारा हाल के लेख</h2><span class="sm">{written.length > 0 ? `कुल ${written.length} लेख` : 'अभी कोई लेख प्रकाशित नहीं हुआ'}</span></div>
 {written.length > 0 ? <Cards items={written} showAds={false} /> : <p class="empty">इस लेखक के नए लेख जल्द प्रकाशित होंगे।</p>}
 </Base>

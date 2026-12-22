@@ -509,8 +509,9 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
       id: uKey, slug: uKey, urlKey: uKey, sourceUrl: a.url, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
-      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, ai: true, img, aiImg,
-      imageCredit, imageSource, imageLicense, is_breaking: !!r.isBreaking
+      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true, img, aiImg,
+      image_type: aiImg ? 'ai' : 'real',
+      imageCredit: aiImg ? 'AI Image' : imageCredit, imageSource, imageLicense, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);
   }

@@ -27,14 +27,17 @@ const leadAuthor = lead ? authorForArticle(lead) : null;
 const rest = allItems.filter(n => n.slug !== lead?.slug);
 const topSide = rest.slice(0, 5);
 const feedItems = rest.slice(5, 11);
-const duniyaItems = rest.filter(n => n.cat === 'Duniya').slice(0, 3);
+const shownHeroSlugs = new Set([lead?.slug, ...topSide.map(n => n.slug)].filter(Boolean));
+const shownTopSlugs = new Set([...shownHeroSlugs, ...feedItems.map(n => n.slug)]);
+const duniyaItems = rest.filter(n => n.cat === 'Duniya' && !shownTopSlugs.has(n.slug)).slice(0, 3);
 const photoItems = allItems.filter(hasRealPhoto);
 const storyByCat = [...new Map(photoItems.map(n => [n.cat, n])).values()];
 const storyItems = (storyByCat.length >= 5 ? storyByCat : photoItems).slice(0, 7);
 const digestItems = allItems.slice(0, 10);
-const tabCats = CATS.filter(c => c.k !== 'Latest' && allItems.some(n => n.cat === c.k));
+const tabCats = CATS.filter(c => c.k !== 'Latest' && allItems.some(n => n.cat === c.k && !shownHeroSlugs.has(n.slug)));
 const firstTab = tabCats[0];
-const firstTabList = firstTab ? allItems.filter(n => n.cat === firstTab.k).slice(0, 3) : [];
+const firstTabList = firstTab ? allItems.filter(n => n.cat === firstTab.k && !shownHeroSlugs.has(n.slug)).slice(0, 3) : [];
+const skipHeroUrls = [...shownHeroSlugs].map(s => `/news/${s}/`);
 
 const rashiList = Array.isArray(rf?.items) ? rf.items : [];
 const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz[0]?.opts) && rf.quiz[0].opts.length >= 2)
@@ -72,7 +75,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
         <div class="im">
           <img src={coverImg(lead, 800, 450)} srcset={imgSrcSet(lead)} sizes={HERO_IMG_SIZES} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">
           <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
-          {lead.aiImg ? <span class="aibadge">AI image</span> : (hasRealPhoto(lead) && <span class="brand-wm">OnlineHindi</span>)}
+          {(lead.aiImg || lead.image_type === 'ai') ? <span class="aibadge">AI Image</span> : (hasRealPhoto(lead) && <span class="brand-wm">{lead.imageCredit || 'OnlineHindi'}</span>)}
         </div>
         <div class="bd">
           <h2 style="font-size:21px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
@@ -170,7 +173,8 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
             <select id="qr" aria-label="अपनी राशि चुनें">
               {rashiList.map((x, idx) => <option value={idx}>{x.rashi}</option>)}
             </select>
-            <p id="qrt" style="font-size:13.5px;color:var(--mut);margin:10px 0 6px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{rashiList[0].text}</p>
+            <strong id="qrh" style="display:block;font-size:14.5px;margin:10px 0 4px">{rashiList[0].rashi} — आज का राशिफल</strong>
+            <p id="qrt" style="font-size:13.5px;color:var(--mut);margin:0 0 6px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{rashiList[0].text}</p>
             <small id="qrm" style="color:var(--mut)">शुभ रंग: {rashiList[0].color} · शुभ अंक: {rashiList[0].number}</small>
           </>
         ) : (
@@ -229,7 +233,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
   </div>
 )}
 
-<script is:inline define:vars={{ rlist: rashiList }}>
+<script is:inline define:vars={{ rlist: rashiList, skipUrls: skipHeroUrls }}>
 (function(){
   var cache=null;
   function getIdx(cb){
@@ -245,7 +249,8 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       img.onerror=function(){this.onerror=null;this.src='/images/fallback/default.svg'};
       var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
       im.appendChild(img);im.appendChild(ch);
-      if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI image';im.appendChild(ab)}
+      if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI Image';im.appendChild(ab)}
+      else{var wm=document.createElement('span');wm.className='brand-wm';wm.textContent=n.ic||'OnlineHindi';im.appendChild(wm)}
       art.appendChild(im);
     }else{
       var imf=document.createElement('div');imf.className='im';
@@ -289,7 +294,8 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       if(k===firstKey){cs.hidden=false;cd.hidden=true;return}
       getIdx(function(all){
         cs.hidden=true;cd.hidden=false;cd.textContent='';
-        all.filter(function(n){return n.k===k}).slice(0,3).forEach(function(n){cd.appendChild(mkCard(n,cc))});
+        var skip=new Set(Array.isArray(skipUrls)?skipUrls:[]);
+        all.filter(function(n){return n.k===k&&!skip.has(n.u)}).slice(0,3).forEach(function(n){cd.appendChild(mkCard(n,cc))});
       });
     });
   }
@@ -311,9 +317,9 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
     });
   }
 
-  var qs=document.getElementById('qr'),qt=document.getElementById('qrt'),qm=document.getElementById('qrm');
+  var qs=document.getElementById('qr'),qh=document.getElementById('qrh'),qt=document.getElementById('qrt'),qm=document.getElementById('qrm');
   if(qs&&qt&&qm&&Array.isArray(rlist)){
-    qs.onchange=function(){var x=rlist[qs.value];if(!x)return;qt.textContent=x.text;qm.textContent='शुभ रंग: '+x.color+' · शुभ अंक: '+x.number};
+    qs.onchange=function(){var x=rlist[qs.value];if(!x)return;if(qh)qh.textContent=x.rashi+' — आज का राशिफल';qt.textContent=x.text;qm.textContent='शुभ रंग: '+x.color+' · शुभ अंक: '+x.number};
   }
 
   var fb=document.getElementById('fbtn'),fm=document.getElementById('fmodal'),fc=document.getElementById('fclose');

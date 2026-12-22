@@ -1,22 +1,22 @@
 {
- "updated": "22/12/2026, 12:37:25 pm",
+ "updated": "22/12/2026, 2:24:12 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,847",
-   "raw": 106847,
+   "v": "₹1,06,916",
+   "raw": 106916,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,872",
-   "raw": 97872,
+   "v": "₹97,936",
+   "raw": 97936,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,320",
-   "raw": 123320,
+   "v": "₹1,22,822",
+   "raw": 122822,
    "cat": "bullion"
   },
   {
@@ -41,32 +41,32 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,34,912",
+   "v": "₹42,02,492",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,413.75",
+   "v": "82,594.25",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,277.2",
+   "v": "25,352.2",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.67",
+   "v": "$82.28",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 22,
+   "temp": 23,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 282,
+   "aqi": 283,
    "aqiText": "बेहद खराब"
   },
   {
@@ -74,7 +74,7 @@
    "temp": 31,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 161,
+   "aqi": 160,
    "aqiText": "खराब"
   },
   {
@@ -82,12 +82,12 @@
    "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 296,
+   "aqi": 297,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 20,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 215,
@@ -95,15 +95,15 @@
   },
   {
    "city": "जयपुर",
-   "temp": 24,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 150,
-   "aqiText": "मध्यम"
+   "temp": 25,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 151,
+   "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 27,
+   "temp": 28,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 93,
@@ -115,6 +115,6 @@
   "[Result] Bengaluru Strikers v Majhi Mumbai",
   "[Result] India v Sri Lanka",
   "[Result] Delhi Superheros v Tiigers Of Kolkata",
-  "[Result] Sydney Sixers v Melbourne Renegades"
+  "[Live] Sydney Sixers v Melbourne Renegades 125/1 *"
  ]
 }

@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { AUTHORS } from '../../data/authors.js';
+import { AUTHORS, authorForArticle } from '../../data/authors.js';
 import { items } from '../../lib/news.js';
-import { authorForArticle } from '../../data/authors.js';
+import { CATS } from '../../cats.js';
+const catName = Object.fromEntries(CATS.map(c => [c.k, c.h]));
 ---
 <Base title="हमारे लेखक और संपादकीय टीम" desc="OnlineHindi के संपादकों और लेखकों से मिलें — हमारी तथ्य-सत्यापित हिंदी पत्रकारिता टीम।">
 <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>हमारे लेखक</span></nav>
@@ -11,6 +12,7 @@ import { authorForArticle } from '../../data/authors.js';
 <div class="grid">
   {AUTHORS.map(a => {
     const count = items.filter(n => authorForArticle(n).slug === a.slug).length;
+    const catLabels = (a.categories || []).map(k => catName[k]).filter(Boolean);
     return (
       <article class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;gap:14px;align-items:center">
@@ -21,9 +23,14 @@ import { authorForArticle } from '../../data/authors.js';
           </div>
         </div>
         <p style="margin:0;font-size:14px;color:var(--mut);line-height:1.65;-webkit-line-clamp:unset">{a.bio}</p>
+        {catLabels.length > 0 && (
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            {catLabels.map(lbl => <span class="tag" style="margin:0;font-size:12px;padding:3px 9px">{lbl}</span>)}
+          </div>
+        )}
         <div class="ft" style="padding-top:10px;border-top:1px solid var(--br)">
-          <span>📰 {count} प्रकाशित लेख</span>
-          <span style="color:var(--ac);font-weight:700">प्रोफ़ाइल देखें →</span>
+          <span>📰 {count > 0 ? `${count} प्रकाशित लेख` : 'अभी कोई लेख प्रकाशित नहीं हुआ'}</span>
+          <a href={`/lekhak/${a.slug}/`} style="position:relative;z-index:2;color:var(--ac);font-weight:700">प्रोफ़ाइल देखें →</a>
         </div>
       </article>
     );

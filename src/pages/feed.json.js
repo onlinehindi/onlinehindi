@@ -20,7 +20,8 @@ export const GET = () => {
       d: n.date,
       r: n.readTime || 1,
       i: coverImg(n, 600, 340),
-      a: n.aiImg ? 1 : 0,
+      a: (n.aiImg || n.image_type === 'ai') ? 1 : 0,
+      ic: n.imageCredit || '',
       au: au.nameHi || au.name,
       aus: au.slug
     };

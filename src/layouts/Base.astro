@@ -51,7 +51,7 @@ const foot = [['about', 'हमारे बारे में (About)'], ['edi
 <link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-devanagari.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-devanagari-bold.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans-latin.woff2" crossorigin>
 {jsonld.map(o => <script is:inline type="application/ld+json" set:html={J(o)}></script>)}
 {(gaOk || (ads.enabled && ads.client)) && (
-  <script is:inline set:html={`window.__ohLoadConsent=function(){${gaOk ? `if(!window.__ohGa){window.__ohGa=1;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA}';document.head.appendChild(s);}` : ''}${ads.enabled && ads.client ? `if(!window.__ohAds){window.__ohAds=1;var a=document.createElement('script');a.async=true;a.crossOrigin='anonymous';a.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.client}';document.head.appendChild(a);}` : ''}};try{if(localStorage.oh_consent==='1')window.__ohLoadConsent()}catch(e){}`}></script>
+  <script is:inline set:html={`(function(){function ld(){${gaOk ? `if(!window.__ohGa){window.__ohGa=1;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA}';document.head.appendChild(s);}` : ''}${ads.enabled && ads.client ? `if(!window.__ohAds){window.__ohAds=1;var a=document.createElement('script');a.async=true;a.crossOrigin='anonymous';a.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.client}';document.head.appendChild(a);}` : ''}}if('requestIdleCallback'in window)requestIdleCallback(ld,{timeout:2500});else setTimeout(ld,1500);})();`}></script>
 )}
 {gcOk && <script is:inline data-goatcounter={`https://${GC}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>}
 <style is:global>
@@ -336,16 +336,6 @@ footer a{color:#f8fafc;font-weight:600;padding:4px 0}footer a:hover{color:#fca5a
 <p>खबरें AI की मदद से सरल, स्पष्ट हिंदी में तैयार की जाती हैं।</p>
 <p>© {year} OnlineHindi. सर्वाधिकार सुरक्षित।</p>
 </footer>
-<div id="ckBanner" hidden role="region" aria-label="कुकी सहमति" style="position:fixed;bottom:70px;left:12px;right:12px;max-width:520px;margin:0 auto;z-index:85;background:var(--card);color:var(--fg);border:1px solid var(--br);border-left:4px solid var(--ac);border-radius:12px;padding:10px 14px;box-shadow:0 10px 28px rgba(0,0,0,.22);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12.5px">
-  <span>हम अनुभव सुधारने हेतु कुकीज़ उपयोग करते हैं। <a href="/privacy-policy/" style="color:var(--ac);font-weight:700;text-decoration:underline">नीति पढ़ें</a></span>
-  <span style="display:flex;gap:6px">
-    <button type="button" id="ckNo" style="min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-weight:700;cursor:pointer">अस्वीकार</button>
-    <button type="button" id="ckOk" style="min-height:34px;padding:4px 12px;border-radius:8px;border:0;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer">स्वीकार करें</button>
-  </span>
-</div>
-<script is:inline>
-(function(){try{var b=document.getElementById('ckBanner');if(!b)return;if(!localStorage.oh_consent){b.hidden=false}document.getElementById('ckOk').onclick=function(){localStorage.oh_consent='1';b.hidden=true;if(window.__ohLoadConsent)window.__ohLoadConsent()};document.getElementById('ckNo').onclick=function(){localStorage.oh_consent='0';b.hidden=true}}catch(e){}})();
-</script>
 <nav id="mNav" class="mnav" aria-label="मोबाइल मुख्य नेविगेशन">
   <a href="/" data-mtab="home" class={isHome ? 'on' : ''} aria-current={isHome ? 'page' : undefined}>
     <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
