@@ -6,6 +6,9 @@ const STOP = new Set(['का','की','के','को','में','से','
 const norm = s => String(s || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 const clean = s => String(s || '')
   .replace(/[\u0A00-\u0DFF\u0E00-\u0EFF\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u0400-\u04FF]/g, '')
+  .replace(/https?:\/\/\S+|www\.\S+/gi, '')
+  .replace(/\b[\w.+-]+@[\w-]+\.[\w.-]+\b/g, '')
+  .replace(/(?:\+91[\s-]?)?[6-9]\d{9}\b/g, '')
   .replace(/\s*(?:पूरी\s*)?खबर\s*स्रोत\s*पर\s*पढ\S*/g, '')
   .replace(/(?:जानकारी\s*सामने\s*आई\s*है|बड़ी\s*खबर\s*सामने\s*आ\s*रही\s*है)[।.]?/g, '')
   .replace(/[ \t]+\n/g, '\n')
@@ -111,6 +114,9 @@ export function normalize(raw) {
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
       date: new Date(safeTs).toISOString(),
       img, ai: !!r.ai, aiImg: !!r.aiImg, is_breaking: !!r.is_breaking,
+      imageCredit: clean(r.imageCredit || ''),
+      imageSource: clean(r.imageSource || ''),
+      imageLicense: clean(r.imageLicense || ''),
       author_id: String(r.author_id || r.authorId || '').trim(),
       isManual: !!r.isManual, manualCat: r.manualCat || ''
     });

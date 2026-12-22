@@ -42,8 +42,22 @@ export const AUTHORS = loadAuthorsJson().map(a => ({
   expertise: Array.isArray(a.expertise) ? a.expertise : [],
   email: a.email || 'contact@onlinehindi.in',
   social: a.social || { x: '', contact: '/contact/' },
+  real: a.real === true,
   isDefault: Boolean(a.isDefault),
 }));
+
+export const DESK_AUTHOR = {
+  id: 'onlinehindi-desk',
+  slug: '',
+  name: 'OnlineHindi डेस्क',
+  nameHi: 'OnlineHindi डेस्क',
+  role: 'संपादकीय डेस्क',
+  bio: 'OnlineHindi संपादकीय डेस्क।',
+  avatar: '/authors/praveen.svg',
+  image: '/authors/praveen.svg',
+  real: false,
+  isDefault: true,
+};
 
 export const DEFAULT_AUTHOR = AUTHORS.find(a => a.isDefault) || AUTHORS[0];
 
@@ -66,8 +80,9 @@ export function resolveAuthorIdForCategory(catKey = '') {
 }
 
 export function authorForArticle(n) {
-  if (!n) return DEFAULT_AUTHOR;
+  if (!n) return DEFAULT_AUTHOR?.real ? DEFAULT_AUTHOR : DESK_AUTHOR;
   const byId = getAuthorById(n.author_id || n.authorId || n.authorSlug);
-  if (byId) return byId;
-  return getAuthorById(resolveAuthorIdForCategory(n.cat)) || DEFAULT_AUTHOR;
+  if (byId) return byId.real ? byId : DESK_AUTHOR;
+  const resolved = getAuthorById(resolveAuthorIdForCategory(n.cat)) || DEFAULT_AUTHOR;
+  return resolved?.real ? resolved : DESK_AUTHOR;
 }

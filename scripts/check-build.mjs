@@ -11,6 +11,7 @@ const rd = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null
 // 1. SEO, feeds, PWA manifest & service worker checks
 const sm = rd('dist/sitemap.xml'); if (!sm || !sm.includes('<urlset')) fail('dist/sitemap.xml missing/invalid');
 const nsm = rd('dist/news-sitemap.xml'); if (!nsm || !nsm.includes('<urlset')) fail('dist/news-sitemap.xml missing/invalid');
+const snm = rd('dist/sitemap-news.xml'); if (!snm || !snm.includes('<urlset')) fail('dist/sitemap-news.xml missing/invalid');
 const sj = rd('dist/search.json'); if (!sj || !sj.startsWith('[')) fail('dist/search.json missing/invalid');
 if (zlib.gzipSync(sj).length >= 60 * 1024) fail('dist/search.json gzip >= 60KB');
 const fj = rd('dist/feed.json'); if (!fj || !fj.startsWith('[')) fail('dist/feed.json missing/invalid');
@@ -22,7 +23,7 @@ const requiredFiles = [
   'manifest.webmanifest', 'sw.js', 'ads.txt', 'rates/index.html', 'archive/index.html',
   'rashifal/index.html', 'quiz/index.html', 'quiz/daily/index.html', 'stories/index.html',
   'saved/index.html', 'contact/index.html', 'about/index.html', 'editorial-policy/index.html',
-  'privacy-policy/index.html', 'privacy/index.html', 'disclaimer/index.html', 'dmca/index.html', 'terms/index.html',
+  'privacy-policy/index.html', 'privacy/index.html', 'disclaimer/index.html', 'dmca/index.html', 'terms/index.html', 'correction-policy/index.html',
   'lekhak/index.html', 'lekhak/praveen/index.html', 'lekhak/pooja-kumari/index.html',
   'lekhak/rahul-kumar/index.html', 'lekhak/deepesh-satti/index.html', 'search/index.html',
   'fonts/noto-sans-devanagari.woff2', 'fonts/noto-sans-latin.woff2',

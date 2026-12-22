@@ -22,6 +22,15 @@ const g24 = items.find(i => i.n.includes('24K'))?.raw || 0;
       </div>
     ))}
   </div>
+  <style>
+    #ratesGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(min-width:960px){#ratesGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+    @media(max-width:480px){
+      #ratesGrid .card{padding:11px 12px!important}
+      #ratesGrid .card span{font-size:12.5px!important;line-height:1.35}
+      #ratesGrid .card strong{font-size:17px!important;margin-top:4px!important;word-break:break-word}
+    }
+  </style>
 )}
 
 {g24 > 0 && (

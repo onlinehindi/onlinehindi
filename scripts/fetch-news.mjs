@@ -16,8 +16,9 @@ const MAX_AI_CALLS = 32; // Hard per-run cap so free-tier quotas are never excee
 const DEADLINE = Date.now() + 16 * 60 * 1000;
 let aiCalls = 0;
 let geminiBlocked = false;
+let geminiConsecFails = 0;
 
-const MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
+const MODELS = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-flash-latest'];
 const file = 'src/data/news.json';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
@@ -147,13 +148,13 @@ async function callAiJson(prompt, validator) {
   if (aiCalls >= MAX_AI_CALLS) return null;
   aiCalls++;
 
-  if (AI && !geminiBlocked) {
+  if (AI && !geminiBlocked && geminiConsecFails < 3) {
     for (const m of MODELS) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${AI}`, {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': AI },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
               generationConfig: { responseMimeType: 'application/json' }
@@ -164,17 +165,22 @@ async function callAiJson(prompt, validator) {
             const backoff = 3000 * Math.pow(2, attempt); // 3s, then 6s
             console.log('gemini', m, 'status', res.status, 'backoff', backoff);
             await sleep(backoff);
-            if (attempt === 1 && res.status === 429 && m === MODELS[MODELS.length - 1]) geminiBlocked = true;
+            if (attempt === 1 && res.status === 429 && m === MODELS[MODELS.length - 1]) {
+              geminiConsecFails++;
+              if (geminiConsecFails >= 3) geminiBlocked = true;
+            }
             continue;
           }
           if (!res.ok) { console.log('gemini', m, 'status', res.status); break; }
           const r = await res.json();
           const j = parseAiJson(r?.candidates?.[0]?.content?.parts?.[0]?.text);
-          if (validator(j)) return j;
+          if (validator(j)) { geminiConsecFails = 0; return j; }
           break;
         } catch (e) { console.log('gemini', m, 'err', e.message); }
       }
     }
+    geminiConsecFails++;
+    if (geminiConsecFails >= 3) geminiBlocked = true;
   }
 
   if (GROQ) {
@@ -224,6 +230,17 @@ ${list}`,
   return out;
 }
 
+const DANGLING_RE = /(?:^|[।.\n]\s*)(?:के डिजिटल प्लेटफॉर्म|जैसे प्रतिष्ठित समाचार माध्यम|अधिक जानकारी के लिए)/i;
+const HAS_ENTITY_RE = /(?:\d+|[\u0900-\u097F]{2,}\s+(?:ने|में|को|पर|से|के|की|सरकार|मंत्रालय|बैंक|कोर्ट|पुलिस|रेलवे|टीम|कंपनी))/;
+
+function passesQualityGate(j) {
+  if (!j || typeof j.title !== 'string' || typeof j.body !== 'string') return false;
+  if (words(j.body) < 70) return false;
+  if (DANGLING_RE.test(j.body) || DANGLING_RE.test(j.title)) return false;
+  if (!HAS_ENTITY_RE.test(`${j.title} ${j.body}`)) return false;
+  return true;
+}
+
 const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभवी हिंदी समाचार संपादक हो। नीचे श्रेणी, हेडलाइन और समाचार तथ्य दिए गए हैं।
 केवल JSON दो:
 {
@@ -262,7 +279,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 श्रेणी: ${c.h}
 हेडलाइन: ${a.title}
 तथ्य:
-${contextText}`, j => j && typeof j.title === 'string' && typeof j.body === 'string' && words(j.body) >= 120);
+${contextText}`, passesQualityGate);
 
 const BAD_IMG = /\.svg|flag|logo|icon|map|emblem|seal|locator|blank|coat_of_arms|signature|diagram|chart|graph|screenshot|ui_|arrow|cartoon|pony|clipart|vector|wallpaper|banner|avatar|promo|infographic|x-ray|xray/i;
 
@@ -294,11 +311,11 @@ async function selfHostWebp(remoteUrl, slug) {
     if (sh) {
       const meta = await sh(buf).rotate().metadata();
       const isPortrait = (meta.width || 0) < (meta.height || 0) * 1.15;
-      // Compress under 115KB WebP at 1200x675 (Google Discover >=1200px); never crop portrait faces (blurred 16:9 frame)
+      // Compress under 60KB WebP at 1200x675 (Google Discover >=1200px); never crop portrait faces (blurred 16:9 frame)
       let outBuf = null;
-      for (const q of [74, 62, 50]) {
+      for (const q of [70, 58, 46, 38]) {
         outBuf = await make16x9Webp(sh, buf, 1200, 675, q, isPortrait);
-        if (outBuf.length <= 115 * 1024) break;
+        if (outBuf.length <= 60 * 1024) break;
       }
       fs.writeFileSync(`public/img/${slug}.webp`, outBuf);
       // Responsive 400w WebP variant for fast mobile srcset delivery
@@ -318,6 +335,8 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
   const q = String(imgQuery || '').trim();
   let remoteUrl = '';
   let aiImg = false;
+  let imageSource = '';
+  let imageLicense = '';
 
   if (q) {
     // 1. Copyright-free stock & public-domain sources ONLY (Pexels / Unsplash / Wikipedia / Wikimedia Commons)
@@ -327,6 +346,7 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
           headers: { Authorization: PEXELS }, signal: AbortSignal.timeout(8000)
         })).json();
         remoteUrl = j?.photos?.[0]?.src?.large || '';
+        if (remoteUrl) { imageSource = 'Pexels'; imageLicense = 'Pexels Free License'; }
       } catch {}
     }
     if (!remoteUrl && UNSPLASH) {
@@ -335,6 +355,7 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
           headers: { Authorization: `Client-ID ${UNSPLASH}` }, signal: AbortSignal.timeout(8000)
         })).json();
         remoteUrl = j?.results?.[0]?.urls?.regular || '';
+        if (remoteUrl) { imageSource = 'Unsplash'; imageLicense = 'Unsplash License'; }
       } catch {}
     }
     if (!remoteUrl) {
@@ -355,7 +376,7 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
             }
           }
           if (!remoteUrl && fallbackSrc) remoteUrl = fallbackSrc;
-          if (remoteUrl) break;
+          if (remoteUrl) { imageSource = 'Wikipedia'; imageLicense = 'CC / Public Domain'; break; }
         } catch {}
       }
     }
@@ -373,21 +394,32 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
           }
         }
         if (!remoteUrl && fallbackWm) remoteUrl = fallbackWm;
+        if (remoteUrl) { imageSource = 'Wikimedia Commons'; imageLicense = 'CC / Public Domain'; }
       } catch {}
     }
-    // 2. Pollinations AI fallback (100% copyright-free editorial illustration, downloaded locally as WebP, never hotlinked)
+    // 2. Pollinations AI fallback (100% copyright-free editorial illustration, never depicts real faces/people)
     if (!remoteUrl) {
-      const styleHint = isRealEvent ? 'editorial news photography style, clean composition, no text, no watermark' : 'clean editorial illustration, no text, no watermark';
+      const styleHint = 'clean editorial illustration, no text, no logos, no recognizable faces, no watermark';
       remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(`${q}, ${styleHint}`)}?width=1200&height=675&nologo=true&seed=${parseInt(slug, 36) % 9999}`;
       aiImg = true;
+      imageSource = 'AI-generated illustration';
+      imageLicense = 'AI-generated';
     }
   }
 
   if (remoteUrl && slug) {
     const localPath = await selfHostWebp(remoteUrl, slug);
-    if (localPath) return { img: localPath, aiImg };
+    if (localPath) {
+      return {
+        img: localPath,
+        aiImg,
+        imageSource,
+        imageLicense,
+        imageCredit: aiImg ? 'AI-generated illustration' : (imageSource ? `स्रोत: ${imageSource}` : ''),
+      };
+    }
   }
-  return { img: catCover(catKey), aiImg: false };
+  return { img: catCover(catKey), aiImg: false, imageSource: 'OnlineHindi', imageLicense: 'Original', imageCredit: '' };
 }
 
 // 1. Fetch source-mapped category feeds + shared direct feeds
@@ -471,13 +503,14 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
       : [];
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
-    const { img, aiImg } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
+    const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
       id: uKey, slug: uKey, urlKey: uKey, sourceUrl: a.url, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
-      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, ai: true, img, aiImg, is_breaking: !!r.isBreaking
+      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, ai: true, img, aiImg,
+      imageCredit, imageSource, imageLicense, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);
   }
