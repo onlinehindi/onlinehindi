@@ -1,7 +1,7 @@
 // Free Hindi News Pipeline: Source-mapped + Batch-AI categories -> 48h Jaccard dedupe -> Fact-checked AI rewrite (150-200w) -> Self-hosted WebP images
 import fs from 'fs';
 import { CATS, CAT_ALIAS } from '../src/cats.js';
-import { endAtSentence, isSarkariJobOrScheme, titleSimilarity, catCover } from '../src/lib/normalize.js';
+import { endAtSentence, isSarkariJobOrScheme, titleSimilarity, catCover, isFallbackImg } from '../src/lib/normalize.js';
 import { getAuthorById, resolveAuthorIdForCategory } from '../src/data/authors.js';
 import { jaccard, isSaleOrAd } from './clean-news.mjs';
 

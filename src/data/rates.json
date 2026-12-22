@@ -1,22 +1,22 @@
 {
- "updated": "22/12/2026, 6:14:44 pm",
+ "updated": "22/12/2026, 6:53:36 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,564",
-   "raw": 106564,
+   "v": "₹1,06,335",
+   "raw": 106335,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,613",
-   "raw": 97613,
+   "v": "₹97,403",
+   "raw": 97403,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,21,912",
-   "raw": 121912,
+   "v": "₹1,21,774",
+   "raw": 121774,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,89,608",
+   "v": "₹41,75,271",
    "cat": "market"
   },
   {
@@ -56,25 +56,25 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$82.85",
+   "v": "$84.86",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 279,
+   "aqi": 278,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 27,
+   "temp": 26,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 158,
+   "aqi": 160,
    "aqiText": "खराब"
   },
   {
@@ -82,37 +82,37 @@
    "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 292,
+   "aqi": 290,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 214,
+   "aqi": 213,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 21,
-   "icon": "⛅",
-   "label": "हल्के बादल",
+   "temp": 20,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 152,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 23,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 96,
+   "aqi": 97,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] South Africa Women v India Women 57/1 *",
-  "[Live] Bengaluru Strikers v Majhi Mumbai 49/2 *",
+  "[Live] South Africa Women v India Women 141/1 *",
+  "[Live] Bengaluru Strikers 34/1 * v Majhi Mumbai 114/6",
   "[Result] India v Sri Lanka",
   "[Result] Delhi Superheros v Tiigers Of Kolkata",
   "[Live] Sydney Sixers 203/8 * v Melbourne Renegades 228/9"
