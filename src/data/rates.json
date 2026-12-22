@@ -1,47 +1,47 @@
 {
- "updated": "22/12/2026, 2:58:31 am",
+ "updated": "22/12/2026, 6:00:35 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,740",
-   "raw": 107740,
+   "v": "₹1,07,724",
+   "raw": 107724,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,690",
-   "raw": 98690,
+   "v": "₹98,675",
+   "raw": 98675,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,181",
-   "raw": 125181,
+   "v": "₹1,25,639",
+   "raw": 125639,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.59",
+   "v": "₹92.50",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹98.91",
+   "v": "₹98.97",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.35",
+   "v": "₹118.20",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.21",
+   "v": "₹25.19",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,53,528",
+   "v": "₹41,60,504",
    "cat": "market"
   },
   {
@@ -56,22 +56,22 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.77",
+   "v": "$81.76",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 241,
+   "temp": 12,
+   "icon": "🌫️",
+   "label": "कोहरा/धुंध",
+   "aqi": 267,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 24,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 165,
@@ -79,31 +79,31 @@
   },
   {
    "city": "लखनऊ",
-   "temp": 12,
+   "temp": 11,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 254,
+   "aqi": 273,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 12,
+   "temp": 11,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 205,
+   "aqi": 215,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 15,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 128,
+   "aqi": 140,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 88,
@@ -111,7 +111,7 @@
   }
  ],
  "cricket": [
-  "[Live] Falcon Risers Hyderabad 103/7 v Majhi Mumbai 104/2 *",
+  "[Result] South Africa Women v India Women",
   "[Result] Bengaluru Strikers v Majhi Mumbai",
   "[Result] India v Sri Lanka",
   "[Result] Delhi Superheros v Tiigers Of Kolkata",
