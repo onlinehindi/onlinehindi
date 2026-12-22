@@ -1,22 +1,22 @@
 {
- "updated": "22/12/2026, 5:04:16 pm",
+ "updated": "22/12/2026, 5:21:32 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,812",
-   "raw": 106812,
+   "v": "₹1,06,749",
+   "raw": 106749,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,840",
-   "raw": 97840,
+   "v": "₹97,782",
+   "raw": 97782,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,22,140",
-   "raw": 122140,
+   "v": "₹1,21,831",
+   "raw": 121831,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹42,07,184",
+   "v": "₹42,00,281",
    "cat": "market"
   },
   {
@@ -56,14 +56,14 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$82.55",
+   "v": "$82.77",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 21,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 278,
@@ -79,7 +79,7 @@
   },
   {
    "city": "लखनऊ",
-   "temp": 20,
+   "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 292,
@@ -87,7 +87,7 @@
   },
   {
    "city": "पटना",
-   "temp": 18,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 214,
@@ -95,7 +95,7 @@
   },
   {
    "city": "जयपुर",
-   "temp": 23,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 151,
@@ -115,6 +115,6 @@
   "[Result] Bengaluru Strikers v Majhi Mumbai",
   "[Result] India v Sri Lanka",
   "[Result] Delhi Superheros v Tiigers Of Kolkata",
-  "[Live] Sydney Sixers 173/7 * v Melbourne Renegades 228/9"
+  "[Live] Sydney Sixers 203/8 * v Melbourne Renegades 228/9"
  ]
 }
