@@ -5,7 +5,15 @@ import { endAtSentence, isSarkariJobOrScheme, titleSimilarity, catCover } from '
 import { getAuthorById, resolveAuthorIdForCategory } from '../src/data/authors.js';
 import { jaccard, isSaleOrAd } from './clean-news.mjs';
 
-const AI = process.env.GEMINI_KEY || '';
+const GEMINI_KEYS = [...new Set(
+  [process.env.GEMINI_KEY, process.env.GEMINI_KEY_2, process.env.GEMINI_KEY_3]
+    .flatMap(v => String(v || '').split(/[\s,;]+/))
+    .map(s => s.trim())
+    .filter(Boolean)
+)];
+let geminiKeyIdx = 0;
+const curGeminiKey = () => GEMINI_KEYS[geminiKeyIdx] || '';
+const AI = GEMINI_KEYS.length > 0;
 const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
 const UNSPLASH = process.env.UNSPLASH_KEY || '';
@@ -148,13 +156,15 @@ async function callAiJson(prompt, validator) {
   if (aiCalls >= MAX_AI_CALLS) return null;
   aiCalls++;
 
-  if (AI && !geminiBlocked && geminiConsecFails < 3) {
+  while (AI && !geminiBlocked) {
+    const key = curGeminiKey();
+    if (!key) { geminiBlocked = true; break; }
     for (const m of MODELS) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': AI },
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
               generationConfig: { responseMimeType: 'application/json' }
@@ -163,11 +173,11 @@ async function callAiJson(prompt, validator) {
           });
           if (res.status === 429 || res.status >= 500) {
             const backoff = 3000 * Math.pow(2, attempt); // 3s, then 6s
-            console.log('gemini', m, 'status', res.status, 'backoff', backoff);
+            console.log('gemini', m, 'key#' + (geminiKeyIdx + 1), 'status', res.status, 'backoff', backoff);
             await sleep(backoff);
             continue;
           }
-          if (!res.ok) { console.log('gemini', m, 'status', res.status); break; }
+          if (!res.ok) { console.log('gemini', m, 'key#' + (geminiKeyIdx + 1), 'status', res.status); break; }
           const r = await res.json();
           const j = parseAiJson(r?.candidates?.[0]?.content?.parts?.[0]?.text);
           if (validator(j)) { geminiConsecFails = 0; return j; }
@@ -176,7 +186,16 @@ async function callAiJson(prompt, validator) {
       }
     }
     geminiConsecFails++;
-    if (geminiConsecFails >= 3) geminiBlocked = true;
+    if (geminiConsecFails >= 2) {
+      if (geminiKeyIdx + 1 < GEMINI_KEYS.length) {
+        geminiKeyIdx++;
+        geminiConsecFails = 0;
+        console.log(`Gemini key #${geminiKeyIdx} quota/fail -> switching to backup GEMINI_KEY #${geminiKeyIdx + 1}`);
+        continue;
+      }
+      geminiBlocked = true;
+    }
+    break;
   }
 
   if (GROQ) {

@@ -1,9 +1,12 @@
 // Single-source-of-truth dynamic author loader (reads src/data/authors.json)
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function loadAuthorsJson() {
+  const __dir = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
+    path.join(__dir, 'authors.json'),
     path.join(process.cwd(), 'src', 'data', 'authors.json'),
     path.resolve(process.cwd(), '..', 'src', 'data', 'authors.json'),
   ];
@@ -27,6 +30,7 @@ function loadAuthorsJson() {
       expertise: ['मुख्य संपादन'],
       email: 'contact@onlinehindi.in',
       social: { x: 'https://x.com/onlinehindi', contact: '/contact/' },
+      real: true,
       isDefault: true,
     },
   ];
