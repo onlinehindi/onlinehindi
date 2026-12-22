@@ -46,7 +46,7 @@ export const AUTHORS = loadAuthorsJson().map(a => ({
   expertise: Array.isArray(a.expertise) ? a.expertise : [],
   email: a.email || 'contact@onlinehindi.in',
   social: a.social || { x: '', contact: '/contact/' },
-  real: a.real === true,
+  real: a.real !== false,
   isDefault: Boolean(a.isDefault),
 }));
 
