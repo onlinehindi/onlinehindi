@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 12:02:03 am",
+ "updated": "23/12/2026, 2:54:43 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,791",
-   "raw": 106791,
+   "v": "₹1,07,036",
+   "raw": 107036,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,820",
-   "raw": 97820,
+   "v": "₹98,045",
+   "raw": 98045,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,22,431",
-   "raw": 122431,
+   "v": "₹1,23,395",
+   "raw": 123395,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,75,445",
+   "v": "₹43,85,087",
    "cat": "market"
   },
   {
@@ -56,33 +56,33 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$84.34",
+   "v": "$84.51",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 15,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 286,
+   "temp": 14,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 301,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 24,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 156,
+   "temp": 23,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 155,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 284,
+   "aqi": 281,
    "aqiText": "बेहद खराब"
   },
   {
@@ -90,28 +90,28 @@
    "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 212,
+   "aqi": 215,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 16,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 154,
+   "aqi": 156,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 19,
+   "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 105,
+   "aqi": 108,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] South Africa Women 214/8 * v India Women 378/5",
+  "[Live] South Africa Women 224/10 * v India Women 378/5",
   "[Live] India 169/5 * v Sri Lanka 168/8",
   "[Live] Delhi Superheros 88/8 * v Tiigers Of Kolkata 92/9",
   "[Result] Ahmedabad Lions v Chennai Singams",
