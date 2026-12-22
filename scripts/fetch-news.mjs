@@ -199,25 +199,28 @@ async function callAiJson(prompt, validator) {
   }
 
   if (GROQ) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ}` },
-          body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
-            response_format: { type: 'json_object' },
-            messages: [{ role: 'user', content: prompt }]
-          }),
-          signal: AbortSignal.timeout(45000)
-        });
-        if (res.status === 429 || res.status >= 500) { await sleep(3000 * Math.pow(2, attempt)); continue; }
-        if (!res.ok) break;
-        const r = await res.json();
-        const j = parseAiJson(r?.choices?.[0]?.message?.content);
-        if (validator(j)) return j;
-        break;
-      } catch (e) { console.log('groq err', e.message); }
+    for (const gm of ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ}`, 'User-Agent': UA },
+            body: JSON.stringify({
+              model: gm,
+              response_format: { type: 'json_object' },
+              messages: [{ role: 'user', content: prompt }]
+            }),
+            signal: AbortSignal.timeout(45000)
+          });
+          if (res.status === 429 || res.status >= 500) { console.log('groq', gm, 'status', res.status); await sleep(3000 * Math.pow(2, attempt)); continue; }
+          if (!res.ok) { console.log('groq', gm, 'status', res.status); break; }
+          const r = await res.json();
+          const j = parseAiJson(r?.choices?.[0]?.message?.content);
+          if (validator(j)) return j;
+          console.log('groq', gm, 'failed quality gate');
+          break;
+        } catch (e) { console.log('groq', gm, 'err', e.message); }
+      }
     }
   }
   return null;
@@ -250,7 +253,7 @@ const HAS_ENTITY_RE = /(?:\d+|[\u0900-\u097F]{2,}\s+(?:ने|में|को|�
 
 function passesQualityGate(j) {
   if (!j || typeof j.title !== 'string' || typeof j.body !== 'string') return false;
-  if (words(j.body) < 70) return false;
+  if (words(j.body) < 55) return false;
   if (DANGLING_RE.test(j.body) || DANGLING_RE.test(j.title)) return false;
   if (!HAS_ENTITY_RE.test(`${j.title} ${j.body}`)) return false;
   return true;
@@ -509,11 +512,11 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
 
     if ((!AI || geminiBlocked) && !GROQ) { stop = true; break; }
     const { text: contextText } = await extractArticleInfo(a.url, a.desc);
-    // Skip articles with too little source detail
-    if (String(contextText || '').trim().length < 180) continue;
+    const fullContext = String(contextText || a.desc || a.title || '').trim();
+    if (fullContext.length < 90) continue;
 
     await sleep(3500);
-    const r = await rewrite(a, c, contextText);
+    const r = await rewrite(a, c, fullContext);
     if (!r) { console.log('skip (AI failed):', a.title.slice(0, 40)); continue; }
 
     const t = stripSource(r.title || a.title);
