@@ -18,7 +18,7 @@ const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
 const UNSPLASH = process.env.UNSPLASH_KEY || '';
 const PER_CAT = 3;
-const DUNIYA_PER_CAT = 5;
+const DUNIYA_PER_CAT = 10;
 const BACKFILL_MAX = 4;
 const MAX_AI_CALLS = 32; // Hard per-run cap so free-tier quotas are never exceeded
 const DEADLINE = Date.now() + 16 * 60 * 1000;
@@ -471,13 +471,28 @@ for (const a of [...directFeeds.flat(), ...allShared]) {
   if (s && bySlug[s]) bySlug[s].push(a);
 }
 
-// Google News fallback per category + dedicated multi-feed International (Duniya) boost
-const [duniyaG, duniyaBbc, duniyaDw] = await Promise.all([
-  fetchRss('https://news.google.com/rss/headlines/section/topic/WORLD?hl=hi&gl=IN&ceid=IN:hi', 12, 'duniya'),
-  fetchRss('https://feeds.bbci.co.uk/news/world/rss.xml', 12, 'duniya'),
-  fetchRss('https://rss.dw.com/rdf/rss-en-top', 12, 'duniya')
+// Reputed global agencies (BBC, DW, France24, NPR, UN News, Reuters/AP India-World + Key Powers & Neighbours) -> rewritten in neutral Hindi
+const INDIA_WORLD_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(site:reuters.com OR site:apnews.com OR site:bbc.com OR site:dw.com OR site:france24.com) India (US OR Russia OR France OR Japan OR UK OR UAE OR UN) when:2d')}&hl=en-IN&gl=IN&ceid=IN:en`;
+const INDIA_STRATEGIC_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(site:reuters.com OR site:apnews.com OR site:bbc.com OR site:dw.com) India (China OR Pakistan OR Bangladesh OR border OR diplomacy) when:2d')}&hl=en-IN&gl=IN&ceid=IN:en`;
+const [duniyaBbcIn, duniyaReutAp, duniyaStrat, duniyaG, duniyaBbc, duniyaDw, duniyaF24, duniyaNpr, duniyaUn] = await Promise.all([
+  fetchRss('https://feeds.bbci.co.uk/news/world/asia/india/rss.xml', 8, 'duniya'),
+  fetchRss(INDIA_WORLD_RSS, 8, 'duniya'),
+  fetchRss(INDIA_STRATEGIC_RSS, 8, 'duniya'),
+  fetchRss('https://news.google.com/rss/headlines/section/topic/WORLD?hl=hi&gl=IN&ceid=IN:hi', 10, 'duniya'),
+  fetchRss('https://feeds.bbci.co.uk/news/world/rss.xml', 10, 'duniya'),
+  fetchRss('https://rss.dw.com/rdf/rss-en-top', 10, 'duniya'),
+  fetchRss('https://www.france24.com/en/rss', 8, 'duniya'),
+  fetchRss('https://feeds.npr.org/1004/rss.xml', 8, 'duniya'),
+  fetchRss('https://news.un.org/feed/subscribe/en/news/all/rss.xml', 8, 'duniya')
 ]);
-bySlug['duniya'].push(...duniyaG, ...duniyaBbc, ...duniyaDw);
+const indiaWorldItems = [...duniyaBbcIn, ...duniyaReutAp, ...duniyaStrat].map(x => ({ ...x, indiaWorld: true }));
+const globalWorldItems = [...duniyaBbc, ...duniyaDw, ...duniyaF24, ...duniyaNpr, ...duniyaUn, ...duniyaG];
+const mixedDuniya = [];
+for (let i = 0; i < Math.max(indiaWorldItems.length, globalWorldItems.length); i++) {
+  if (indiaWorldItems[i]) mixedDuniya.push(indiaWorldItems[i]);
+  if (globalWorldItems[i]) mixedDuniya.push(globalWorldItems[i]);
+}
+bySlug['duniya'].push(...mixedDuniya);
 
 for (const c of CATS.filter(x => x.u && bySlug[x.s].length < 4)) {
   const g = await fetchRss(c.u, 8, c.s);
@@ -528,6 +543,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
       : [];
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
+    if (a.indiaWorld && !tags.includes('भारत-विदेश')) tags.unshift('भारत-विदेश');
     const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
