@@ -1,22 +1,22 @@
 {
- "updated": "22/12/2026, 8:58:29 pm",
+ "updated": "22/12/2026, 9:09:44 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,419",
-   "raw": 107419,
+   "v": "₹1,07,380",
+   "raw": 107380,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,396",
-   "raw": 98396,
+   "v": "₹98,360",
+   "raw": 98360,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,389",
-   "raw": 123389,
+   "v": "₹1,23,750",
+   "raw": 123750,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹41,93,961",
+   "v": "₹42,06,071",
    "cat": "market"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$84.11",
+   "v": "$84.29",
    "cat": "market"
   }
  ],
@@ -113,8 +113,8 @@
  "cricket": [
   "[Live] South Africa Women v India Women 378/5 *",
   "[Live] Bengaluru Strikers 71/8 * v Majhi Mumbai 114/6",
-  "[Live] India 39 * v Sri Lanka 168/8",
-  "[Live] Delhi Superheros v Tiigers Of Kolkata 90/7 *",
+  "[Live] India 69/1 * v Sri Lanka 168/8",
+  "[Live] Delhi Superheros v Tiigers Of Kolkata 92/9 *",
   "[Live] Sydney Sixers 203/8 * v Melbourne Renegades 228/9"
  ]
 }
