@@ -108,14 +108,22 @@ export function normalize(raw) {
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 6) : [];
     const wc = wordCount(body || summary);
     const readTime = Math.max(1, Math.ceil(wc / 180));
-    const rawImg = String(r.img || '');
+    const rawImg = String(r.img || r.image_url || '');
     const img = rawImg.includes('pollinations.ai') ? '' : rawImg;
+    const isAiImg = !!r.aiImg || r.image_type === 'ai';
+    const isOwn = !img || isFallbackImg(img);
+    const imgType = isAiImg ? 'ai' : (isOwn ? 'own' : (r.image_type === 'free-stock' ? 'free-stock' : 'free-stock'));
+    const imgSrc = isAiImg ? 'AI Image' : (clean(r.image_source || r.imageSource || '') || (isOwn ? 'OnlineHindi' : 'OnlineHindi'));
+    const LOC_DEF = { Delhi: 'दिल्ली-NCR', Desh: 'भारत', Duniya: 'विदेश', Sarkari: 'भारत', Tech: 'टेक डेस्क', Auto: 'ऑटो डेस्क', Business: 'बाज़ार', Manoranjan: 'मुंबई', Khel: 'खेल डेस्क', Dharm: 'भारत' };
+    const location = clean(r.location || '') || LOC_DEF[cat] || 'भारत';
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
+      location,
       date: new Date(safeTs).toISOString(),
       published_at: new Date(safeTs).toISOString(),
-      img, ai: !!r.ai, aiImg: !!r.aiImg || r.image_type === 'ai',
-      image_type: (r.image_type === 'ai' || r.aiImg) ? 'ai' : 'real',
+      img, image_url: img || catCover(cat), ai: !!r.ai, aiImg: isAiImg,
+      image_type: imgType,
+      image_source: imgSrc,
       is_breaking: !!r.is_breaking,
       imageCredit: clean(r.imageCredit || ''),
       imageSource: clean(r.imageSource || ''),

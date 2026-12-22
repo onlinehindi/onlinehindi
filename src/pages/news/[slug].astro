@@ -89,6 +89,7 @@ const jsonld = [
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <time datetime={n.date}>🕒 {fmtIST(n.date)}</time>
       <a class="byline" href={authorHref(author)} style="font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px">✍️ {author.nameHi || author.name}</a>
+      {n.location && <span>📍 {n.location}</span>}
       <a href={catPath(c)} style="background:var(--soft);padding:3px 10px;border-radius:99px;font-weight:700">{c.e} {c.h}</a>
       <span>📖 {n.readTime || 1} मिनट पढ़ें</span>
     </div>

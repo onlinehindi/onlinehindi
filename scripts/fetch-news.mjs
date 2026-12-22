@@ -18,7 +18,7 @@ let aiCalls = 0;
 let geminiBlocked = false;
 let geminiConsecFails = 0;
 
-const MODELS = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-flash-latest'];
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-2.0-flash'];
 const file = 'src/data/news.json';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
@@ -165,10 +165,6 @@ async function callAiJson(prompt, validator) {
             const backoff = 3000 * Math.pow(2, attempt); // 3s, then 6s
             console.log('gemini', m, 'status', res.status, 'backoff', backoff);
             await sleep(backoff);
-            if (attempt === 1 && res.status === 429 && m === MODELS[MODELS.length - 1]) {
-              geminiConsecFails++;
-              if (geminiConsecFails >= 3) geminiBlocked = true;
-            }
             continue;
           }
           if (!res.ok) { console.log('gemini', m, 'status', res.status); break; }
@@ -440,7 +436,7 @@ const [bbcItems, aajtakItems, ndtvItems] = await Promise.all([
 ]);
 
 const allShared = [...bbcItems, ...aajtakItems, ...ndtvItems];
-const needClassify = allShared.filter(a => !a.catSlug);
+const needClassify = allShared.filter(a => !a.catSlug).slice(0, 25);
 const batchMap = await batchClassify(needClassify);
 
 const bySlug = {};
@@ -492,7 +488,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const isFuzzyDup = [...recent7d, ...fresh].some(ex => Math.max(jaccard(a.title, ex.title), titleSimilarity(a.title, ex.title)) >= 0.55);
     if (isFuzzyDup) continue;
 
-    if (!AI && !GROQ) continue;
+    if ((!AI || geminiBlocked) && !GROQ) { stop = true; break; }
     const { text: contextText } = await extractArticleInfo(a.url, a.desc);
     // Skip articles with too little source detail
     if (String(contextText || '').trim().length < 180) continue;
@@ -516,8 +512,10 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
       id: uKey, slug: uKey, urlKey: uKey, sourceUrl: a.url, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
-      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true, img, aiImg,
-      image_type: aiImg ? 'ai' : 'real',
+      cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true,
+      img, image_url: img || catCover(finalCat), aiImg,
+      image_type: aiImg ? 'ai' : (isFallbackImg(img) ? 'own' : 'free-stock'),
+      image_source: aiImg ? 'AI Image' : (imageSource || 'OnlineHindi'),
       imageCredit: aiImg ? 'AI Image' : imageCredit, imageSource, imageLicense, is_breaking: !!r.isBreaking
     });
     console.log(`+ [${c.s}] (${words(b)}w) ${t.slice(0, 50)}`);

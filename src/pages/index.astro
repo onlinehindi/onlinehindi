@@ -83,6 +83,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
           <div class="ft">
             <span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">
               {leadAuthor && <a href={authorHref(leadAuthor)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {leadAuthor.nameHi || leadAuthor.name}</a>}
+              {lead.location && <span>📍 {lead.location}</span>}
               <time datetime={lead.date} data-rel="1">{fmtIST(lead.date)}</time>
             </span>
             <Share title={lead.title} path={newsPath(lead)} nativeShare={true} />

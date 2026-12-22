@@ -28,7 +28,10 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
         {n.summary && <p>{n.summary}</p>}
         <div class="ft">
           <a href={authorHref(author)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {author.nameHi || author.name}</a>
-          <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time>
+          <span style="display:inline-flex;gap:6px;align-items:center">
+            {n.location && <span>📍 {n.location}</span>}
+            <time datetime={n.date} data-rel="1">{fmtIST(n.date)}</time>
+          </span>
         </div>
       </div>
     </article>
