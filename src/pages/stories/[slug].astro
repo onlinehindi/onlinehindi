@@ -5,8 +5,8 @@ import { CATS, fmtIST } from '../../cats.js';
 
 export const getStaticPaths = () => {
   const pool = items.filter(hasRealPhoto);
-  const stories = (pool.length ? pool : items).slice(0, 18);
-  return stories.map((n, i, arr) => ({
+  const ordered = [...pool, ...items.filter(n => !hasRealPhoto(n))];
+  return ordered.map((n, i, arr) => ({
     params: { slug: n.slug },
     props: { n, nextStory: arr[i + 1] || null }
   }));

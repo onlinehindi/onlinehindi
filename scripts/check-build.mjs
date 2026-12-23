@@ -43,6 +43,11 @@ if (dirs.length < 1) fail('dist/news/ me ek bhi article page generate nahi hua')
 const home = rd('dist/index.html') || fail('dist/index.html missing');
 const links = [...new Set([...home.matchAll(/href="\/news\/([^"\/]+)\/"/g)].map(m => m[1]))];
 const broken = links.filter(s => !fs.existsSync(`dist/news/${s}/index.html`));
+if (broken.length) fail('Homepage me broken article links: ' + broken.join(', '));
+const storiesHtml = rd('dist/stories/index.html') || '';
+const storyLinks = [...new Set([...(home + storiesHtml).matchAll(/href="\/stories\/([^"\/]+)\/"/g)].map(m => m[1]))];
+const brokenStories = storyLinks.filter(s => !fs.existsSync(`dist/stories/${s}/index.html`));
+if (brokenStories.length) fail('Broken /stories/ links: ' + brokenStories.join(', '));
 if (broken.length) fail('homepage ke ye news links 404 denge: ' + broken.slice(0, 5).join(', '));
 if ((home.match(/<h1[\s>]/g) || []).length !== 1) fail('homepage par exactly 1 <h1> hona chahiye');
 if (/स्रोत\s*पर\s*पढ/.test(home)) fail('homepage par "स्रोत पर पढ़ें" bacha hai');
