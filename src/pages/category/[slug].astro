@@ -9,12 +9,47 @@ export const getStaticPaths = () => CATS.filter(c => c.s !== 'latest').map(c => 
 
 const { c } = Astro.props;
 const list = items.filter(n => n.cat === c.k || (Array.isArray(n.cats) && n.cats.includes(c.k)));
+const activeDeadlines = c.k === 'Sarkari'
+  ? list.filter(n => n.deadline?.lastDate || n.jobInfo?.dates).slice(0, 4)
+  : [];
+const subTabs = c.k === 'Sarkari'
+  ? [
+      { k: 'all', l: '🔥 सभी', re: '' },
+      { k: 'jobs', l: '🆕 लेटेस्ट जॉब्स', re: 'भर्ती|वैकेंसी|नौकरी|रिक्ति|आवेदन|recruitment|vacancy|ssc|rrb|upsc|ibps|police|agniveer|dsssb' },
+      { k: 'admit', l: '🎫 एडमिट कार्ड', re: 'एडमिट|प्रवेश पत्र|admit|exam date|परीक्षा तिथि|कब होगी परीक्षा' },
+      { k: 'result', l: '📊 रिज़ल्ट', re: 'रिज़ल्ट|रिजल्ट|परिणाम|कट ऑफ|मेरिट|आंसर की|result|cutoff|merit' },
+      { k: 'yojana', l: '🏛️ सरकारी योजना', re: 'योजना|राशन|पेंशन|किसान|आयुष्मान|छात्रवृत्ति|सब्सिडी|लाड़ली|उज्ज्वला|पीएम' }
+    ]
+  : (c.k === 'Delhi'
+      ? [
+          { k: 'all', l: '📍 सभी NCR', re: '' },
+          { k: 'delhi', l: 'दिल्ली', re: 'दिल्ली|delhi|मेट्रो|dda|mcd|द्वारका|रोहिणी|नजफगढ़|पटपड़गंज' },
+          { k: 'noida', l: 'नोएडा', re: 'नोएडा|ग्रेटर नोएडा|noida|जेवर|यमुना एक्सप्रेसवे' },
+          { k: 'gurugram', l: 'गुरुग्राम', re: 'गुरुग्राम|गुड़गांव|gurugram|gurgaon|मानेसर' },
+          { k: 'ghaziabad', l: 'गाज़ियाबाद / फरीदाबाद', re: 'गाज़ियाबाद|गाजियाबाद|फरीदाबाद|ghaziabad|faridabad|इंदिरापुरम|साहिबाबाद' }
+        ]
+      : []);
 ---
 <Base title={`${c.h} समाचार`} desc={`${c.h} की ताज़ा और विस्तृत हिंदी खबरें – OnlineHindi पर।`}>
 <div class="wrap">
 <div>
   <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
   <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
+  {activeDeadlines.length > 0 && (
+    <div style="background:var(--soft);border:1px solid var(--br);border-left:4px solid #059669;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.65">
+      <strong style="display:block;color:#059669;margin-bottom:4px">⏰ मुख्य तिथियाँ व अपडेट्स</strong>
+      {activeDeadlines.map(d => (
+        <div>• <a href={`/news/${d.slug}/`} style="font-weight:700;color:var(--fg)">{d.title}</a> — <span style="color:var(--ac);font-weight:700">{d.deadline?.lastDate || d.jobInfo?.dates}</span></div>
+      ))}
+    </div>
+  )}
+  {subTabs.length > 0 && (
+    <div class="ctabs" id="catFilterTabs" role="tablist" aria-label="उप-श्रेणी फ़िल्टर">
+      {subTabs.map((t, idx) => (
+        <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} style="min-height:44px" data-fk={t.k} data-fre={t.re} role="tab">{t.l}</button>
+      ))}
+    </div>
+  )}
   {list.length === 0 ? (
     <p class="empty">इस श्रेणी की खबरें जल्द आएंगी।</p>
   ) : (
@@ -28,12 +63,30 @@ const list = items.filter(n => n.cat === c.k || (Array.isArray(n.cats) && n.cats
 </div>
 <script is:inline>
 (function(){
-  var b=document.getElementById('catMore');if(!b)return;
-  b.onclick=function(){
-    var hid=[].slice.call(document.querySelectorAll('[data-card-item][hidden]'));
-    hid.slice(0,15).forEach(function(el){el.hidden=false});
-    if(hid.length<=15)b.remove();
-  };
+  var b=document.getElementById('catMore');
+  if(b){
+    b.onclick=function(){
+      var hid=[].slice.call(document.querySelectorAll('[data-card-item][hidden]'));
+      hid.slice(0,15).forEach(function(el){el.hidden=false});
+      if(hid.length<=15)b.remove();
+    };
+  }
+  var ft=document.getElementById('catFilterTabs');
+  if(ft){
+    ft.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-fk]');if(!btn)return;
+      var k=btn.getAttribute('data-fk'),reStr=btn.getAttribute('data-fre')||'';
+      ft.querySelectorAll('[data-fk]').forEach(function(x){x.classList.toggle('on',x===btn)});
+      var re=reStr?new RegExp(reStr,'i'):null;
+      var cards=[].slice.call(document.querySelectorAll('[data-card-item]'));
+      cards.forEach(function(card,idx){
+        if(k==='all'){card.hidden=idx>=15;return}
+        var txt=card.textContent||'';
+        card.hidden=!re.test(txt);
+      });
+      if(b)b.hidden=(k!=='all');
+    });
+  }
 })();
 </script>
 </Base>

@@ -122,9 +122,24 @@ export function normalize(raw) {
     const explainer = (r.explainer && typeof r.explainer === 'object' && (r.explainer.changed || r.explainer.impact || r.explainer.action))
       ? { changed: clean(r.explainer.changed || ''), impact: clean(r.explainer.impact || ''), action: clean(r.explainer.action || '') }
       : null;
+    const rawOffUrl = String(r.jobInfo?.officialUrl || '').trim();
+    const safeGovUrl = /^https:\/\/[a-z0-9.-]+\.(?:gov\.in|nic\.in|ac\.in|org\.in|ibps\.in|sbi\.co\.in)(?:\/.*)?$/i.test(rawOffUrl) ? rawOffUrl : '';
+    const jobInfo = (r.jobInfo && typeof r.jobInfo === 'object' && (r.jobInfo.org || r.jobInfo.post || r.jobInfo.eligibility || r.jobInfo.dates))
+      ? {
+          org: clean(r.jobInfo.org || ''),
+          post: clean(r.jobInfo.post || ''),
+          vacancies: clean(r.jobInfo.vacancies || ''),
+          eligibility: clean(r.jobInfo.eligibility || ''),
+          age: clean(r.jobInfo.age || ''),
+          fee: clean(r.jobInfo.fee || ''),
+          dates: clean(r.jobInfo.dates || ''),
+          selection: clean(r.jobInfo.selection || ''),
+          officialUrl: safeGovUrl
+        }
+      : null;
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
-      location, deadline, explainer,
+      location, deadline, explainer, jobInfo,
       date: new Date(safeTs).toISOString(),
       published_at: new Date(safeTs).toISOString(),
       img, image_url: img || catCover(cat), ai: !!r.ai, aiImg: isAiImg,

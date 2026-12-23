@@ -18,6 +18,8 @@ const GROQ = process.env.GROQ_KEY || '';
 const PEXELS = process.env.PEXELS_KEY || '';
 const UNSPLASH = process.env.UNSPLASH_KEY || '';
 const PER_CAT = 3;
+const DELHI_PER_CAT = 5;
+const SARKARI_PER_CAT = 5;
 const DUNIYA_PER_CAT = 10;
 const BACKFILL_MAX = 4;
 const MAX_AI_CALLS = 32; // Hard per-run cap so free-tier quotas are never exceeded
@@ -275,6 +277,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
   "tags": ["...", "...", "..."],
   "deadline": { "scheme": "...", "lastDate": "...", "eligibility": "..." },
   "explainer": { "changed": "...", "impact": "...", "action": "..." },
+  "jobInfo": { "org": "...", "post": "...", "vacancies": "...", "eligibility": "...", "age": "...", "fee": "...", "dates": "...", "selection": "...", "officialDomain": "..." },
   "imgQuery": "...",
   "isRealEvent": true,
   "isBreaking": false
@@ -296,6 +299,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 - isBreaking: true केवल बड़ी राष्ट्रीय/अंतरराष्ट्रीय ब्रेकिंग या आपातकालीन खबर हो, वरना false।
 - deadline (वैकल्पिक): केवल सरकारी योजना/भर्ती/फॉर्म/तारीख वाली खबर हो और तथ्य में तारीख/पात्रता हो तो भरें, वरना null लिखें।
 - explainer (वैकल्पिक): मुख्य नीति/नियम/बदलाव वाली खबर के लिए 3 छोटे बिंदु (changed, impact, action) भरें, वरना null लिखें।
+- jobInfo (वैकल्पिक): केवल सरकारी नौकरी/भर्ती/परीक्षा/एडमिट कार्ड/रिज़ल्ट वाली खबर हो तो भरें (केवल दिए गए तथ्यों से; officialDomain जैसे ssc.gov.in, upsc.gov.in, rrbapply.gov.in), वरना null लिखें।
 - imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 सरल अंग्रेज़ी शब्द (फोटो खोजने के लिए)।
 
 श्रेणी: ${c.h}
@@ -502,6 +506,17 @@ for (let i = 0; i < Math.max(indiaWorldItems.length, globalWorldItems.length); i
 }
 bySlug['duniya'].push(...mixedDuniya);
 
+const HIGH_SEARCH_JOBS_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(SSC OR RRB OR रेलवे OR UPSC OR IBPS OR SBI OR "दिल्ली पुलिस" OR DSSSB OR "UP पुलिस" OR CTET OR अग्निवीर) (भर्ती OR वैकेंसी OR "एडमिट कार्ड" OR रिज़ल्ट OR नोटिफिकेशन) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
+const DELHI_NCR_HYPER_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(नोएडा OR "ग्रेटर नोएडा" OR गुरुग्राम OR गाज़ियाबाद OR फरीदाबाद OR "दिल्ली मेट्रो" OR DDA) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
+const [highJobs, delhiHyper] = await Promise.all([
+  fetchRss(HIGH_SEARCH_JOBS_RSS, 12, 'sarkari-yojana-jobs'),
+  fetchRss(DELHI_NCR_HYPER_RSS, 10, 'delhi-ncr')
+]);
+bySlug['sarkari-yojana-jobs'].unshift(...highJobs.filter(a => isSarkariJobOrScheme(a.title, a.desc)));
+bySlug['delhi-ncr'].unshift(...delhiHyper);
+const HIGH_JOB_RE = /(ssc|rrb|रेलवे|upsc|ibps|sbi|पुलिस|dsssb|ctet|agniveer|अग्निवीर|ग्रुप\s*d|ntpc|cgl|chsl|mts|gd|constable|कांस्टेबल)/i;
+bySlug['sarkari-yojana-jobs'].sort((a, b) => (HIGH_JOB_RE.test(b.title) ? 1 : 0) - (HIGH_JOB_RE.test(a.title) ? 1 : 0));
+
 for (const c of CATS.filter(x => x.u && bySlug[x.s].length < 4)) {
   const g = await fetchRss(c.u, 8, c.s);
   for (const a of g) {
@@ -520,7 +535,7 @@ let stop = false;
 
 for (const c of CATS.filter(x => x.k !== 'Latest')) {
   if (stop) break;
-  const catQuota = c.s === 'duniya' ? DUNIYA_PER_CAT : PER_CAT;
+  const catQuota = c.s === 'duniya' ? DUNIYA_PER_CAT : (c.s === 'delhi-ncr' ? DELHI_PER_CAT : (c.s === 'sarkari-yojana-jobs' ? SARKARI_PER_CAT : PER_CAT));
   let n = 0;
   for (const a of (bySlug[c.s] || [])) {
     if (n >= catQuota) break;
@@ -558,6 +573,21 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const explainer = (r.explainer && typeof r.explainer === 'object' && (r.explainer.changed || r.explainer.impact || r.explainer.action))
       ? { changed: stripSource(r.explainer.changed || ''), impact: stripSource(r.explainer.impact || ''), action: stripSource(r.explainer.action || '') }
       : null;
+    const rawDom = String(r.jobInfo?.officialDomain || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim().toLowerCase();
+    const safeGovUrl = /^[a-z0-9.-]+\.(?:gov\.in|nic\.in|ac\.in|org\.in|ibps\.in|sbi\.co\.in)$/.test(rawDom) ? `https://${rawDom}/` : '';
+    const jobInfo = (r.jobInfo && typeof r.jobInfo === 'object' && (r.jobInfo.org || r.jobInfo.post || r.jobInfo.eligibility || r.jobInfo.dates))
+      ? {
+          org: stripSource(r.jobInfo.org || ''),
+          post: stripSource(r.jobInfo.post || ''),
+          vacancies: stripSource(r.jobInfo.vacancies || ''),
+          eligibility: stripSource(r.jobInfo.eligibility || ''),
+          age: stripSource(r.jobInfo.age || ''),
+          fee: stripSource(r.jobInfo.fee || ''),
+          dates: stripSource(r.jobInfo.dates || ''),
+          selection: stripSource(r.jobInfo.selection || ''),
+          officialUrl: safeGovUrl
+        }
+      : null;
     const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
@@ -566,6 +596,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
       id: uKey, slug: uKey, urlKey: uKey, sourceUrl: a.url, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
       ...(deadline ? { deadline } : {}),
       ...(explainer ? { explainer } : {}),
+      ...(jobInfo ? { jobInfo } : {}),
       cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true,
       img, image_url: img || catCover(finalCat), aiImg,
       image_type: aiImg ? 'ai' : (isFallbackImg(img) ? 'own' : 'free-stock'),

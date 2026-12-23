@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 6:06:02 pm",
+ "updated": "23/12/2026, 6:45:37 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,339",
-   "raw": 107339,
+   "v": "₹1,07,394",
+   "raw": 107394,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,322",
-   "raw": 98322,
+   "v": "₹98,373",
+   "raw": 98373,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,113",
-   "raw": 123113,
+   "v": "₹1,23,245",
+   "raw": 123245,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,88,117",
+   "v": "₹43,81,648",
    "cat": "market"
   },
   {
@@ -66,15 +66,15 @@
    "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 478,
+   "aqi": 477,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 27,
+   "temp": 26,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 159,
+   "aqi": 164,
    "aqiText": "खराब"
   },
   {
@@ -90,7 +90,7 @@
    "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 231,
+   "aqi": 232,
    "aqiText": "बेहद खराब"
   },
   {
@@ -103,16 +103,17 @@
   },
   {
    "city": "भोपाल",
-   "temp": 24,
+   "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 125,
+   "aqi": 123,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] Ahmedabad Lions 51/2 * v Chennai Singams",
+  "[Live] Ahmedabad Lions 92/5 v Chennai Singams 6/3 *",
   "[Result] Delhi Superheros v Srinagar Ke Veer",
-  "[Live] Adelaide Strikers 135/6 * v Sydney Thunder 133/9"
+  "[Live] Adelaide Strikers 135/6 * v Sydney Thunder 133/9",
+  "[Result] Melbourne Renegades v Hobart Hurricanes"
  ]
 }
