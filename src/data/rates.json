@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 12:11:45 pm",
+ "updated": "23/12/2026, 1:58:21 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,253",
-   "raw": 107253,
+   "v": "₹1,07,572",
+   "raw": 107572,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,243",
-   "raw": 98243,
+   "v": "₹98,536",
+   "raw": 98536,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,22,282",
-   "raw": 122282,
+   "v": "₹1,23,222",
+   "raw": 123222,
    "cat": "bullion"
   },
   {
@@ -41,37 +41,37 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,68,863",
+   "v": "₹43,86,761",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,580.88",
+   "v": "82,738.3",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,349.8",
+   "v": "25,412.7",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$83.65",
+   "v": "$82.87",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
-   "icon": "🌫️",
-   "label": "कोहरा/धुंध",
-   "aqi": 420,
+   "temp": 20,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 443,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 31,
+   "temp": 32,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 159,
@@ -90,15 +90,15 @@
    "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 224,
+   "aqi": 227,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 22,
+   "temp": 24,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 166,
+   "aqi": 167,
    "aqiText": "खराब"
   },
   {
@@ -106,7 +106,7 @@
    "temp": 27,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 123,
+   "aqi": 124,
    "aqiText": "मध्यम"
   }
  ],
@@ -114,6 +114,6 @@
   "[Result] Ahmedabad Lions v Chennai Singams",
   "[Result] Delhi Superheros v Srinagar Ke Veer",
   "[Live] New Zealand Women 163/5 * v Bangladesh Women 162/10",
-  "[Result] Adelaide Strikers v Sydney Thunder"
+  "[Live] Adelaide Strikers v Sydney Thunder 5/3 *"
  ]
 }

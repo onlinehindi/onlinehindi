@@ -574,7 +574,15 @@ const catMap = Object.fromEntries(catList.map(c => [c.k, c.h]));
         }
       };
 
-      acts.appendChild(btnPrev); acts.appendChild(btnEdit); acts.appendChild(btnDel);
+      var btnWa = document.createElement('a');
+      btnWa.href = 'https://wa.me/?text=' + encodeURIComponent((p.title || '') + ' ' + location.origin + '/news/' + p.slug + '/');
+      btnWa.target = '_blank';
+      btnWa.rel = 'noopener noreferrer';
+      btnWa.className = 'adm-btn sec';
+      btnWa.style.color = '#15803d';
+      btnWa.textContent = '📲 WhatsApp';
+
+      acts.appendChild(btnPrev); acts.appendChild(btnWa); acts.appendChild(btnEdit); acts.appendChild(btnDel);
       row.appendChild(info); row.appendChild(acts);
       postsList.appendChild(row);
     });

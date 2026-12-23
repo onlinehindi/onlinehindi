@@ -116,9 +116,15 @@ export function normalize(raw) {
     const imgSrc = isAiImg ? 'AI Image' : (clean(r.image_source || r.imageSource || '') || (isOwn ? 'OnlineHindi' : 'OnlineHindi'));
     const LOC_DEF = { Delhi: 'दिल्ली-NCR', Desh: 'भारत', Duniya: 'विदेश', Sarkari: 'भारत', Tech: 'टेक डेस्क', Auto: 'ऑटो डेस्क', Business: 'बाज़ार', Manoranjan: 'मुंबई', Khel: 'खेल डेस्क', Dharm: 'भारत' };
     const location = clean(r.location || '') || LOC_DEF[cat] || 'भारत';
+    const deadline = (r.deadline && typeof r.deadline === 'object' && (r.deadline.scheme || r.deadline.lastDate || r.deadline.eligibility))
+      ? { scheme: clean(r.deadline.scheme || ''), lastDate: clean(r.deadline.lastDate || ''), eligibility: clean(r.deadline.eligibility || '') }
+      : null;
+    const explainer = (r.explainer && typeof r.explainer === 'object' && (r.explainer.changed || r.explainer.impact || r.explainer.action))
+      ? { changed: clean(r.explainer.changed || ''), impact: clean(r.explainer.impact || ''), action: clean(r.explainer.action || '') }
+      : null;
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
-      location,
+      location, deadline, explainer,
       date: new Date(safeTs).toISOString(),
       published_at: new Date(safeTs).toISOString(),
       img, image_url: img || catCover(cat), ai: !!r.ai, aiImg: isAiImg,

@@ -273,6 +273,8 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
     { "q": "...", "a": "..." }
   ],
   "tags": ["...", "...", "..."],
+  "deadline": { "scheme": "...", "lastDate": "...", "eligibility": "..." },
+  "explainer": { "changed": "...", "impact": "...", "action": "..." },
   "imgQuery": "...",
   "isRealEvent": true,
   "isBreaking": false
@@ -292,6 +294,8 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 - tags: 3 छोटे हिंदी टैग (बिना # के)।
 - isRealEvent: true अगर यह किसी असली व्यक्ति, स्थान या वास्तविक घटना की खबर है; false केवल अगर यह कोई सामान्य/काल्पनिक विषय है।
 - isBreaking: true केवल बड़ी राष्ट्रीय/अंतरराष्ट्रीय ब्रेकिंग या आपातकालीन खबर हो, वरना false।
+- deadline (वैकल्पिक): केवल सरकारी योजना/भर्ती/फॉर्म/तारीख वाली खबर हो और तथ्य में तारीख/पात्रता हो तो भरें, वरना null लिखें।
+- explainer (वैकल्पिक): मुख्य नीति/नियम/बदलाव वाली खबर के लिए 3 छोटे बिंदु (changed, impact, action) भरें, वरना null लिखें।
 - imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 सरल अंग्रेज़ी शब्द (फोटो खोजने के लिए)।
 
 श्रेणी: ${c.h}
@@ -451,13 +455,17 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
 const directFeeds = await Promise.all(
   CATS.filter(c => c.au).map(c => fetchRss(c.au, 12, c.s))
 );
-const [bbcItems, aajtakItems, ndtvItems] = await Promise.all([
+const [bbcItems, aajtakItems, ndtvItems, pibItems] = await Promise.all([
   fetchRss('https://feeds.bbci.co.uk/hindi/rss.xml', 25),
   fetchRss('https://www.aajtak.in/rssfeeds/?id=home', 50),
-  fetchRss('https://feeds.feedburner.com/ndtvkhabar-latest', 40)
+  fetchRss('https://feeds.feedburner.com/ndtvkhabar-latest', 40),
+  fetchRss('https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3', 8)
 ]);
+for (const pa of pibItems) {
+  pa.catSlug = isSarkariJobOrScheme(pa.title, pa.desc) ? 'sarkari-yojana-jobs' : 'desh';
+}
 
-const allShared = [...bbcItems, ...aajtakItems, ...ndtvItems];
+const allShared = [...pibItems, ...bbcItems, ...aajtakItems, ...ndtvItems];
 const needClassify = allShared.filter(a => !a.catSlug).slice(0, 25);
 const batchMap = await batchClassify(needClassify);
 
@@ -544,12 +552,20 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
     const hl = Array.isArray(r.highlights) ? r.highlights.map(stripSource).filter(Boolean).slice(0, 4) : [];
     const tags = Array.isArray(r.tags) ? r.tags.map(x => String(x || '').replace(/^#/, '').trim()).filter(Boolean).slice(0, 5) : [];
     if (a.indiaWorld && !tags.includes('भारत-विदेश')) tags.unshift('भारत-विदेश');
+    const deadline = (r.deadline && typeof r.deadline === 'object' && (r.deadline.scheme || r.deadline.lastDate || r.deadline.eligibility))
+      ? { scheme: stripSource(r.deadline.scheme || ''), lastDate: stripSource(r.deadline.lastDate || ''), eligibility: stripSource(r.deadline.eligibility || '') }
+      : null;
+    const explainer = (r.explainer && typeof r.explainer === 'object' && (r.explainer.changed || r.explainer.impact || r.explainer.action))
+      ? { changed: stripSource(r.explainer.changed || ''), impact: stripSource(r.explainer.impact || ''), action: stripSource(r.explainer.action || '') }
+      : null;
     const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
     fresh.push({
       id: uKey, slug: uKey, urlKey: uKey, sourceUrl: a.url, rk, title: t, summary: s, highlights: hl, body: b, impact, faqs, tags,
+      ...(deadline ? { deadline } : {}),
+      ...(explainer ? { explainer } : {}),
       cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true,
       img, image_url: img || catCover(finalCat), aiImg,
       image_type: aiImg ? 'ai' : (isFallbackImg(img) ? 'own' : 'free-stock'),

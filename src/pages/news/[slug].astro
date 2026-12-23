@@ -141,6 +141,28 @@ const jsonld = [
     <p id="impactText">{n.impact || ''}</p>
   </div>
 
+  {n.deadline && (
+    <div id="deadlineBox" class="hlbox" style="border-left-color:#059669;background:var(--soft)">
+      <h2>📌 ज़रूरी जानकारी / अंतिम तारीख</h2>
+      <ul style="margin:6px 0 0">
+        {n.deadline.scheme && <li><strong>योजना / विषय:</strong> {n.deadline.scheme}</li>}
+        {n.deadline.lastDate && <li><strong>अंतिम तारीख:</strong> {n.deadline.lastDate}</li>}
+        {n.deadline.eligibility && <li><strong>पात्रता / लाभ:</strong> {n.deadline.eligibility}</li>}
+      </ul>
+    </div>
+  )}
+
+  {n.explainer && (
+    <div id="explainerBox" class="faqbox" style="border-left:4px solid #2563eb">
+      <h2>🧭 सरल भाषा में समझें (3-Step Explainer)</h2>
+      <ol style="margin:8px 0 0;padding-left:20px;line-height:1.75;font-size:15px">
+        {n.explainer.changed && <li><strong>क्या बदला:</strong> {n.explainer.changed}</li>}
+        {n.explainer.impact && <li><strong>आप पर असर:</strong> {n.explainer.impact}</li>}
+        {n.explainer.action && <li><strong>आगे क्या करें:</strong> {n.explainer.action}</li>}
+      </ol>
+    </div>
+  )}
+
   <div id="faqBox" class="faqbox" hidden={!(n.faqs?.length > 0)}>
     <h2>❓ अक्सर पूछे जाने वाले सवाल (FAQs)</h2>
     <div id="faqList">
