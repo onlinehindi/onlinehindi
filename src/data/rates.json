@@ -1,47 +1,47 @@
 {
- "updated": "23/12/2026, 2:54:43 am",
+ "updated": "23/12/2026, 5:58:41 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,036",
-   "raw": 107036,
+   "v": "₹1,07,560",
+   "raw": 107560,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,045",
-   "raw": 98045,
+   "v": "₹98,525",
+   "raw": 98525,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,395",
-   "raw": 123395,
+   "v": "₹1,24,095",
+   "raw": 124095,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹92.50",
+   "v": "₹92.82",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹98.97",
+   "v": "₹99.34",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.20",
+   "v": "₹118.72",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.19",
+   "v": "₹25.27",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,85,087",
+   "v": "₹44,22,922",
    "cat": "market"
   },
   {
@@ -56,49 +56,49 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$84.51",
+   "v": "$84.29",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 14,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 301,
+   "temp": 13,
+   "icon": "🌫️",
+   "label": "कोहरा/धुंध",
+   "aqi": 371,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 23,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 155,
+   "aqi": 159,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 15,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 281,
+   "aqi": 273,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 14,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 215,
+   "aqi": 218,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
    "temp": 14,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 156,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 159,
    "aqiText": "खराब"
   },
   {
@@ -106,15 +106,15 @@
    "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 108,
+   "aqi": 120,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
   "[Live] South Africa Women 224/10 * v India Women 378/5",
-  "[Live] India 169/5 * v Sri Lanka 168/8",
-  "[Live] Delhi Superheros 88/8 * v Tiigers Of Kolkata 92/9",
   "[Result] Ahmedabad Lions v Chennai Singams",
-  "[Result] Delhi Superheros v Srinagar Ke Veer"
+  "[Result] Delhi Superheros v Srinagar Ke Veer",
+  "[Live] New Zealand Women v Bangladesh Women 126/5 *",
+  "[Result] Adelaide Strikers v Sydney Thunder"
  ]
 }
