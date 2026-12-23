@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 5:58:41 am",
+ "updated": "23/12/2026, 9:08:30 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,560",
-   "raw": 107560,
+   "v": "₹1,07,401",
+   "raw": 107401,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,525",
-   "raw": 98525,
+   "v": "₹98,379",
+   "raw": 98379,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,24,095",
-   "raw": 124095,
+   "v": "₹1,23,087",
+   "raw": 123087,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹44,22,922",
+   "v": "₹43,68,844",
    "cat": "market"
   },
   {
@@ -56,65 +56,64 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$84.29",
+   "v": "$84.04",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 15,
    "icon": "🌫️",
    "label": "कोहरा/धुंध",
-   "aqi": 371,
+   "aqi": 398,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 22,
-   "icon": "☀️",
-   "label": "साफ़",
+   "temp": 24,
+   "icon": "⛅",
+   "label": "हल्के बादल",
    "aqi": 159,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 14,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 273,
+   "aqi": 261,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 13,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 218,
+   "aqi": 221,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 14,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 159,
+   "aqi": 162,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 120,
+   "aqi": 122,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] South Africa Women 224/10 * v India Women 378/5",
   "[Result] Ahmedabad Lions v Chennai Singams",
   "[Result] Delhi Superheros v Srinagar Ke Veer",
-  "[Live] New Zealand Women v Bangladesh Women 126/5 *",
+  "[Live] New Zealand Women 150/5 * v Bangladesh Women 162/10",
   "[Result] Adelaide Strikers v Sydney Thunder"
  ]
 }
