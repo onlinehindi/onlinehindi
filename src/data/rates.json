@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 9:08:30 am",
+ "updated": "23/12/2026, 11:55:00 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,401",
-   "raw": 107401,
+   "v": "₹1,07,176",
+   "raw": 107176,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,379",
-   "raw": 98379,
+   "v": "₹98,174",
+   "raw": 98174,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,087",
-   "raw": 123087,
+   "v": "₹1,22,226",
+   "raw": 122226,
    "cat": "bullion"
   },
   {
@@ -41,79 +41,79 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,68,844",
+   "v": "₹43,76,718",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,756.25",
+   "v": "82,522.98",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,465.2",
+   "v": "25,370.9",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$84.04",
+   "v": "$83.73",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 15,
+   "temp": 19,
    "icon": "🌫️",
    "label": "कोहरा/धुंध",
-   "aqi": 398,
+   "aqi": 420,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 24,
-   "icon": "⛅",
-   "label": "हल्के बादल",
+   "temp": 31,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 159,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 261,
+   "aqi": 254,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 16,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 221,
+   "aqi": 224,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 16,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 162,
+   "aqi": 166,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 20,
+   "temp": 27,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 122,
+   "aqi": 123,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
   "[Result] Ahmedabad Lions v Chennai Singams",
   "[Result] Delhi Superheros v Srinagar Ke Veer",
-  "[Live] New Zealand Women 150/5 * v Bangladesh Women 162/10",
+  "[Live] New Zealand Women 163/5 * v Bangladesh Women 162/10",
   "[Result] Adelaide Strikers v Sydney Thunder"
  ]
 }

@@ -97,7 +97,7 @@ const jsonld = [
 
   <div class="hi">
     <img src={artImg} srcset={artSrcSet} sizes={HERO_IMG_SIZES} alt={n.title} loading="eager" fetchpriority="high" decoding="async" width="900" height="510" onerror={`this.onerror=null;this.src='${fbImg}'`}>
-    {(n.aiImg || n.image_type === 'ai') ? <span class="aibadge">AI Image</span> : (n.img && <span class="brand-wm">{n.imageCredit || 'OnlineHindi'}</span>)}
+    {(n.aiImg || n.image_type === 'ai') ? <span class="aibadge">AI Image</span> : (n.img && !n.imageCredit && <span class="brand-wm">OnlineHindi</span>)}
   </div>
   {(n.aiImg || n.image_type === 'ai' || n.imageCredit) && (
     <p style="margin:6px 0 0;font-size:12px;color:var(--mut);text-align:right">🖼️ {(n.aiImg || n.image_type === 'ai') ? 'AI Image' : n.imageCredit}{n.imageLicense ? ` (${n.imageLicense})` : ''}</p>
@@ -197,7 +197,7 @@ const jsonld = [
 <script is:inline>
 (function(){
   // Font size control
-  var fs=17;try{fs=parseInt(localStorage.fs,10)||17}catch(e){}
+  var fs=18;try{fs=parseInt(localStorage.fs,10)||18}catch(e){}
   function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.fs=fs}catch(e){}}
   applyFs();
   var fm=document.getElementById('fm'),fp=document.getElementById('fp');

@@ -15,10 +15,10 @@ const clab = Object.fromEntries(CATS.map(c => [c.k, c.e + ' ' + (c.m || c.h)]));
 {stories.length === 0 ? (
   <p class="empty">वेब स्टोरीज़ जल्द आएंगी।</p>
 ) : (
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(156px,1fr))">
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:10px">
     {stories.map(n => (
       <a class="card" href={`/stories/${n.slug}/`} style="aspect-ratio:9/15;position:relative;color:#fff;background:#0b0f17;display:flex;flex-direction:column;border:2px solid var(--ac)">
-        <img src={coverImg(n, 400, 225)} srcset={imgSrcSet(n)} sizes="(max-width:640px) 48vw, 200px" alt={n.title} width="200" height="190" loading="lazy" decoding="async" style="width:100%;height:58%;flex:none;object-fit:cover;object-position:50% 20%" onerror={`this.onerror=null;this.src='${catCover(n.cat)}'`}>
+        <img src={coverImg(n, 400, 225)} srcset={imgSrcSet(n)} sizes="(max-width:640px) 48vw, 200px" alt={n.title} width="200" height="190" loading="lazy" decoding="async" style="width:100%;height:58%;flex:none;object-fit:cover;object-position:50% 8%" onerror={`this.onerror=null;this.src='${catCover(n.cat)}'`}>
         <span class="chip" style="z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{clab[n.cat] || ''}</span>
         <div style="position:relative;z-index:2;height:42%;padding:12px;background:linear-gradient(180deg,#181f2e,#0b0f17);display:flex;flex-direction:column;justify-content:space-between">
           <h2 style="font-size:14.5px;line-height:1.38;margin:0;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{n.title}</h2>
