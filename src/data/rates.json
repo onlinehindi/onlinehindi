@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 6:45:37 pm",
+ "updated": "23/12/2026, 9:06:02 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,394",
-   "raw": 107394,
+   "v": "₹1,06,742",
+   "raw": 106742,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,373",
-   "raw": 98373,
+   "v": "₹97,776",
+   "raw": 97776,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,245",
-   "raw": 123245,
+   "v": "₹1,22,261",
+   "raw": 122261,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,81,648",
+   "v": "₹43,00,270",
    "cat": "market"
   },
   {
@@ -56,46 +56,46 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.93",
+   "v": "$80.87",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 477,
+   "aqi": 472,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 26,
+   "temp": 25,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 164,
+   "aqi": 158,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 19,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 253,
+   "aqi": 254,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 232,
+   "aqi": 234,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 20,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 171,
@@ -103,16 +103,16 @@
   },
   {
    "city": "भोपाल",
-   "temp": 23,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 123,
+   "aqi": 120,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] Ahmedabad Lions 92/5 v Chennai Singams 6/3 *",
-  "[Result] Delhi Superheros v Srinagar Ke Veer",
+  "[Live] Ahmedabad Lions 92/5 v Chennai Singams 99/6 *",
+  "[Live] Delhi Superheros 96/9 * v Srinagar Ke Veer",
   "[Live] Adelaide Strikers 135/6 * v Sydney Thunder 133/9",
   "[Result] Melbourne Renegades v Hobart Hurricanes"
  ]
