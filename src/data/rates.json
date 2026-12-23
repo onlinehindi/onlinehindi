@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 9:21:23 pm",
+ "updated": "24/12/2026, 12:02:53 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,874",
-   "raw": 106874,
+   "v": "₹1,07,534",
+   "raw": 107534,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,897",
-   "raw": 97897,
+   "v": "₹98,502",
+   "raw": 98502,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,22,281",
-   "raw": 122281,
+   "v": "₹1,24,215",
+   "raw": 124215,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,09,042",
+   "v": "₹43,58,756",
    "cat": "market"
   },
   {
@@ -56,33 +56,33 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.12",
+   "v": "$81.26",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 472,
+   "aqi": 464,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 25,
+   "temp": 24,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 158,
+   "aqi": 157,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 17,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 254,
+   "temp": 15,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 253,
    "aqiText": "बेहद खराब"
   },
   {
@@ -90,30 +90,31 @@
    "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 234,
+   "aqi": 237,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 17,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 171,
+   "aqi": 170,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 20,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 120,
+   "temp": 19,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 117,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] Ahmedabad Lions 92/5 v Chennai Singams 99/6 *",
-  "[Live] Delhi Superheros 96/9 v Srinagar Ke Veer 23/2 *",
-  "[Live] Adelaide Strikers 135/6 * v Sydney Thunder 133/9",
-  "[Result] Melbourne Renegades v Hobart Hurricanes"
+  "[Live] Delhi Superheros 96/9 v Srinagar Ke Veer 100/7 *",
+  "[Result] Bengal v Keralam",
+  "[Result] Karnataka v Puducherry",
+  "[Result] Uttar Pradesh v Assam",
+  "[Result] Uttarakhand v Bihar"
  ]
 }
