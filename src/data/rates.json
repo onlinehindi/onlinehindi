@@ -1,22 +1,22 @@
 {
- "updated": "23/12/2026, 9:06:02 pm",
+ "updated": "23/12/2026, 9:21:23 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,742",
-   "raw": 106742,
+   "v": "₹1,06,874",
+   "raw": 106874,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,776",
-   "raw": 97776,
+   "v": "₹97,897",
+   "raw": 97897,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,22,261",
-   "raw": 122261,
+   "v": "₹1,22,281",
+   "raw": 122281,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,00,270",
+   "v": "₹43,09,042",
    "cat": "market"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.87",
+   "v": "$81.12",
    "cat": "market"
   }
  ],
@@ -87,7 +87,7 @@
   },
   {
    "city": "पटना",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 234,
@@ -112,7 +112,7 @@
  ],
  "cricket": [
   "[Live] Ahmedabad Lions 92/5 v Chennai Singams 99/6 *",
-  "[Live] Delhi Superheros 96/9 * v Srinagar Ke Veer",
+  "[Live] Delhi Superheros 96/9 v Srinagar Ke Veer 23/2 *",
   "[Live] Adelaide Strikers 135/6 * v Sydney Thunder 133/9",
   "[Result] Melbourne Renegades v Hobart Hurricanes"
  ]
