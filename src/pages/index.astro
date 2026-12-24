@@ -198,6 +198,16 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
           <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} style="min-height:44px" data-ck={c.k} data-cu={catPath(c)} data-cc={c.c} role="tab">{c.h}</button>
         ))}
       </div>
+      {firstTab?.k === 'Delhi' && (
+        <div id="ncrCityBar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;font-size:12.5px">
+          <span style="font-weight:700;color:var(--mut)">📍 मेरा शहर:</span>
+          <button type="button" class="ctab on" style="min-height:36px;padding:4px 10px;font-size:12px" data-ncr="all">सभी NCR</button>
+          <button type="button" class="ctab" style="min-height:36px;padding:4px 10px;font-size:12px" data-ncr="दिल्ली|delhi|मेट्रो|dda|mcd">दिल्ली</button>
+          <button type="button" class="ctab" style="min-height:36px;padding:4px 10px;font-size:12px" data-ncr="नोएडा|ग्रेटर नोएडा|noida">नोएडा</button>
+          <button type="button" class="ctab" style="min-height:36px;padding:4px 10px;font-size:12px" data-ncr="गुरुग्राम|गुड़गांव|gurugram">गुरुग्राम</button>
+          <button type="button" class="ctab" style="min-height:36px;padding:4px 10px;font-size:12px" data-ncr="गाज़ियाबाद|गाजियाबाद|फरीदाबाद|ghaziabad|faridabad">गाज़ियाबाद</button>
+        </div>
+      )}
       <div id="catStatic"><Cards items={firstTabList} showAds={false} /></div>
       <div id="catDyn" class="grid" hidden></div>
     </section>
@@ -293,12 +303,40 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
   var ce=document.getElementById('catExplorer'),cal=document.getElementById('catAllLnk'),cs=document.getElementById('catStatic'),cd=document.getElementById('catDyn');
   if(ce&&cs&&cd){
     var firstKey=ce.querySelector('[data-ck]')?.getAttribute('data-ck');
+    var ncrBar=document.getElementById('ncrCityBar');
+    function applyNcrCity(reStr){
+      if(!ncrBar)return;
+      ncrBar.querySelectorAll('[data-ncr]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-ncr')===reStr)});
+      if(!reStr||reStr==='all'){cs.hidden=false;cd.hidden=true;return}
+      var re=new RegExp(reStr,'i');
+      getIdx(function(all){
+        var skip=new Set(Array.isArray(skipUrls)?skipUrls:[]);
+        var list=all.filter(function(n){return n.k==='Delhi'&&!skip.has(n.u)&&re.test((n.t||'')+' '+(n.s||''))}).slice(0,3);
+        if(!list.length){cs.hidden=false;cd.hidden=true;return}
+        cs.hidden=true;cd.hidden=false;cd.textContent='';
+        list.forEach(function(n){cd.appendChild(mkCard(n,'#b45309'))});
+      });
+    }
+    if(ncrBar){
+      try{var savedCity=localStorage.getItem('oh:ncr_city');if(savedCity&&savedCity!=='all')applyNcrCity(savedCity)}catch(_){}
+      ncrBar.addEventListener('click',function(e){
+        var nb=e.target.closest('[data-ncr]');if(!nb)return;
+        var v=nb.getAttribute('data-ncr')||'all';
+        try{localStorage.setItem('oh:ncr_city',v)}catch(_){}
+        applyNcrCity(v);
+      });
+    }
     ce.addEventListener('click',function(e){
       var b=e.target.closest('[data-ck]');if(!b)return;
       var k=b.getAttribute('data-ck'),cc=b.getAttribute('data-cc');
       if(cal)cal.href=b.getAttribute('data-cu')||'/';
+      if(ncrBar)ncrBar.hidden=(k!=='Delhi');
       ce.querySelectorAll('[data-ck]').forEach(function(x){x.classList.toggle('on',x===b)});
-      if(k===firstKey){cs.hidden=false;cd.hidden=true;return}
+      if(k===firstKey){
+        var sv='all';try{sv=localStorage.getItem('oh:ncr_city')||'all'}catch(_){}
+        if(k==='Delhi'&&sv!=='all'){applyNcrCity(sv)}else{cs.hidden=false;cd.hidden=true}
+        return;
+      }
       getIdx(function(all){
         cs.hidden=true;cd.hidden=false;cd.textContent='';
         var skip=new Set(Array.isArray(skipUrls)?skipUrls:[]);

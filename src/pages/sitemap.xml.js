@@ -13,6 +13,7 @@ export const GET = ({ site }) => {
     u('/quiz/daily/', now, 'daily', '0.7'),
     u('/rashifal/', now, 'daily', '0.8'),
     u('/rates/', now, 'hourly', '0.8'),
+    u('/age-calculator/', now, 'monthly', '0.7'),
     u('/archive/', now, 'hourly', '0.7'),
     u('/lekhak/', now, 'weekly', '0.6'),
     ...AUTHORS.map(a => u(`/lekhak/${a.slug}/`, now, 'weekly', '0.6')),

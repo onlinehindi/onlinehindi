@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="सरकारी नौकरी आयु कैलकुलेटर (Age Calculator)" desc="SSC, RRB रेलवे, UPSC, दिल्ली पुलिस और अन्य सरकारी भर्तियों के लिए अपनी सटीक आयु (वर्ष, माह, दिन) और श्रेणी छूट के अनुसार पात्रता तुरंत जांचें।">
+<div class="wrap">
+  <div>
+    <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><a href="/category/sarkari-yojana-jobs/">सरकारी योजना & जॉब्स</a><span>›</span><span>आयु कैलकुलेटर</span></nav>
+    <div class="sh"><h1>🧮 सरकारी नौकरी आयु कैलकुलेटर</h1><span class="sm">100% फ्री टूल</span></div>
+
+    <div class="stat" style="max-width:100%">
+      <p style="margin-top:0;font-size:15px;color:var(--mut)">अपनी जन्म तिथि (DOB) और भर्ती नोटिफिकेशन की कट-ऑफ तिथि डालकर सटीक आयु (वर्ष, माह, दिन) देखें:</p>
+      <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:14px 0">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">
+          <span>जन्म तिथि (Date of Birth)</span>
+          <input id="acDob" type="date" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:15px">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">
+          <span>कट-ऑफ तिथि (Age As On)</span>
+          <input id="acAsOn" type="date" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:15px">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">
+          <span>श्रेणी (आयु छूट)</span>
+          <select id="acCat" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--br);background:var(--soft);color:var(--fg);font:inherit;font-size:15px">
+            <option value="0">General / EWS (कोई छूट नहीं)</option>
+            <option value="3">OBC (NCL) (+3 वर्ष छूट)</option>
+            <option value="5">SC / ST (+5 वर्ष छूट)</option>
+            <option value="10">PwBD / दिव्यांग (+10 वर्ष छूट)</option>
+          </select>
+        </label>
+      </div>
+      <button id="acCalc" type="button" class="btn-more" style="margin:8px 0 0;min-height:44px;width:100%">आयु गणना करें →</button>
+
+      <div id="acOut" hidden style="margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--br);border-left:4px solid #059669">
+        <div id="acAge" style="font-size:20px;font-weight:800;color:var(--fg);margin-bottom:6px"></div>
+        <div id="acMeta" style="font-size:14px;color:var(--mut);line-height:1.7"></div>
+      </div>
+      <p id="acErr" hidden style="margin-top:12px;color:#dc2626;font-weight:700;font-size:14px"></p>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  var dob=document.getElementById('acDob'),ason=document.getElementById('acAsOn'),cat=document.getElementById('acCat');
+  var btn=document.getElementById('acCalc'),out=document.getElementById('acOut'),ageEl=document.getElementById('acAge'),metaEl=document.getElementById('acMeta'),errEl=document.getElementById('acErr');
+  if(ason&&!ason.value){ason.value=new Date().toISOString().slice(0,10)}
+  function calc(){
+    errEl.hidden=true;out.hidden=true;
+    if(!dob.value||!ason.value){errEl.textContent='कृपया जन्म तिथि और कट-ऑफ तिथि दोनों चुनें।';errEl.hidden=false;return}
+    var d1=new Date(dob.value+'T00:00:00'),d2=new Date(ason.value+'T00:00:00');
+    if(isNaN(d1)||isNaN(d2)||d1>d2){errEl.textContent='जन्म तिथि, कट-ऑफ तिथि से पहले की होनी चाहिए।';errEl.hidden=false;return}
+    var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();
+    if(d<0){var pm=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();d+=pm;m--}
+    if(m<0){m+=12;y--}
+    var relax=parseInt(cat.value||'0',10)||0;
+    var daysTotal=Math.floor((d2-d1)/86400000);
+    ageEl.textContent='आपकी आयु: '+y+' वर्ष, '+m+' माह, '+d+' दिन';
+    var checks=[
+      {l:'18–25 वर्ष सीमा',max:25+relax},{l:'18–27 वर्ष (SSC CHSL/MTS)',max:27+relax},
+      {l:'18–30 वर्ष (SSC CGL/बैंक)',max:30+relax},{l:'21–32 वर्ष (UPSC/PCS)',max:32+relax}
+    ].map(function(c){
+      var minAge=c.l.indexOf('21')===0?21:18;
+      var ok=y>=minAge&&(y<c.max||(y===c.max&&m===0&&d===0));
+      return (ok?'✅ ':'❌ ')+c.l+(relax?' (छूट सहित अधिकतम '+c.max+' वर्ष)':'');
+    }).join('<br>');
+    metaEl.innerHTML='कुल दिन: <b>'+daysTotal.toLocaleString('en-IN')+' दिन</b><br><br><strong>सामान्य सरकारी परीक्षा पात्रता (अनुमानित):</strong><br>'+checks;
+    out.hidden=false;
+  }
+  if(btn)btn.onclick=calc;
+})();
+</script>
+</Base>

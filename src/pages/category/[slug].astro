@@ -39,7 +39,10 @@ const subTabs = c.k === 'Sarkari'
   {c.k === 'Sarkari' && HAS_WA_CHANNEL && (
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--br);border-left:4px solid #16a34a;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <span><strong>📲 WhatsApp Job Alert:</strong> नई भर्ती, एडमिट कार्ड व रिज़ल्ट तुरंत पाएं</span>
-      <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:13px">जॉइन करें →</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="/age-calculator/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--card);border:1px solid var(--br);color:var(--fg);font-weight:700;font-size:13px">🧮 आयु कैलकुलेटर</a>
+        <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:13px">जॉइन करें →</a>
+      </div>
     </div>
   )}
   {activeDeadlines.length > 0 && (
@@ -55,6 +58,16 @@ const subTabs = c.k === 'Sarkari'
       {subTabs.map((t, idx) => (
         <button type="button" class={`ctab ${idx === 0 ? 'on' : ''}`} style="min-height:44px" data-fk={t.k} data-fre={t.re} role="tab">{t.l}</button>
       ))}
+    </div>
+  )}
+  {c.k === 'Sarkari' && (
+    <div class="ctabs" id="jobDeptTabs" role="tablist" aria-label="विभाग फ़िल्टर" style="margin-top:-6px">
+      <button type="button" class="ctab on" style="min-height:38px;font-size:12.5px" data-dk="all" data-dre="">सभी विभाग</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="rail" data-dre="रेलवे|rrb|rrc|ntpc|ग्रुप\s*d">🚆 रेलवे</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="ssc" data-dre="ssc|cgl|chsl|mts|स्टेनोग्राफर|gd">📝 SSC</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="bank" data-dre="बैंक|ibps|sbi|rbi|uiic|sebi|बैंकिंग">🏦 बैंक/वित्त</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="police" data-dre="पुलिस|constable|कांस्टेबल|अग्निवीर|agniveer|सेना|bsf|crpf">👮 पुलिस/डिफेंस</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="teach" data-dre="शिक्षक|ctet|tet|dsssb|tgt|pgt|प्रोफेसर">👩‍🏫 शिक्षक</button>
     </div>
   )}
   {list.length === 0 ? (
@@ -78,20 +91,41 @@ const subTabs = c.k === 'Sarkari'
       if(hid.length<=15)b.remove();
     };
   }
-  var ft=document.getElementById('catFilterTabs');
+  var ft=document.getElementById('catFilterTabs'),dt=document.getElementById('jobDeptTabs');
+  var curFk='all',curFre=null,curDk='all',curDre=null;
+  function applyFilters(){
+    var cards=[].slice.call(document.querySelectorAll('[data-card-item]'));
+    var vis=0;
+    cards.forEach(function(card,idx){
+      if(curFk==='all'&&curDk==='all'){card.hidden=idx>=15;return}
+      var h2=card.querySelector('h2'),p=card.querySelector('p');
+      var txt=((h2?h2.textContent:'')+' '+(p?p.textContent:'')).trim();
+      var ok1=!curFre||curFre.test(txt);
+      var ok2=!curDre||curDre.test(txt);
+      var show=ok1&&ok2;
+      card.hidden=!show;
+      if(show)vis++;
+    });
+    if(b)b.hidden=(curFk!=='all'||curDk!=='all');
+  }
   if(ft){
     ft.addEventListener('click',function(e){
       var btn=e.target.closest('[data-fk]');if(!btn)return;
-      var k=btn.getAttribute('data-fk'),reStr=btn.getAttribute('data-fre')||'';
+      curFk=btn.getAttribute('data-fk');
+      var reStr=btn.getAttribute('data-fre')||'';
+      curFre=reStr?new RegExp(reStr,'i'):null;
       ft.querySelectorAll('[data-fk]').forEach(function(x){x.classList.toggle('on',x===btn)});
-      var re=reStr?new RegExp(reStr,'i'):null;
-      var cards=[].slice.call(document.querySelectorAll('[data-card-item]'));
-      cards.forEach(function(card,idx){
-        if(k==='all'){card.hidden=idx>=15;return}
-        var txt=card.textContent||'';
-        card.hidden=!re.test(txt);
-      });
-      if(b)b.hidden=(k!=='all');
+      applyFilters();
+    });
+  }
+  if(dt){
+    dt.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-dk]');if(!btn)return;
+      curDk=btn.getAttribute('data-dk');
+      var reStr=btn.getAttribute('data-dre')||'';
+      curDre=reStr?new RegExp(reStr,'i'):null;
+      dt.querySelectorAll('[data-dk]').forEach(function(x){x.classList.toggle('on',x===btn)});
+      applyFilters();
     });
   }
 })();
