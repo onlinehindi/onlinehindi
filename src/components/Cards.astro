@@ -19,7 +19,7 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
   return (<>
     <article class="card" id={n.slug} hidden={isHidden} data-card-item style={`border-top:3px solid ${accent}`}>
       <div class="im">
-        <img src={coverImg(n, 600, 340)} srcset={imgSrcSet(n)} sizes={CARD_IMG_SIZES} alt={cardTitle} loading="lazy" decoding="async" width="600" height="340" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">
+        <img src={coverImg(n, 600, 340)} srcset={imgSrcSet(n, true)} sizes={CARD_IMG_SIZES} alt={cardTitle} loading="lazy" decoding="async" width="600" height="340" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">
         <span class="chip" style={`background:${accent}`}>{lab[n.cat] || ''}</span>
         {(n.aiImg || n.image_type === 'ai') ? <span class="aibadge">AI Image</span> : (realPhoto && <span class="brand-wm">{n.imageCredit || 'OnlineHindi'}</span>)}
       </div>

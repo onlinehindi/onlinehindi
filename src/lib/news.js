@@ -62,12 +62,13 @@ export const CARD_IMG_SIZES = '(max-width: 640px) 100vw, (max-width: 1100px) 50v
 export const HERO_IMG_SIZES = '(max-width: 900px) 100vw, 760px';
 
 /** Build zero-404 responsive srcset (400w, 800w, 1200w) for local WebP or resizable remote images. */
-export function imgSrcSet(n) {
+export function imgSrcSet(n, preferSmall = false) {
   const src = String(n?.img || '').trim();
   if (!src || isFallbackImg(src)) return undefined;
   if (/^\/img\/[^/]+\.webp$/i.test(src)) {
     const src400 = src.replace(/\.webp$/i, '-400.webp');
     const has400 = fs.existsSync(path.join(process.cwd(), 'public', src400.slice(1)));
+    if (preferSmall && has400) return `${src400} 600w, ${src} 1200w`;
     return `${has400 ? src400 : src} 400w, ${src} 800w, ${src} 1200w`;
   }
   const s400 = sized(src, 400, 225);

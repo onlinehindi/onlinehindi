@@ -124,7 +124,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       <div class="sstrip">
         {storyItems.map(n => (
           <a class="scard" href={`/stories/${n.slug}/`} style={!n.img ? `background:linear-gradient(135deg,#0f172a,${col[n.cat] || '#d90429'})` : ''}>
-            {n.img && <img src={coverImg(n, 400, 225)} srcset={imgSrcSet(n)} sizes="160px" alt={n.title} width="156" height="150" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">}
+            {n.img && <img src={coverImg(n, 400, 225)} srcset={imgSrcSet(n, true)} sizes="160px" alt={n.title} width="156" height="150" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">}
             <div class="ov"></div>
             <h4>{n.title}</h4>
           </a>
