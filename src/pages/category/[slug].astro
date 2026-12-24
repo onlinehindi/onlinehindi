@@ -4,6 +4,7 @@ import Cards from '../../components/Cards.astro';
 import Rates from '../../components/Rates.astro';
 import { items } from '../../lib/news.js';
 import { CATS } from '../../cats.js';
+import { WA_CHANNEL_URL, HAS_WA_CHANNEL } from '../../config/site.js';
 
 export const getStaticPaths = () => CATS.filter(c => c.s !== 'latest').map(c => ({ params: { slug: c.s }, props: { c } }));
 
@@ -16,7 +17,7 @@ const subTabs = c.k === 'Sarkari'
   ? [
       { k: 'all', l: '🔥 सभी', re: '' },
       { k: 'jobs', l: '🆕 लेटेस्ट जॉब्स', re: 'भर्ती|वैकेंसी|नौकरी|रिक्ति|आवेदन|recruitment|vacancy|ssc|rrb|upsc|ibps|police|agniveer|dsssb' },
-      { k: 'admit', l: '🎫 एडमिट कार्ड', re: 'एडमिट|प्रवेश पत्र|admit|exam date|परीक्षा तिथि|कब होगी परीक्षा' },
+      { k: 'admit', l: '🎫 एडमिट कार्ड', re: 'एडमिट|प्रवेश पत्र|हॉल टिकट|परीक्षा तिथि|परीक्षा कार्यक्रम|एग्जाम डेट|साइको टेस्ट|कब होगी परीक्षा|admit|exam date|hall ticket|schedule' },
       { k: 'result', l: '📊 रिज़ल्ट', re: 'रिज़ल्ट|रिजल्ट|परिणाम|कट ऑफ|मेरिट|आंसर की|result|cutoff|merit' },
       { k: 'yojana', l: '🏛️ सरकारी योजना', re: 'योजना|राशन|पेंशन|किसान|आयुष्मान|छात्रवृत्ति|सब्सिडी|लाड़ली|उज्ज्वला|पीएम' }
     ]
@@ -35,6 +36,12 @@ const subTabs = c.k === 'Sarkari'
 <div>
   <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
   <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
+  {c.k === 'Sarkari' && HAS_WA_CHANNEL && (
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--br);border-left:4px solid #16a34a;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
+      <span><strong>📲 WhatsApp Job Alert:</strong> नई भर्ती, एडमिट कार्ड व रिज़ल्ट तुरंत पाएं</span>
+      <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:13px">जॉइन करें →</a>
+    </div>
+  )}
   {activeDeadlines.length > 0 && (
     <div style="background:var(--soft);border:1px solid var(--br);border-left:4px solid #059669;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.65">
       <strong style="display:block;color:#059669;margin-bottom:4px">⏰ मुख्य तिथियाँ व अपडेट्स</strong>

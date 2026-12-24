@@ -26,6 +26,28 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
       <div class="bd">
         <h2><a class="cl" href={newsPath(n)}>{cardTitle}</a></h2>
         {n.summary && <p>{n.summary}</p>}
+        {displayCatKey === 'Sarkari' && (() => {
+          const t = String(n.title || '');
+          const kind = /रिज़ल्ट|रिजल्ट|परिणाम|कट ऑफ|मेरिट|आंसर की|result/i.test(t)
+            ? '📊 रिज़ल्ट'
+            : /एडमिट|प्रवेश पत्र|हॉल टिकट|परीक्षा तिथि|कार्यक्रम|साइको टेस्ट|admit|exam date/i.test(t)
+              ? '🎫 एडमिट कार्ड'
+              : /योजना|राशन|पेंशन|किसान|आयुष्मान|छात्रवृत्ति|सब्सिडी|लाड़ली/i.test(t)
+                ? '🏛️ योजना'
+                : '🆕 भर्ती';
+          const j = n.jobInfo || {};
+          const dl = n.deadline?.lastDate || j.dates || '';
+          const cut = (v, m = 28) => { const s = String(v || '').trim(); return s.length > m ? s.slice(0, m - 1) + '…' : s; };
+          return (
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;font-size:11.5px;line-height:1.35">
+              <span style="padding:3px 8px;border-radius:99px;background:var(--tint);color:var(--ac);font-weight:700;border:1px solid rgba(217,4,41,.2)">{kind}</span>
+              {j.eligibility && <span style="padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--fg);font-weight:600;border:1px solid var(--br)">🎓 {cut(j.eligibility)}</span>}
+              {j.vacancies && <span style="padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--fg);font-weight:600;border:1px solid var(--br)">👥 {cut(j.vacancies, 22)}</span>}
+              {dl && <span style="padding:3px 8px;border-radius:99px;background:var(--soft);color:#059669;font-weight:700;border:1px solid rgba(5,150,105,.25)">📅 {cut(dl, 24)}</span>}
+              <a href={newsPath(n)} style="position:relative;z-index:2;margin-left:auto;padding:3px 10px;border-radius:99px;background:#16a34a;color:#fff;font-weight:700">विवरण →</a>
+            </div>
+          );
+        })()}
         <div class="ft">
           <a href={authorHref(author)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {author.nameHi || author.name}</a>
           <span style="display:inline-flex;gap:6px;align-items:center">
