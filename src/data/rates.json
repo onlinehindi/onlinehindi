@@ -1,22 +1,22 @@
 {
- "updated": "24/12/2026, 11:57:54 pm",
+ "updated": "25/12/2026, 2:55:06 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,515",
-   "raw": 108515,
+   "v": "₹1,08,645",
+   "raw": 108645,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,399",
-   "raw": 99399,
+   "v": "₹99,519",
+   "raw": 99519,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,195",
-   "raw": 127195,
+   "v": "₹1,27,322",
+   "raw": 127322,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,37,703",
+   "v": "₹44,98,468",
    "cat": "market"
   },
   {
@@ -56,30 +56,30 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.53",
+   "v": "$80.93",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 270,
+   "temp": 16,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 248,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 24,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 152,
+   "temp": 23,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 153,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 232,
@@ -90,7 +90,7 @@
    "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 237,
+   "aqi": 240,
    "aqiText": "बेहद खराब"
   },
   {
@@ -98,23 +98,20 @@
    "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 165,
+   "aqi": 161,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 19,
+   "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 96,
+   "aqi": 93,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Bengal 424/8 v Keralam 276/10 *",
-  "[Live] Karnataka 371/5 v Puducherry 316/8 *",
-  "[Live] Uttar Pradesh 326/8 v Assam 274/10 *",
-  "[Live] Uttarakhand 155/3 * v Bihar 151/10",
-  "[Live] Gujarat 307/9 * v Jharkhand 310/8"
+  "[Live] India 191/8 v Sri Lanka 161/7 *",
+  "[Live] Bengaluru Strikers 85/10 * v Tiigers Of Kolkata 152/7"
  ]
 }
