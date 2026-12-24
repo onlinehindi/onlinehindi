@@ -1,22 +1,22 @@
 {
- "updated": "24/12/2026, 6:01:06 am",
+ "updated": "24/12/2026, 9:09:25 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,058",
-   "raw": 108058,
+   "v": "₹1,08,570",
+   "raw": 108570,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,981",
-   "raw": 98981,
+   "v": "₹99,450",
+   "raw": 99450,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,512",
-   "raw": 125512,
+   "v": "₹1,25,922",
+   "raw": 125922,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,76,150",
+   "v": "₹43,64,757",
    "cat": "market"
   },
   {
@@ -51,70 +51,70 @@
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,526",
+   "v": "25,490.45",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.25",
+   "v": "$81.19",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 439,
+   "aqi": 406,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 22,
+   "temp": 24,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 154,
+   "aqi": 153,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 13,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 243,
+   "aqi": 242,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 13,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 236,
+   "aqi": 235,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 15,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 173,
+   "aqi": 171,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 109,
+   "aqi": 104,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Result] Bengal v Keralam",
-  "[Result] Karnataka v Puducherry",
-  "[Result] Uttar Pradesh v Assam",
+  "[Live] Bengal 1 * v Keralam",
+  "[Live] Karnataka 11 * v Puducherry",
+  "[Live] Uttar Pradesh 5 * v Assam",
   "[Result] Uttarakhand v Bihar",
-  "[Result] Gujarat v Jharkhand"
+  "[Live] Gujarat v Jharkhand 7 *"
  ]
 }
