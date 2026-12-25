@@ -48,6 +48,22 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
             </div>
           );
         })()}
+        {displayCatKey === 'Technology' && (() => {
+          const txt = `${n.title || ''} ${n.summary || ''}`;
+          const tBadge = /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test(txt)
+            ? { l: '🔐 साइबर अलर्ट', bg: 'var(--tint)', fg: 'var(--ac)', br: 'rgba(217,4,41,.2)' }
+            : /\bai\b|एआई|आर्टिफिशियल|chatgpt|gemini|गूगल|एप|ऐप|whatsapp|व्हाट्सएप|डिजिटल/i.test(txt)
+              ? { l: '🤖 AI & ऐप्स', bg: 'var(--soft)', fg: '#4338ca', br: 'rgba(67,56,202,.25)' }
+              : /स्मार्टफोन|फोन|मोबाइल|iphone|आईफोन|सैमसंग|samsung|oppo|ओप्पो|vivo|xiaomi|redmi|realme|oneplus|5g|बैटरी|कैमरा/i.test(txt)
+                ? { l: '📱 स्मार्टफोन', bg: 'var(--soft)', fg: '#0f766e', br: 'rgba(15,118,110,.25)' }
+                : { l: '💡 टिप्स & डील्स', bg: 'var(--soft)', fg: 'var(--fg)', br: 'var(--br)' };
+          return (
+            <div data-jpills style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;font-size:11.5px;line-height:1.35">
+              <span style={`padding:3px 8px;border-radius:99px;background:${tBadge.bg};color:${tBadge.fg};font-weight:700;border:1px solid ${tBadge.br}`}>{tBadge.l}</span>
+              <a href={newsPath(n)} style="position:relative;z-index:2;margin-left:auto;padding:3px 10px;border-radius:99px;background:#4338ca;color:#fff;font-weight:700">पढ़ें →</a>
+            </div>
+          );
+        })()}
         <div class="ft">
           <a href={authorHref(author)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {author.nameHi || author.name}</a>
           <span style="display:inline-flex;gap:6px;align-items:center">
