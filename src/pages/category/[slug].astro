@@ -71,15 +71,6 @@ const subTabs = c.k === 'Sarkari'
       </div>
     </div>
   )}
-  {c.k === 'Tech' && (
-    <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
-      <div>
-        <strong style="color:#4338ca">💻 टेक & AI हब</strong>
-        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">📱 {techPhoneCount} स्मार्टफोन · 🤖 {techAiCount} AI/ऐप्स · 🔐 {techCyberCount} साइबर अलर्ट</span>
-      </div>
-      {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#4338ca;color:#fff;font-weight:700;font-size:13px">📲 टेक अलर्ट →</a>}
-    </div>
-  )}
   {c.k === 'Sarkari' && (nbJobs.length > 0 || nbAdmit.length > 0 || nbResult.length > 0) && (
     <div id="jobNoticeBoard" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
       {nbJobs.length > 0 && (
@@ -123,15 +114,6 @@ const subTabs = c.k === 'Sarkari'
       ))}
     </div>
   )}
-  {c.k === 'Tech' && (
-    <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
-      <div>
-        <strong style="color:#4338ca">💻 टेक & AI हब</strong>
-        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">📱 {techPhoneCount} स्मार्टफोन · 🤖 {techAiCount} AI/ऐप्स · 🔐 {techCyberCount} साइबर अलर्ट</span>
-      </div>
-      {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#4338ca;color:#fff;font-weight:700;font-size:13px">📲 टेक अलर्ट →</a>}
-    </div>
-  )}
   {c.k === 'Sarkari' && (
     <div class="ctabs" id="jobDeptTabs" role="tablist" aria-label="विभाग फ़िल्टर" style="margin-top:-6px">
       <button type="button" class="ctab on" style="min-height:38px;font-size:12.5px" data-dk="all" data-dre="">सभी विभाग</button>
@@ -140,15 +122,6 @@ const subTabs = c.k === 'Sarkari'
       <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="bank" data-dre="बैंक|ibps|sbi|rbi|uiic|sebi|बैंकिंग">🏦 बैंक/वित्त</button>
       <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="police" data-dre="पुलिस|constable|कांस्टेबल|अग्निवीर|agniveer|सेना|bsf|crpf">👮 पुलिस/डिफेंस</button>
       <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="teach" data-dre="शिक्षक|ctet|tet|dsssb|tgt|pgt|प्रोफेसर">👩‍🏫 शिक्षक</button>
-    </div>
-  )}
-  {c.k === 'Tech' && (
-    <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
-      <div>
-        <strong style="color:#4338ca">💻 टेक & AI हब</strong>
-        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">📱 {techPhoneCount} स्मार्टफोन · 🤖 {techAiCount} AI/ऐप्स · 🔐 {techCyberCount} साइबर अलर्ट</span>
-      </div>
-      {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#4338ca;color:#fff;font-weight:700;font-size:13px">📲 टेक अलर्ट →</a>}
     </div>
   )}
   {c.k === 'Sarkari' && (
@@ -167,15 +140,6 @@ const subTabs = c.k === 'Sarkari'
       <Cards items={list} hiddenAfter={15} displayCatKey={c.k} />
       {list.length > 15 && <button id="catMore" class="btn-more" type="button">और {c.h} खबरें देखें ↓</button>}
     </>
-  )}
-  {c.k === 'Tech' && (
-    <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
-      <div>
-        <strong style="color:#4338ca">💻 टेक & AI हब</strong>
-        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">📱 {techPhoneCount} स्मार्टफोन · 🤖 {techAiCount} AI/ऐप्स · 🔐 {techCyberCount} साइबर अलर्ट</span>
-      </div>
-      {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#4338ca;color:#fff;font-weight:700;font-size:13px">📲 टेक अलर्ट →</a>}
-    </div>
   )}
   {c.k === 'Sarkari' && (
     <section id="jobOfficialPortals" aria-label="प्रमुख आधिकारिक पोर्टल्स" style="margin-top:18px;background:var(--card);border:1px solid var(--br);border-top:3px solid #0f766e;border-radius:12px;padding:12px 14px">
