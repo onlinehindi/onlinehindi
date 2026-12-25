@@ -16,9 +16,9 @@ const activeDeadlines = c.k === 'Sarkari'
 const nbAdmit = c.k === 'Sarkari' ? list.filter(n => /एडमिट|प्रवेश पत्र|हॉल टिकट|परीक्षा तिथि|कार्यक्रम|साइको टेस्ट|exam city|admit|exam date/i.test(n.title || '')).slice(0, 4) : [];
 const nbResult = c.k === 'Sarkari' ? list.filter(n => /रिज़ल्ट|रिजल्ट|परिणाम|कट ऑफ|मेरिट|आंसर की|result|cutoff|merit/i.test(n.title || '')).slice(0, 4) : [];
 const nbJobs = c.k === 'Sarkari' ? list.filter(n => !nbAdmit.includes(n) && !nbResult.includes(n) && /भर्ती|वैकेंसी|नौकरी|रिक्ति|आवेदन|पदों|recruitment|vacancy/i.test(n.title || '')).slice(0, 4) : [];
-const techPhoneCount = c.k === 'Technology' ? list.filter(n => /स्मार्टफोन|फोन|मोबाइल|iphone|आईफोन|सैमसंग|samsung|oppo|ओप्पो|vivo|xiaomi|redmi|realme|oneplus|5g|बैटरी|कैमरा/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
-const techAiCount = c.k === 'Technology' ? list.filter(n => /\bai\b|एआई|आर्टिफिशियल|chatgpt|gemini|गूगल|एप|ऐप|whatsapp|व्हाट्सएप|डिजिटल/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
-const techCyberCount = c.k === 'Technology' ? list.filter(n => /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const techPhoneCount = c.k === 'Tech' ? list.filter(n => /स्मार्टफोन|फोन|मोबाइल|iphone|आईफोन|सैमसंग|samsung|oppo|ओप्पो|vivo|xiaomi|redmi|realme|oneplus|5g|बैटरी|कैमरा/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const techAiCount = c.k === 'Tech' ? list.filter(n => /\bai\b|एआई|आर्टिफिशियल|chatgpt|gemini|गूगल|एप|ऐप|whatsapp|व्हाट्सएप|डिजिटल/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const techCyberCount = c.k === 'Tech' ? list.filter(n => /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const subTabs = c.k === 'Sarkari'
   ? [
       { k: 'all', l: '🔥 सभी', re: '' },
@@ -35,7 +35,7 @@ const subTabs = c.k === 'Sarkari'
           { k: 'gurugram', l: 'गुरुग्राम', re: 'गुरुग्राम|गुड़गांव|gurugram|gurgaon|मानेसर' },
           { k: 'ghaziabad', l: 'गाज़ियाबाद / फरीदाबाद', re: 'गाज़ियाबाद|गाजियाबाद|फरीदाबाद|ghaziabad|faridabad|इंदिरापुरम|साहिबाबाद' }
         ]
-      : (c.k === 'Technology'
+      : (c.k === 'Tech'
           ? [
               { k: 'all', l: '🔥 सभी', re: '' },
               { k: 'phone', l: '📱 स्मार्टफोन', re: 'स्मार्टफोन|फोन|मोबाइल|iphone|आईफोन|सैमसंग|samsung|oppo|ओप्पो|vivo|xiaomi|redmi|realme|oneplus|5g|बैटरी|कैमरा' },
@@ -50,7 +50,7 @@ const subTabs = c.k === 'Sarkari'
 <div>
   <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
   <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
-  {c.k === 'Technology' && (
+  {c.k === 'Tech' && (
     <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <div>
         <strong style="color:#4338ca">💻 टेक & AI हब</strong>
@@ -71,7 +71,7 @@ const subTabs = c.k === 'Sarkari'
       </div>
     </div>
   )}
-  {c.k === 'Technology' && (
+  {c.k === 'Tech' && (
     <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <div>
         <strong style="color:#4338ca">💻 टेक & AI हब</strong>
@@ -123,7 +123,7 @@ const subTabs = c.k === 'Sarkari'
       ))}
     </div>
   )}
-  {c.k === 'Technology' && (
+  {c.k === 'Tech' && (
     <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <div>
         <strong style="color:#4338ca">💻 टेक & AI हब</strong>
@@ -142,7 +142,7 @@ const subTabs = c.k === 'Sarkari'
       <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="teach" data-dre="शिक्षक|ctet|tet|dsssb|tgt|pgt|प्रोफेसर">👩‍🏫 शिक्षक</button>
     </div>
   )}
-  {c.k === 'Technology' && (
+  {c.k === 'Tech' && (
     <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <div>
         <strong style="color:#4338ca">💻 टेक & AI हब</strong>
@@ -168,7 +168,7 @@ const subTabs = c.k === 'Sarkari'
       {list.length > 15 && <button id="catMore" class="btn-more" type="button">और {c.h} खबरें देखें ↓</button>}
     </>
   )}
-  {c.k === 'Technology' && (
+  {c.k === 'Tech' && (
     <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <div>
         <strong style="color:#4338ca">💻 टेक & AI हब</strong>

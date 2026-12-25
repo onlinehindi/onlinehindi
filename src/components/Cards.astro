@@ -48,7 +48,7 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
             </div>
           );
         })()}
-        {displayCatKey === 'Technology' && (() => {
+        {displayCatKey === 'Tech' && (() => {
           const txt = `${n.title || ''} ${n.summary || ''}`;
           const tBadge = /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test(txt)
             ? { l: '🔐 साइबर अलर्ट', bg: 'var(--tint)', fg: 'var(--ac)', br: 'rgba(217,4,41,.2)' }

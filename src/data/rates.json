@@ -1,5 +1,5 @@
 {
- "updated": "25/12/2026, 6:05:56 pm",
+ "updated": "25/12/2026, 6:37:04 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,79,777",
+   "v": "₹46,42,207",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 21,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 191,
@@ -71,15 +71,15 @@
   },
   {
    "city": "मुंबई",
-   "temp": 26,
+   "temp": 25,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 185,
+   "aqi": 193,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 22,
+   "temp": 21,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 233,
@@ -95,23 +95,23 @@
   },
   {
    "city": "जयपुर",
-   "temp": 23,
+   "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 147,
+   "aqi": 146,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 25,
+   "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 120,
+   "aqi": 122,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] India 191/8 v Sri Lanka 161/7 *",
-  "[Live] Bengaluru Strikers 85/10 * v Tiigers Of Kolkata 152/7"
+  "[Result] Australia v New Zealand",
+  "[Result] Sydney Sixers v Brisbane Heat"
  ]
 }
