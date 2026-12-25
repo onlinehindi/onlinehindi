@@ -1,5 +1,5 @@
 {
- "updated": "25/12/2026, 9:00:43 pm",
+ "updated": "25/12/2026, 11:59:14 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,87,042",
+   "v": "₹46,00,527",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 19,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 190,
@@ -71,47 +71,48 @@
   },
   {
    "city": "मुंबई",
-   "temp": 24,
+   "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 182,
-   "aqiText": "खराब"
+   "aqi": 136,
+   "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 19,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 233,
+   "temp": 17,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 232,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 18,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 276,
+   "aqi": 270,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 20,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 142,
+   "temp": 19,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 136,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 21,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 124,
+   "aqi": 128,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
   "[Result] Australia v New Zealand",
-  "[Result] Sydney Sixers v Brisbane Heat"
+  "[Result] Sydney Sixers v Brisbane Heat",
+  "[Result] Perth Scorchers v Melbourne Stars"
  ]
 }
