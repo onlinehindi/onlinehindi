@@ -386,13 +386,25 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
     }
     const ARCHIVE_NOISE = /(?:19[0-8]\d|18\d\d|johnson|kennedy|nixon|reagan|swearing[_ -]?in|oath[_ -]?of[_ -]?office|assassination|signature|coat[_ -]?of[_ -]?arms|emblem|flag[_ -]?of|map[_ -]?of)/i;
     const qWords = q.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+    const isWikiFreeLicense = async (lang, fileName) => {
+      if (!fileName) return '';
+      try {
+        const lu = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(fileName)}&prop=imageinfo&iiprop=extmetadata&format=json`;
+        const lj = await (await fetch(lu, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(6000) })).json();
+        const fp = Object.values(lj?.query?.pages || {})[0];
+        const lic = String(fp?.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value || '').trim();
+        if (/non-free|fair use|all rights reserved/i.test(lic)) return '';
+        if (fp?.imagerepository === 'local' && !/^(cc|pd|public domain|cc0|gfdl|mit|bsd|attribution)/i.test(lic)) return '';
+        return lic || 'CC / Public Domain';
+      } catch { return ''; }
+    };
     if (!remoteUrl) {
       for (const lang of ['en', 'hi']) {
         try {
-          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&pithumbsize=900&format=json`;
+          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&piprop=thumbnail|name&pithumbsize=900&format=json`;
           const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
           const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
-          let fallbackSrc = '';
+          let fallbackSrc = '', fallbackLic = '';
           for (const p of pages) {
             const src = p?.thumbnail?.source || '';
             const pTitle = String(p?.title || '');
@@ -402,12 +414,14 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
             const h = p?.thumbnail?.height || 1;
             const ratio = w / h;
             if (src && !BAD_IMG.test(src) && w >= 420) {
-              if (ratio >= 1.15) { remoteUrl = src; break; }
-              if (!fallbackSrc && ratio >= 0.75) fallbackSrc = src;
+              const lic = await isWikiFreeLicense(lang, p?.pageimage || '');
+              if (!lic) continue;
+              if (ratio >= 1.15) { remoteUrl = src; imageLicense = lic; break; }
+              if (!fallbackSrc && ratio >= 0.75) { fallbackSrc = src; fallbackLic = lic; }
             }
           }
-          if (!remoteUrl && fallbackSrc) remoteUrl = fallbackSrc;
-          if (remoteUrl) { imageSource = 'Wikipedia'; imageLicense = 'CC / Public Domain'; break; }
+          if (!remoteUrl && fallbackSrc) { remoteUrl = fallbackSrc; imageLicense = fallbackLic; }
+          if (remoteUrl) { imageSource = 'Wikipedia'; if (!imageLicense) imageLicense = 'CC / Public Domain'; break; }
         } catch {}
       }
     }
