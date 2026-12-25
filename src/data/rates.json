@@ -1,5 +1,5 @@
 {
- "updated": "25/12/2026, 11:59:14 pm",
+ "updated": "26/12/2026, 2:55:55 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,00,527",
+   "v": "₹45,96,618",
    "cat": "market"
   },
   {
@@ -63,10 +63,10 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 190,
+   "aqi": 188,
    "aqiText": "खराब"
   },
   {
@@ -74,43 +74,45 @@
    "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 136,
+   "aqi": 133,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 232,
+   "aqi": 233,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 270,
+   "aqi": 259,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 19,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 136,
+   "aqi": 129,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 20,
+   "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 128,
+   "aqi": 130,
    "aqiText": "मध्यम"
   }
  ],
  "cricket": [
+  "[Result] Ahmedabad Lions v Falcon Risers Hyderabad",
+  "[Result] Bengaluru Strikers v Srinagar Ke Veer",
   "[Result] Australia v New Zealand",
   "[Result] Sydney Sixers v Brisbane Heat",
   "[Result] Perth Scorchers v Melbourne Stars"
