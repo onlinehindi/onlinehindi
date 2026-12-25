@@ -104,6 +104,15 @@ const subTabs = c.k === 'Sarkari'
       <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-dk="teach" data-dre="शिक्षक|ctet|tet|dsssb|tgt|pgt|प्रोफेसर">👩‍🏫 शिक्षक</button>
     </div>
   )}
+  {c.k === 'Sarkari' && (
+    <div class="ctabs" id="jobQualTabs" role="tablist" aria-label="योग्यता फ़िल्टर" style="margin-top:-6px">
+      <button type="button" class="ctab on" style="min-height:38px;font-size:12.5px" data-qk="all" data-qre="">🎓 सभी योग्यता</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-qk="10th" data-qre="10वीं|10th|मैट्रिक|दसवीं|matric">10वीं पास</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-qk="12th" data-qre="12वीं|12th|इंटर|बारहवीं">12वीं पास</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-qk="grad" data-qre="ग्रेजुएट|स्नातक|डिग्री|b\.?tech|b\.?e|graduate|degree|llb|mba|b\.?ed">ग्रेजुएट / डिग्री</button>
+      <button type="button" class="ctab" style="min-height:38px;font-size:12.5px" data-qk="iti" data-qre="iti|आईटीआई|डिप्लोमा|diploma|अप्रेंटिस|apprentice|पॉलिटेक्निक">ITI / डिप्लोमा</button>
+    </div>
+  )}
   {list.length === 0 ? (
     <p class="empty">इस श्रेणी की खबरें जल्द आएंगी।</p>
   ) : (
@@ -111,6 +120,19 @@ const subTabs = c.k === 'Sarkari'
       <Cards items={list} hiddenAfter={15} displayCatKey={c.k} />
       {list.length > 15 && <button id="catMore" class="btn-more" type="button">और {c.h} खबरें देखें ↓</button>}
     </>
+  )}
+  {c.k === 'Sarkari' && (
+    <section id="jobOfficialPortals" aria-label="प्रमुख आधिकारिक पोर्टल्स" style="margin-top:18px;background:var(--card);border:1px solid var(--br);border-top:3px solid #0f766e;border-radius:12px;padding:12px 14px">
+      <strong style="display:block;font-size:14px;color:#0f766e;margin-bottom:8px">🏛️ प्रमुख आधिकारिक पोर्टल्स (Direct Links)</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a href="https://ssc.gov.in/" target="_blank" rel="noopener nofollow" class="qpill" style="min-height:44px">SSC (ssc.gov.in)</a>
+        <a href="https://upsc.gov.in/" target="_blank" rel="noopener nofollow" class="qpill" style="min-height:44px">UPSC (upsc.gov.in)</a>
+        <a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener nofollow" class="qpill" style="min-height:44px">रेलवे RRB</a>
+        <a href="https://www.ibps.in/" target="_blank" rel="noopener nofollow" class="qpill" style="min-height:44px">IBPS बैंकिंग</a>
+        <a href="https://www.joinindiannavy.gov.in/" target="_blank" rel="noopener nofollow" class="qpill" style="min-height:44px">भारतीय नौसेना</a>
+        <a href="https://www.mygov.in/" target="_blank" rel="noopener nofollow" class="qpill" style="min-height:44px">MyGov योजना</a>
+      </div>
+    </section>
   )}
 </div>
 <Rates />
@@ -125,22 +147,23 @@ const subTabs = c.k === 'Sarkari'
       if(hid.length<=15)b.remove();
     };
   }
-  var ft=document.getElementById('catFilterTabs'),dt=document.getElementById('jobDeptTabs');
-  var curFk='all',curFre=null,curDk='all',curDre=null;
+  var ft=document.getElementById('catFilterTabs'),dt=document.getElementById('jobDeptTabs'),qt=document.getElementById('jobQualTabs');
+  var curFk='all',curFre=null,curDk='all',curDre=null,curQk='all',curQre=null;
   function applyFilters(){
     var cards=[].slice.call(document.querySelectorAll('[data-card-item]'));
     var vis=0;
     cards.forEach(function(card,idx){
-      if(curFk==='all'&&curDk==='all'){card.hidden=idx>=15;return}
-      var h2=card.querySelector('h2'),p=card.querySelector('p');
-      var txt=((h2?h2.textContent:'')+' '+(p?p.textContent:'')).trim();
+      if(curFk==='all'&&curDk==='all'&&curQk==='all'){card.hidden=idx>=15;return}
+      var h2=card.querySelector('h2'),p=card.querySelector('p'),jp=card.querySelector('[data-jpills]');
+      var txt=((h2?h2.textContent:'')+' '+(p?p.textContent:'')+' '+(jp?jp.textContent:'')).trim();
       var ok1=!curFre||curFre.test(txt);
       var ok2=!curDre||curDre.test(txt);
-      var show=ok1&&ok2;
+      var ok3=!curQre||curQre.test(txt);
+      var show=ok1&&ok2&&ok3;
       card.hidden=!show;
       if(show)vis++;
     });
-    if(b)b.hidden=(curFk!=='all'||curDk!=='all');
+    if(b)b.hidden=(curFk!=='all'||curDk!=='all'||curQk!=='all');
   }
   if(ft){
     ft.addEventListener('click',function(e){
@@ -159,6 +182,16 @@ const subTabs = c.k === 'Sarkari'
       var reStr=btn.getAttribute('data-dre')||'';
       curDre=reStr?new RegExp(reStr,'i'):null;
       dt.querySelectorAll('[data-dk]').forEach(function(x){x.classList.toggle('on',x===btn)});
+      applyFilters();
+    });
+  }
+  if(qt){
+    qt.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-qk]');if(!btn)return;
+      curQk=btn.getAttribute('data-qk');
+      var reStr=btn.getAttribute('data-qre')||'';
+      curQre=reStr?new RegExp(reStr,'i'):null;
+      qt.querySelectorAll('[data-qk]').forEach(function(x){x.classList.toggle('on',x===btn)});
       applyFilters();
     });
   }
