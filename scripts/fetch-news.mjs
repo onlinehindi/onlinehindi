@@ -278,6 +278,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
   "deadline": { "scheme": "...", "lastDate": "...", "eligibility": "..." },
   "explainer": { "changed": "...", "impact": "...", "action": "..." },
   "jobInfo": { "org": "...", "post": "...", "vacancies": "...", "eligibility": "...", "age": "...", "fee": "...", "dates": "...", "selection": "...", "officialDomain": "..." },
+  "techInfo": { "brand": "...", "price": "...", "launch": "...", "specs": "...", "benefit": "..." },
   "imgQuery": "...",
   "isRealEvent": true,
   "isBreaking": false
@@ -300,6 +301,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 - deadline (वैकल्पिक): केवल सरकारी योजना/भर्ती/फॉर्म/तारीख वाली खबर हो और तथ्य में तारीख/पात्रता हो तो भरें, वरना null लिखें।
 - explainer (वैकल्पिक): मुख्य नीति/नियम/बदलाव वाली खबर के लिए 3 छोटे बिंदु (changed, impact, action) भरें, वरना null लिखें।
 - jobInfo (वैकल्पिक): केवल सरकारी नौकरी/भर्ती/परीक्षा/एडमिट कार्ड/रिज़ल्ट वाली खबर हो तो भरें (केवल दिए गए तथ्यों से; officialDomain जैसे ssc.gov.in, upsc.gov.in, rrbapply.gov.in), वरना null लिखें।
+- techInfo (वैकल्पिक): केवल टेक्नोलॉजी/स्मार्टफोन/गैजेट/ऐप वाली खबर हो तो दिए गए तथ्यों से भरें (brand, price, launch, specs, benefit), वरना null लिखें; कोई कीमत या स्पेक्स अपनी तरफ से न गढ़ें।
 - imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 सरल अंग्रेज़ी शब्द (फोटो खोजने के लिए)।
 
 श्रेणी: ${c.h}
@@ -522,12 +524,15 @@ bySlug['duniya'].push(...mixedDuniya);
 
 const HIGH_SEARCH_JOBS_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(SSC OR RRB OR रेलवे OR UPSC OR IBPS OR SBI OR "दिल्ली पुलिस" OR DSSSB OR "UP पुलिस" OR CTET OR अग्निवीर) (भर्ती OR वैकेंसी OR "एडमिट कार्ड" OR रिज़ल्ट OR नोटिफिकेशन) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
 const DELHI_NCR_HYPER_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(नोएडा OR "ग्रेटर नोएडा" OR गुरुग्राम OR गाज़ियाबाद OR फरीदाबाद OR "दिल्ली मेट्रो" OR DDA) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
-const [highJobs, delhiHyper] = await Promise.all([
+const TECH_BOOST_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(AI OR "5G स्मार्टफोन" OR सैमसंग OR आईफोन OR साइबर फ्रॉड OR ISRO OR "PIB टेक्नोलॉजी") when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
+const [highJobs, delhiHyper, techBoost] = await Promise.all([
   fetchRss(HIGH_SEARCH_JOBS_RSS, 12, 'sarkari-yojana-jobs'),
-  fetchRss(DELHI_NCR_HYPER_RSS, 10, 'delhi-ncr')
+  fetchRss(DELHI_NCR_HYPER_RSS, 10, 'delhi-ncr'),
+  fetchRss(TECH_BOOST_RSS, 8, 'technology')
 ]);
 bySlug['sarkari-yojana-jobs'].unshift(...highJobs.filter(a => isSarkariJobOrScheme(a.title, a.desc)));
 bySlug['delhi-ncr'].unshift(...delhiHyper);
+bySlug['technology'].unshift(...techBoost);
 const HIGH_JOB_RE = /(ssc|rrb|रेलवे|upsc|ibps|sbi|पुलिस|dsssb|ctet|agniveer|अग्निवीर|ग्रुप\s*d|ntpc|cgl|chsl|mts|gd|constable|कांस्टेबल)/i;
 const SUCCESS_STORY_RE = /(हासिल की.*रैंक|ऑल इंडिया रैंक|AIR\s*\d+|टॉपर|सफलता की कहानी|success story|मोटिवेशन|प्रेरणादायक|हाई कोर्ट|सुप्रीम कोर्ट|मांग|विवाद|धांधली|पेपर लीक)/i;
 const jobScore = t => (HIGH_JOB_RE.test(t) ? 1 : 0) - (SUCCESS_STORY_RE.test(t) ? 2 : 0);
@@ -604,6 +609,15 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
           officialUrl: safeGovUrl
         }
       : null;
+    const techInfo = (r.techInfo && typeof r.techInfo === 'object' && (r.techInfo.brand || r.techInfo.price || r.techInfo.launch || r.techInfo.specs || r.techInfo.benefit))
+      ? {
+          brand: stripSource(r.techInfo.brand || ''),
+          price: stripSource(r.techInfo.price || ''),
+          launch: stripSource(r.techInfo.launch || ''),
+          specs: stripSource(r.techInfo.specs || ''),
+          benefit: stripSource(r.techInfo.benefit || '')
+        }
+      : null;
     const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
@@ -613,6 +627,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
       ...(deadline ? { deadline } : {}),
       ...(explainer ? { explainer } : {}),
       ...(jobInfo ? { jobInfo } : {}),
+      ...(techInfo ? { techInfo } : {}),
       cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true,
       img, image_url: img || catCover(finalCat), aiImg,
       image_type: aiImg ? 'ai' : (isFallbackImg(img) ? 'own' : 'free-stock'),

@@ -137,9 +137,18 @@ export function normalize(raw) {
           officialUrl: safeGovUrl
         }
       : null;
+    const techInfo = (r.techInfo && typeof r.techInfo === 'object' && (r.techInfo.brand || r.techInfo.price || r.techInfo.launch || r.techInfo.specs || r.techInfo.benefit))
+      ? {
+          brand: clean(r.techInfo.brand || ''),
+          price: clean(r.techInfo.price || ''),
+          launch: clean(r.techInfo.launch || ''),
+          specs: clean(r.techInfo.specs || ''),
+          benefit: clean(r.techInfo.benefit || '')
+        }
+      : null;
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
-      location, deadline, explainer, jobInfo,
+      location, deadline, explainer, jobInfo, techInfo,
       date: new Date(safeTs).toISOString(),
       published_at: new Date(safeTs).toISOString(),
       img, image_url: img || catCover(cat), ai: !!r.ai, aiImg: isAiImg,
