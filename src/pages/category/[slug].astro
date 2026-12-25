@@ -13,6 +13,9 @@ const list = items.filter(n => n.cat === c.k || (Array.isArray(n.cats) && n.cats
 const activeDeadlines = c.k === 'Sarkari'
   ? list.filter(n => n.deadline?.lastDate || n.jobInfo?.dates).slice(0, 4)
   : [];
+const nbAdmit = c.k === 'Sarkari' ? list.filter(n => /एडमिट|प्रवेश पत्र|हॉल टिकट|परीक्षा तिथि|कार्यक्रम|साइको टेस्ट|exam city|admit|exam date/i.test(n.title || '')).slice(0, 4) : [];
+const nbResult = c.k === 'Sarkari' ? list.filter(n => /रिज़ल्ट|रिजल्ट|परिणाम|कट ऑफ|मेरिट|आंसर की|result|cutoff|merit/i.test(n.title || '')).slice(0, 4) : [];
+const nbJobs = c.k === 'Sarkari' ? list.filter(n => !nbAdmit.includes(n) && !nbResult.includes(n) && /भर्ती|वैकेंसी|नौकरी|रिक्ति|आवेदन|पदों|recruitment|vacancy/i.test(n.title || '')).slice(0, 4) : [];
 const subTabs = c.k === 'Sarkari'
   ? [
       { k: 'all', l: '🔥 सभी', re: '' },
@@ -36,13 +39,44 @@ const subTabs = c.k === 'Sarkari'
 <div>
   <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
   <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
-  {c.k === 'Sarkari' && HAS_WA_CHANNEL && (
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--br);border-left:4px solid #16a34a;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
-      <span><strong>📲 WhatsApp Job Alert:</strong> नई भर्ती, एडमिट कार्ड व रिज़ल्ट तुरंत पाएं</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a href="/age-calculator/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--card);border:1px solid var(--br);color:var(--fg);font-weight:700;font-size:13px">🧮 आयु कैलकुलेटर</a>
-        <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:13px">जॉइन करें →</a>
+  {c.k === 'Sarkari' && (
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #0f766e;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
+      <div>
+        <strong style="color:#0f766e">💼 जॉब्स & योजना हब</strong>
+        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">🆕 {nbJobs.length} भर्ती · 🎫 {nbAdmit.length} एडमिट कार्ड · 📊 {nbResult.length} रिज़ल्ट</span>
       </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="/age-calculator/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--soft);border:1px solid var(--br);color:var(--fg);font-weight:700;font-size:13px">🧮 आयु कैलकुलेटर</a>
+        {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;font-size:13px">📲 जॉब अलर्ट →</a>}
+      </div>
+    </div>
+  )}
+  {c.k === 'Sarkari' && (nbJobs.length > 0 || nbAdmit.length > 0 || nbResult.length > 0) && (
+    <div id="jobNoticeBoard" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
+      {nbJobs.length > 0 && (
+        <div style="background:var(--card);border:1px solid var(--br);border-top:3px solid #0f766e;border-radius:10px;padding:10px 12px">
+          <strong style="display:block;font-size:13.5px;color:#0f766e;margin-bottom:6px">🆕 लेटेस्ट जॉब्स</strong>
+          <ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.65">
+            {nbJobs.map(j => <li style="margin-bottom:4px"><a href={`/news/${j.slug}/`} style="color:var(--fg);font-weight:600">{j.title}</a></li>)}
+          </ul>
+        </div>
+      )}
+      {nbAdmit.length > 0 && (
+        <div style="background:var(--card);border:1px solid var(--br);border-top:3px solid #2563eb;border-radius:10px;padding:10px 12px">
+          <strong style="display:block;font-size:13.5px;color:#2563eb;margin-bottom:6px">🎫 एडमिट कार्ड / परीक्षा</strong>
+          <ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.65">
+            {nbAdmit.map(j => <li style="margin-bottom:4px"><a href={`/news/${j.slug}/`} style="color:var(--fg);font-weight:600">{j.title}</a></li>)}
+          </ul>
+        </div>
+      )}
+      {nbResult.length > 0 && (
+        <div style="background:var(--card);border:1px solid var(--br);border-top:3px solid #059669;border-radius:10px;padding:10px 12px">
+          <strong style="display:block;font-size:13.5px;color:#059669;margin-bottom:6px">📊 रिज़ल्ट / परिणाम</strong>
+          <ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.65">
+            {nbResult.map(j => <li style="margin-bottom:4px"><a href={`/news/${j.slug}/`} style="color:var(--fg);font-weight:600">{j.title}</a></li>)}
+          </ul>
+        </div>
+      )}
     </div>
   )}
   {activeDeadlines.length > 0 && (

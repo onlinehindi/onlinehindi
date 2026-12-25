@@ -529,7 +529,7 @@ const [highJobs, delhiHyper] = await Promise.all([
 bySlug['sarkari-yojana-jobs'].unshift(...highJobs.filter(a => isSarkariJobOrScheme(a.title, a.desc)));
 bySlug['delhi-ncr'].unshift(...delhiHyper);
 const HIGH_JOB_RE = /(ssc|rrb|रेलवे|upsc|ibps|sbi|पुलिस|dsssb|ctet|agniveer|अग्निवीर|ग्रुप\s*d|ntpc|cgl|chsl|mts|gd|constable|कांस्टेबल)/i;
-const SUCCESS_STORY_RE = /(हासिल की.*रैंक|ऑल इंडिया रैंक|AIR\s*\d+|टॉपर|सफलता की कहानी|success story|मोटिवेशन|प्रेरणादायक)/i;
+const SUCCESS_STORY_RE = /(हासिल की.*रैंक|ऑल इंडिया रैंक|AIR\s*\d+|टॉपर|सफलता की कहानी|success story|मोटिवेशन|प्रेरणादायक|हाई कोर्ट|सुप्रीम कोर्ट|मांग|विवाद|धांधली|पेपर लीक)/i;
 const jobScore = t => (HIGH_JOB_RE.test(t) ? 1 : 0) - (SUCCESS_STORY_RE.test(t) ? 2 : 0);
 bySlug['sarkari-yojana-jobs'].sort((a, b) => jobScore(b.title) - jobScore(a.title));
 
