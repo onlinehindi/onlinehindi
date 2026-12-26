@@ -1,5 +1,5 @@
 {
- "updated": "26/12/2026, 1:31:30 pm",
+ "updated": "26/12/2026, 2:55:47 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -15,8 +15,8 @@
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,367",
-   "raw": 127367,
+   "v": "₹1,27,750",
+   "raw": 127750,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,72,821",
+   "v": "₹45,62,555",
    "cat": "market"
   },
   {
@@ -66,15 +66,15 @@
    "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 190,
+   "aqi": 191,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 28,
+   "temp": 27,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 149,
+   "aqi": 148,
    "aqiText": "मध्यम"
   },
   {
@@ -98,7 +98,7 @@
    "temp": 25,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 141,
+   "aqi": 143,
    "aqiText": "मध्यम"
   },
   {
@@ -115,6 +115,6 @@
   "[Result] Bengaluru Strikers v Srinagar Ke Veer",
   "[Result] South Africa Women v India Women",
   "[Live] Australia 81/3 * v New Zealand",
-  "[Live] Sydney Sixers 92/4 * v Brisbane Heat"
+  "[Live] Sydney Sixers 169/7 v Brisbane Heat 50/2 *"
  ]
 }
