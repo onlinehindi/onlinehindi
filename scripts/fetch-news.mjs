@@ -359,8 +359,50 @@ async function selfHostWebp(remoteUrl, slug) {
   } catch { return ''; }
 }
 
-async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
+function smartWikiQuery(hintText, catKey) {
+  const s = String(hintText || '').toLowerCase();
+  const hasIn = /भारत|india|मोदी|modi/.test(s);
+  if (hasIn && /अमेरिका|usa|trump|ट्रंप|व्हाइट हाउस/.test(s)) return 'Donald Trump';
+  if (hasIn && /रूस|russia|पुतिन|putin/.test(s)) return 'Vladimir Putin';
+  if (hasIn && /चीन|china|जिनपिंग/.test(s)) return 'Xi Jinping';
+  if (/रूस|russia|पुतिन/.test(s) && /यूक्रेन|ukraine|जेलेंस्की/.test(s)) return 'Volodymyr Zelenskyy';
+  if (/अमेरिका|usa|ट्रंप|trump/.test(s) && /चीन|china/.test(s)) return 'White House';
+  if (/भाजपा|bjp|भारतीय जनता पार्टी/.test(s)) return 'Narendra Modi';
+  if (/कांग्रेस|congress/.test(s)) return 'Rahul Gandhi';
+  if (/सपा|समाजवादी|samajwadi/.test(s)) return 'Akhilesh Yadav';
+  if (/बसपा|बहुजन|mayawati|मायावती/.test(s)) return 'Mayawati';
+  if (/आम आदमी पार्टी|केजरीवाल|kejriwal/.test(s)) return 'Arvind Kejriwal';
+  if (/उत्तर प्रदेश|यूपी|लखनऊ|योगी/.test(s)) return 'Lucknow';
+  if (/बिहार|पटना|नीतीश/.test(s)) return 'Patna';
+  if (/राजस्थान|जयपुर/.test(s)) return 'Hawa Mahal Jaipur';
+  if (/बंगाल|कोलकाता|आसनसोल|ममता/.test(s)) return 'Howrah Bridge Kolkata';
+  if (/महाराष्ट्र|मुंबई/.test(s)) return 'Gateway of India Mumbai';
+  if (/दिल्ली|नोएडा|गाजियाबाद|गुरुग्राम|delhi/.test(s)) return 'India Gate New Delhi';
+  if (/संसद|लोकसभा|राज्यसभा|सुप्रीम कोर्ट/.test(s)) return 'Parliament of India New Delhi';
+  return '';
+}
+
+function buildAiPrompt(q, catKey, hintText) {
+  const s = String(hintText || '').toLowerCase();
+  if (/साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|ओटीपी|पासवर्ड|cyber|scam|hack|fraud/.test(s)) {
+    return 'glowing digital padlock and cybersecurity shield over dark circuit board, clean minimalist 3D editorial graphic, no text, no faces, no logos';
+  }
+  if (/मुठभेड़|गोली|हत्या|वारदात|हादसा|दुर्घटना|खदान|हमला|धमाका|आतंकी|विस्फोट/.test(s)) {
+    return 'police patrol car lights and security barricade at night, calm realistic documentary wide-angle scene, no people, no faces, no blood, no text';
+  }
+  const safeQ = String(q || 'India news').replace(/shooting|murder|killed|blood|dead|terror|attack|suicide|bomb/gi, '').trim() || 'India city skyline';
+  if (catKey === 'Tech') return `${safeQ}, sleek minimalist 3D studio render, indigo tech lighting, clean gadget or AI glow, no text, no faces, no logos`;
+  if (catKey === 'Auto') return `${safeQ}, modern car on clean highway, automotive studio lighting, no number plate text, no people, no logos`;
+  if (catKey === 'Business') return `${safeQ}, clean financial glass desk and Indian rupee growth concept, minimal 3D editorial graphic, no text, no faces`;
+  if (catKey === 'Sarkari') return 'clean Indian study desk with laptop, notebook and pen in warm daylight, realistic editorial photography style, no text, no faces';
+  if (catKey === 'Khel') return `${safeQ}, cricket stadium floodlights and green pitch, wide-angle sports photography style, no recognizable faces, no text, no logos`;
+  if (catKey === 'Dharm') return `${safeQ}, serene Indian temple architecture in warm golden morning light, peaceful photography style, no people, no text`;
+  return `${safeQ}, realistic wide-angle architectural or symbolic documentary scene, natural lighting, no people, no recognizable faces, no text, no logos`;
+}
+
+async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '', hintText = '') {
   const q = String(imgQuery || '').trim();
+  const wikiBackupQ = smartWikiQuery(hintText, catKey);
   let remoteUrl = '';
   let aiImg = false;
   let imageSource = '';
@@ -401,30 +443,35 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
       } catch { return ''; }
     };
     if (!remoteUrl) {
-      for (const lang of ['en', 'hi']) {
-        try {
-          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages&piprop=thumbnail|name&pithumbsize=900&format=json`;
-          const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
-          const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
-          let fallbackSrc = '', fallbackLic = '';
-          for (const p of pages) {
-            const src = p?.thumbnail?.source || '';
-            const pTitle = String(p?.title || '');
-            if (ARCHIVE_NOISE.test(src) || ARCHIVE_NOISE.test(pTitle)) continue;
-            if (lang === 'en' && qWords.length && !qWords.some(w => pTitle.toLowerCase().includes(w) || src.toLowerCase().includes(w))) continue;
-            const w = p?.thumbnail?.width || 0;
-            const h = p?.thumbnail?.height || 1;
-            const ratio = w / h;
-            if (src && !BAD_IMG.test(src) && w >= 420) {
-              const lic = await isWikiFreeLicense(lang, p?.pageimage || '');
-              if (!lic) continue;
-              if (ratio >= 1.15) { remoteUrl = src; imageLicense = lic; break; }
-              if (!fallbackSrc && ratio >= 0.75) { fallbackSrc = src; fallbackLic = lic; }
+      const wikiQueries = [...new Set([q, wikiBackupQ].filter(Boolean))];
+      for (const wq of wikiQueries) {
+        for (const lang of ['en', 'hi']) {
+          try {
+            const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(wq)}&gsrlimit=4&prop=pageimages&piprop=thumbnail|name&pithumbsize=900&format=json`;
+            const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
+            const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+            let fallbackSrc = '', fallbackLic = '';
+            const wqWords = wq.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
+            for (const p of pages) {
+              const src = p?.thumbnail?.source || '';
+              const pTitle = String(p?.title || '');
+              if (ARCHIVE_NOISE.test(src) || ARCHIVE_NOISE.test(pTitle)) continue;
+              if (lang === 'en' && wqWords.length && !wqWords.some(w => pTitle.toLowerCase().includes(w) || src.toLowerCase().includes(w))) continue;
+              const w = p?.thumbnail?.width || 0;
+              const h = p?.thumbnail?.height || 1;
+              const ratio = w / h;
+              if (src && !BAD_IMG.test(src) && w >= 420) {
+                const lic = await isWikiFreeLicense(lang, p?.pageimage || '');
+                if (!lic) continue;
+                if (ratio >= 1.15) { remoteUrl = src; imageLicense = lic; break; }
+                if (!fallbackSrc && ratio >= 0.75) { fallbackSrc = src; fallbackLic = lic; }
+              }
             }
-          }
-          if (!remoteUrl && fallbackSrc) { remoteUrl = fallbackSrc; imageLicense = fallbackLic; }
-          if (remoteUrl) { imageSource = 'Wikipedia'; if (!imageLicense) imageLicense = 'CC / Public Domain'; break; }
-        } catch {}
+            if (!remoteUrl && fallbackSrc) { remoteUrl = fallbackSrc; imageLicense = fallbackLic; }
+            if (remoteUrl) { imageSource = 'Wikipedia'; if (!imageLicense) imageLicense = 'CC / Public Domain'; break; }
+          } catch {}
+        }
+        if (remoteUrl) break;
       }
     }
     if (!remoteUrl) {
@@ -446,10 +493,10 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '') {
         if (remoteUrl) { imageSource = 'Wikimedia Commons'; imageLicense = 'CC / Public Domain'; }
       } catch {}
     }
-    // 2. Pollinations AI fallback (100% copyright-free editorial illustration, never depicts real faces/people)
+    // 2. Pollinations AI fallback (category-wise clean editorial/3D/symbolic style, never depicts real faces/people)
     if (!remoteUrl) {
-      const styleHint = 'clean editorial illustration, no text, no logos, no recognizable faces, no watermark';
-      remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(`${q}, ${styleHint}`)}?width=1200&height=675&nologo=true&seed=${parseInt(slug, 36) % 9999}`;
+      const aiPrompt = buildAiPrompt(q, catKey, hintText);
+      remoteUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(aiPrompt)}?width=1200&height=675&nologo=true&seed=${parseInt(slug, 36) % 9999}`;
       aiImg = true;
       imageSource = 'AI-generated illustration';
       imageLicense = 'AI-generated';
@@ -618,7 +665,7 @@ for (const c of CATS.filter(x => x.k !== 'Latest')) {
           benefit: stripSource(r.techInfo.benefit || '')
         }
       : null;
-    const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k);
+    const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k, `${a.title} ${t}`);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
     const finalCat = (c.k === 'Sarkari' && !isSarkariJobOrScheme(t, `${s} ${b}`)) ? 'Desh' : c.k;
