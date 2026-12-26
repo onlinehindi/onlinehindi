@@ -19,6 +19,9 @@ const nbJobs = c.k === 'Sarkari' ? list.filter(n => !nbAdmit.includes(n) && !nbR
 const techPhoneCount = c.k === 'Tech' ? list.filter(n => /स्मार्टफोन|फोन|मोबाइल|iphone|आईफोन|सैमसंग|samsung|oppo|ओप्पो|vivo|xiaomi|redmi|realme|oneplus|5g|बैटरी|कैमरा/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const techAiCount = c.k === 'Tech' ? list.filter(n => /\bai\b|एआई|आर्टिफिशियल|chatgpt|gemini|गूगल|एप|ऐप|whatsapp|व्हाट्सएप|डिजिटल/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const techCyberCount = c.k === 'Tech' ? list.filter(n => /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelCricketCount = c.k === 'Khel' ? list.filter(n => /क्रिकेट|टीम इंडिया|bcci|टेस्ट|वनडे|टी20|t20|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|विकेट|शतक/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelIplCount = c.k === 'Khel' ? list.filter(n => /ipl|आईपीएल|wpl|ऑक्शन|नीलामी|मेगा लीग|csk|rcb|mi|kkr|लीग/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelOtherCount = c.k === 'Khel' ? Math.max(0, list.length - khelCricketCount) : 0;
 const subTabs = c.k === 'Sarkari'
   ? [
       { k: 'all', l: '🔥 सभी', re: '' },
@@ -43,13 +46,29 @@ const subTabs = c.k === 'Sarkari'
               { k: 'cyber', l: '🔐 साइबर सुरक्षा', re: 'साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy' },
               { k: 'tips', l: '💡 टिप्स & डील्स', re: 'कैसे|टिप्स|ट्रिक|छूट|ऑफर|सस्ता|बजट|नियम|स्टीकर|ट्रांजैक्शन|फीचर' }
             ]
-          : []));
+          : (c.k === 'Khel'
+              ? [
+                  { k: 'all', l: '🔥 सभी', re: '' },
+                  { k: 'cricket', l: '🏏 क्रिकेट / टीम इंडिया', re: 'क्रिकेट|टीम इंडिया|bcci|टेस्ट|वनडे|टी20|t20|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|विकेट|शतक' },
+                  { k: 'ipl', l: '🏆 IPL / T20', re: 'ipl|आईपीएल|wpl|ऑक्शन|नीलामी|csk|rcb|mi|kkr|लीग' },
+                  { k: 'other', l: '⚽ अन्य खेल', re: 'फुटबॉल|हॉकी|बैडमिंटन|टेनिस|ओलंपिक|कबड्डी|कुश्ती|शतरंज|chess|fifa|नीरज' }
+                ]
+              : [])));
 ---
 <Base title={`${c.h} समाचार`} desc={`${c.h} की ताज़ा और विस्तृत हिंदी खबरें – OnlineHindi पर।`}>
 <div class="wrap">
 <div>
   <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
   <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
+  {c.k === 'Khel' && (
+    <div id="khelHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #15803d;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
+      <div>
+        <strong style="color:#15803d">🏏 खेल & क्रिकेट हब</strong>
+        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">🏏 {khelCricketCount} क्रिकेट · 🏆 {khelIplCount} IPL/लीग · ⚽ {khelOtherCount} अन्य खेल</span>
+      </div>
+      {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#15803d;color:#fff;font-weight:700;font-size:13px">📲 स्पोर्ट्स अलर्ट →</a>}
+    </div>
+  )}
   {c.k === 'Tech' && (
     <div id="techHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #4338ca;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
       <div>
