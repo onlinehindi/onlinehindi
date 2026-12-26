@@ -1,5 +1,5 @@
 {
- "updated": "26/12/2026, 11:53:44 pm",
+ "updated": "27/12/2026, 2:51:58 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,11,509",
+   "v": "₹45,80,339",
    "cat": "market"
   },
   {
@@ -56,33 +56,33 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.93",
+   "v": "$80.63",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 185,
+   "aqi": 183,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 23,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 139,
+   "aqi": 137,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 18,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 235,
+   "aqi": 222,
    "aqiText": "बेहद खराब"
   },
   {
@@ -90,15 +90,15 @@
    "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 233,
+   "aqi": 223,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 19,
+   "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 157,
+   "aqi": 162,
    "aqiText": "खराब"
   },
   {
@@ -111,10 +111,10 @@
   }
  ],
  "cricket": [
-  "[Live] Ahmedabad Lions 74/8 v Falcon Risers Hyderabad 76/5 *",
   "[Live] Bengaluru Strikers 66/10 v Srinagar Ke Veer 72/7 *",
-  "[Live] South Africa Women 157/9 v India Women 67/2 *",
-  "[Live] Australia 81/3 * v New Zealand",
-  "[Live] South Africa 247/10 v England 8 *"
+  "[Live] South Africa Women 157/9 v India Women 159/5 *",
+  "[Result] Karnataka v Uttar Pradesh",
+  "[Result] Tripura v Bengal",
+  "[Result] Vidarbha v Bihar"
  ]
 }
