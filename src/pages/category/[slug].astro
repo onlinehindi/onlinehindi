@@ -5,6 +5,7 @@ import Rates from '../../components/Rates.astro';
 import { items } from '../../lib/news.js';
 import { CATS } from '../../cats.js';
 import { WA_CHANNEL_URL, HAS_WA_CHANNEL } from '../../config/site.js';
+import ratesData from '../../data/rates.json';
 
 export const getStaticPaths = () => CATS.filter(c => c.s !== 'latest').map(c => ({ params: { slug: c.s }, props: { c } }));
 
@@ -19,9 +20,10 @@ const nbJobs = c.k === 'Sarkari' ? list.filter(n => !nbAdmit.includes(n) && !nbR
 const techPhoneCount = c.k === 'Tech' ? list.filter(n => /स्मार्टफोन|फोन|मोबाइल|iphone|आईफोन|सैमसंग|samsung|oppo|ओप्पो|vivo|xiaomi|redmi|realme|oneplus|5g|बैटरी|कैमरा/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const techAiCount = c.k === 'Tech' ? list.filter(n => /\bai\b|एआई|आर्टिफिशियल|chatgpt|gemini|गूगल|एप|ऐप|whatsapp|व्हाट्सएप|डिजिटल/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const techCyberCount = c.k === 'Tech' ? list.filter(n => /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
-const khelCricketCount = c.k === 'Khel' ? list.filter(n => /क्रिकेट|टीम इंडिया|bcci|टेस्ट|वनडे|टी20|t20|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|विकेट|शतक/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
-const khelIplCount = c.k === 'Khel' ? list.filter(n => /ipl|आईपीएल|wpl|ऑक्शन|नीलामी|मेगा लीग|csk|rcb|mi|kkr|लीग/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
-const khelOtherCount = c.k === 'Khel' ? Math.max(0, list.length - khelCricketCount) : 0;
+const khelCricketCount = c.k === 'Khel' ? list.filter(n => /टीम इंडिया|भारत|bcci|ipl|आईपीएल|wpl|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|नीरज|रणजी|कबड्डी|हॉकी|भारतीय/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelIplCount = c.k === 'Khel' ? list.filter(n => /शेड्यूल|सीरीज|सीरीज़|वर्ल्ड कप|world cup|ipl|आईपीएल|wpl|ऑक्शन|नीलामी|ट्रॉफी|चैंपियंस/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelOtherCount = c.k === 'Khel' ? list.filter(n => /फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|ऑस्ट्रेलिया|इंग्लैंड|न्यूजीलैंड|दक्षिण अफ्रीका|पाकिस्तान|बांग्लादेश|ओलंपिक|शतरंज|chess/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelScores = c.k === 'Khel' && Array.isArray(ratesData?.cricket) ? ratesData.cricket.slice(0, 3) : [];
 const subTabs = c.k === 'Sarkari'
   ? [
       { k: 'all', l: '🔥 सभी', re: '' },
@@ -49,9 +51,9 @@ const subTabs = c.k === 'Sarkari'
           : (c.k === 'Khel'
               ? [
                   { k: 'all', l: '🔥 सभी', re: '' },
-                  { k: 'cricket', l: '🏏 क्रिकेट / टीम इंडिया', re: 'क्रिकेट|टीम इंडिया|bcci|टेस्ट|वनडे|टी20|t20|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|विकेट|शतक' },
-                  { k: 'ipl', l: '🏆 IPL / T20', re: 'ipl|आईपीएल|wpl|ऑक्शन|नीलामी|csk|rcb|mi|kkr|लीग' },
-                  { k: 'other', l: '⚽ अन्य खेल', re: 'फुटबॉल|हॉकी|बैडमिंटन|टेनिस|ओलंपिक|कबड्डी|कुश्ती|शतरंज|chess|fifa|नीरज' }
+                  { k: 'national', l: '🇮🇳 राष्ट्रीय / टीम इंडिया', re: 'टीम इंडिया|भारत|bcci|ipl|आईपीएल|wpl|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|नीरज|रणजी|कबड्डी|हॉकी|भारतीय' },
+                  { k: 'intl', l: '🌍 अंतरराष्ट्रीय खेल', re: 'फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|ऑस्ट्रेलिया|इंग्लैंड|न्यूजीलैंड|दक्षिण अफ्रीका|पाकिस्तान|बांग्लादेश|ओलंपिक|शतरंज|chess' },
+                  { k: 'sched', l: '📅 सीरीज / IPL / वर्ल्ड कप', re: 'शेड्यूल|सीरीज|सीरीज़|वर्ल्ड कप|world cup|ipl|आईपीएल|wpl|ऑक्शन|नीलामी|ट्रॉफी|चैंपियंस' }
                 ]
               : (c.k === 'Business'
                   ? [
@@ -75,12 +77,19 @@ const subTabs = c.k === 'Sarkari'
   <nav class="bc" aria-label="breadcrumb"><a href="/">होम</a><span>›</span><span>{c.e} {c.h}</span></nav>
   <div class="sh"><h1>{c.e} {c.h} समाचार</h1><span class="sm">{list.length} खबरें</span></div>
   {c.k === 'Khel' && (
-    <div id="khelHubStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--br);border-left:4px solid #15803d;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
-      <div>
-        <strong style="color:#15803d">🏏 खेल & क्रिकेट हब</strong>
-        <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">🏏 {khelCricketCount} क्रिकेट · 🏆 {khelIplCount} IPL/लीग · ⚽ {khelOtherCount} अन्य खेल</span>
+    <div id="khelHubStrip" style="background:var(--card);border:1px solid var(--br);border-left:4px solid #15803d;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <strong style="color:#15803d">🏏 खेल & क्रिकेट हब</strong>
+          <span style="display:block;font-size:12.5px;color:var(--mut);margin-top:2px">🇮🇳 {khelCricketCount} राष्ट्रीय · 🌍 {khelOtherCount} अंतरराष्ट्रीय · 📅 {khelIplCount} सीरीज/IPL</span>
+        </div>
+        {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#15803d;color:#fff;font-weight:700;font-size:13px">📲 स्पोर्ट्स अलर्ट →</a>}
       </div>
-      {HAS_WA_CHANNEL && <a href={WA_CHANNEL_URL} target="_blank" rel="noopener nofollow" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#15803d;color:#fff;font-weight:700;font-size:13px">📲 स्पोर्ट्स अलर्ट →</a>}
+      {khelScores.length > 0 && (
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--br);font-size:12.5px;color:var(--fg);line-height:1.6">
+          <strong style="color:#15803d">⚡ ताज़ा स्कोर:</strong> {khelScores.join(' · ')}
+        </div>
+      )}
     </div>
   )}
   {c.k === 'Tech' && (

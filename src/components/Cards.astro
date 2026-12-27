@@ -66,11 +66,11 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
         })()}
         {displayCatKey === 'Khel' && (() => {
           const txt = `${n.title || ''} ${n.summary || ''}`;
-          const kBadge = /ipl|आईपीएल|wpl|ऑक्शन|नीलामी|csk|rcb|mi|kkr/i.test(txt)
-            ? { l: '🏆 IPL / लीग', bg: 'var(--soft)', fg: '#b45309', br: 'rgba(180,83,9,.25)' }
-            : /फुटबॉल|हॉकी|बैडमिंटन|टेनिस|ओलंपिक|कबड्डी|कुश्ती|शतरंज|chess|fifa|नीरज/i.test(txt)
-              ? { l: '⚽ अन्य खेल', bg: 'var(--soft)', fg: '#2563eb', br: 'rgba(37,99,235,.25)' }
-              : { l: '🏏 क्रिकेट', bg: 'var(--soft)', fg: '#15803d', br: 'rgba(21,128,61,.25)' };
+          const kBadge = /शेड्यूल|सीरीज|सीरीज़|वर्ल्ड कप|world cup|ipl|आईपीएल|wpl|ऑक्शन|नीलामी|csk|rcb|mi|kkr/i.test(txt)
+            ? { l: '📅 सीरीज / IPL', bg: 'var(--soft)', fg: '#b45309', br: 'rgba(180,83,9,.25)' }
+            : /फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|मैंचेस्टर|लिवरपूल|रियल मैड्रिड/i.test(txt)
+              ? { l: '🌍 अंतरराष्ट्रीय', bg: 'var(--soft)', fg: '#2563eb', br: 'rgba(37,99,235,.25)' }
+              : { l: '🏏 राष्ट्रीय / खेल', bg: 'var(--soft)', fg: '#15803d', br: 'rgba(21,128,61,.25)' };
           return (
             <div data-jpills style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;font-size:11.5px;line-height:1.35">
               <span style={`padding:3px 8px;border-radius:99px;background:${kBadge.bg};color:${kBadge.fg};font-weight:700;border:1px solid ${kBadge.br}`}>{kBadge.l}</span>

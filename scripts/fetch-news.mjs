@@ -573,17 +573,26 @@ bySlug['duniya'].push(...mixedDuniya);
 const HIGH_SEARCH_JOBS_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(SSC OR RRB OR रेलवे OR UPSC OR IBPS OR SBI OR "दिल्ली पुलिस" OR DSSSB OR "UP पुलिस" OR CTET OR अग्निवीर) (भर्ती OR वैकेंसी OR "एडमिट कार्ड" OR रिज़ल्ट OR नोटिफिकेशन) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
 const DELHI_NCR_HYPER_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(नोएडा OR "ग्रेटर नोएडा" OR गुरुग्राम OR गाज़ियाबाद OR फरीदाबाद OR "दिल्ली मेट्रो" OR DDA) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
 const TECH_BOOST_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(AI OR "5G स्मार्टफोन" OR सैमसंग OR आईफोन OR साइबर फ्रॉड OR ISRO OR "PIB टेक्नोलॉजी") when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
-const KHEL_BOOST_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('("टीम इंडिया" OR क्रिकेट OR IPL OR BCCI OR "रोहित शर्मा" OR "विराट कोहली" OR हॉकी OR बैडमिंटन OR फुटबॉल) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
-const [highJobs, delhiHyper, techBoost, khelBoost] = await Promise.all([
+const KHEL_BOOST_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('("टीम इंडिया" OR "टीम इंडिया शेड्यूल" OR "आगामी सीरीज" OR "वर्ल्ड कप" OR IPL OR BCCI OR "रोहित शर्मा" OR "विराट कोहली" OR हॉकी OR बैडमिंटन) when:2d')}&hl=hi&gl=IN&ceid=IN:hi`;
+const KHEL_INTL_RSS = `https://news.google.com/rss/search?q=${encodeURIComponent('(EPL OR "Champions League" OR FIFA OR "Grand Slam" OR Wimbledon OR "Formula 1" OR Ashes OR ICC) when:2d')}&hl=en-IN&gl=IN&ceid=IN:en`;
+const [highJobs, delhiHyper, techBoost, khelNat, khelBbc, khelIntl] = await Promise.all([
   fetchRss(HIGH_SEARCH_JOBS_RSS, 12, 'sarkari-yojana-jobs'),
   fetchRss(DELHI_NCR_HYPER_RSS, 10, 'delhi-ncr'),
   fetchRss(TECH_BOOST_RSS, 8, 'technology'),
-  fetchRss(KHEL_BOOST_RSS, 10, 'khel')
+  fetchRss(KHEL_BOOST_RSS, 10, 'khel'),
+  fetchRss('https://feeds.bbci.co.uk/sport/rss.xml', 8, 'khel'),
+  fetchRss(KHEL_INTL_RSS, 6, 'khel')
 ]);
 bySlug['sarkari-yojana-jobs'].unshift(...highJobs.filter(a => isSarkariJobOrScheme(a.title, a.desc)));
 bySlug['delhi-ncr'].unshift(...delhiHyper);
 bySlug['technology'].unshift(...techBoost);
-bySlug['khel'].unshift(...khelBoost);
+const mixedKhel = [];
+const intlPool = [...khelBbc, ...khelIntl];
+for (let i = 0; i < Math.max(khelNat.length, intlPool.length); i++) {
+  if (khelNat[i]) mixedKhel.push(khelNat[i]);
+  if (intlPool[i]) mixedKhel.push(intlPool[i]);
+}
+bySlug['khel'].unshift(...mixedKhel);
 const HIGH_JOB_RE = /(ssc|rrb|रेलवे|upsc|ibps|sbi|पुलिस|dsssb|ctet|agniveer|अग्निवीर|ग्रुप\s*d|ntpc|cgl|chsl|mts|gd|constable|कांस्टेबल)/i;
 const SUCCESS_STORY_RE = /(हासिल की.*रैंक|ऑल इंडिया रैंक|AIR\s*\d+|टॉपर|सफलता की कहानी|success story|मोटिवेशन|प्रेरणादायक|हाई कोर्ट|सुप्रीम कोर्ट|मांग|विवाद|धांधली|पेपर लीक)/i;
 const jobScore = t => (HIGH_JOB_RE.test(t) ? 1 : 0) - (SUCCESS_STORY_RE.test(t) ? 2 : 0);
@@ -605,7 +614,12 @@ const seenT = new Set(old.map(n => norm(n.title)));
 const fresh = [];
 let stop = false;
 
-for (const c of CATS.filter(x => x.k !== 'Latest')) {
+const FETCH_ORDER = ['desh', 'duniya', 'delhi-ncr', 'sarkari-yojana-jobs', 'khel', 'technology', 'automobile', 'business', 'manoranjan', 'dharm-rashifal'];
+const orderedCats = CATS.filter(x => x.k !== 'Latest').sort((a, b) => {
+  const ia = FETCH_ORDER.indexOf(a.s), ib = FETCH_ORDER.indexOf(b.s);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+for (const c of orderedCats) {
   if (stop) break;
   const catQuota = c.s === 'duniya' ? DUNIYA_PER_CAT : (c.s === 'delhi-ncr' ? DELHI_PER_CAT : (c.s === 'sarkari-yojana-jobs' ? SARKARI_PER_CAT : (c.s === 'khel' ? KHEL_PER_CAT : PER_CAT)));
   let n = 0;
