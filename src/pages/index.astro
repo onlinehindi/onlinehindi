@@ -80,7 +80,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
         <div class="im">
           <img src={coverImg(lead, 800, 450)} srcset={imgSrcSet(lead)} sizes={HERO_IMG_SIZES} alt={lead.title} loading="eager" fetchpriority="high" decoding="async" width="800" height="450" onerror="this.onerror=null;this.src='/images/fallback/default.svg'">
           <span class="chip" style={`background:${col[lead.cat] || '#d90429'}`}>{lab[lead.cat] || ''}</span>
-          {(lead.aiImg || lead.image_type === 'ai') ? <span class="aibadge">AI Image</span> : (hasRealPhoto(lead) && <span class="brand-wm">{lead.imageCredit || 'OnlineHindi'}</span>)}
+          {(lead.aiImg || lead.image_type === 'ai') ? <span class="aibadge">AI Image</span> : (hasRealPhoto(lead) && <span class="brand-wm">OnlineHindi</span>)}
         </div>
         <div class="bd">
           <h2 style="font-size:21px;line-height:1.4"><a class="cl" href={newsPath(lead)}>{lead.title}</a></h2>
@@ -267,7 +267,7 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
       var ch=document.createElement('span');ch.className='chip';ch.style.background=c;ch.textContent=n.c||'';
       im.appendChild(img);im.appendChild(ch);
       if(n.a){var ab=document.createElement('span');ab.className='aibadge';ab.textContent='AI Image';im.appendChild(ab)}
-      else{var wm=document.createElement('span');wm.className='brand-wm';wm.textContent=n.ic||'OnlineHindi';im.appendChild(wm)}
+      else{var wm=document.createElement('span');wm.className='brand-wm';wm.textContent='OnlineHindi';im.appendChild(wm)}
       art.appendChild(im);
     }else{
       var imf=document.createElement('div');imf.className='im';
