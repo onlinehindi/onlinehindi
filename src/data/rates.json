@@ -1,5 +1,5 @@
 {
- "updated": "27/12/2026, 11:54:26 pm",
+ "updated": "28/12/2026, 2:53:42 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,12 +41,12 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,73,230",
+   "v": "₹46,19,807",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,141.19",
+   "v": "82,179.2",
    "cat": "market"
   },
   {
@@ -66,7 +66,7 @@
    "temp": 17,
    "icon": "🌧️",
    "label": "बारिश",
-   "aqi": 199,
+   "aqi": 192,
    "aqiText": "खराब"
   },
   {
@@ -74,47 +74,47 @@
    "temp": 22,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 137,
+   "aqi": 122,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 18,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 207,
+   "temp": 16,
+   "icon": "🌫️",
+   "label": "कोहरा/धुंध",
+   "aqi": 205,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 18,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 202,
-   "aqiText": "बेहद खराब"
+   "aqi": 199,
+   "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 16,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 174,
+   "aqi": 172,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 20,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 152,
-   "aqiText": "खराब"
+   "temp": 19,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 148,
+   "aqiText": "मध्यम"
   }
  ],
  "cricket": [
-  "[Live] Karnataka 268/6 * v Uttar Pradesh 263/10",
-  "[Live] Tripura 240/9 v Bengal 241/6 *",
-  "[Live] Vidarbha 369/7 v Bihar 202/10 *",
-  "[Live] Gujarat 346/9 v Mumbai 211/10 *",
-  "[Live] Hyderabad (India) 388/10 * v Jharkhand 388/10"
+  "[Live] India 259/6 v Sri Lanka 242/10 *",
+  "[Live] Bengaluru Strikers 110/5 v Delhi Superheros 111/4 *",
+  "[Result] Chennai Singams v Falcon Risers Hyderabad",
+  "[Result] Srinagar Ke Veer v Tiigers Of Kolkata",
+  "[Live] Australia 228/10 v New Zealand 109/3 *"
  ]
 }
