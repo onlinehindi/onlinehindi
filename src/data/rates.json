@@ -1,5 +1,5 @@
 {
- "updated": "27/12/2026, 9:08:13 am",
+ "updated": "27/12/2026, 10:49:32 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,77,710",
+   "v": "₹45,69,554",
    "cat": "market"
   },
   {
@@ -63,47 +63,47 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 194,
+   "aqi": 196,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 23,
+   "temp": 26,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 159,
+   "aqi": 158,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 18,
+   "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 226,
+   "aqi": 224,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 19,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 222,
+   "aqi": 221,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 18,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 169,
+   "aqi": 170,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 20,
+   "temp": 24,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 157,
@@ -111,10 +111,10 @@
   }
  ],
  "cricket": [
-  "[Live] Karnataka v Uttar Pradesh 3 *",
-  "[Live] Tripura * v Bengal",
-  "[Result] Vidarbha v Bihar",
-  "[Result] Gujarat v Mumbai",
-  "[Result] Hyderabad (India) v Jharkhand"
+  "[Live] Karnataka v Uttar Pradesh 97/1 *",
+  "[Live] Tripura 69/4 * v Bengal",
+  "[Live] Vidarbha 115 * v Bihar",
+  "[Live] Gujarat 131/2 * v Mumbai",
+  "[Live] Hyderabad (India) v Jharkhand 101/2 *"
  ]
 }
