@@ -26,7 +26,7 @@ const R = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'स�
 const MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
 
 const prompt = `आज की तारीख ${today} है।
-1) इन 12 राशियों (${R.join(', ')}) का सकारात्मक दैनिक राशिफल सरल हिंदी में लिखो (सिर्फ मनोरंजन के लिए)। हर राशि: सामान्य (35-45 शब्द), करियर, प्रेम/परिवार, स्वास्थ्य, शुभ रंग, शुभ अंक। स्वास्थ्य/मृत्यु/निवेश की पक्की भविष्यवाणी मत करो।
+1) इन 12 राशियों (${R.join(', ')}) का सकारात्मक दैनिक राशिफल सरल हिंदी में लिखो (सिर्फ मनोरंजन के लिए)। हर राशि: सामान्य (35-45 शब्द), करियर, प्रेम/परिवार, स्वास्थ्य, actionTip (आज क्या करें - 1 व्यावहारिक वाक्य), moneyTip (धन/खर्च सलाह - 1 वाक्य, पक्की भविष्यवाणी नहीं), शुभ रंग, शुभ अंक। स्वास्थ्य/मृत्यु/निवेश की पक्की भविष्यवाणी मत करो।
 2) आज का पंचांग/दिन और एक प्रेरक सुविचार लिखो।
 3) नीचे दी गई ऐतिहासिक घटनाओं में से 3 प्रमुख घटनाएं सरल हिंदी में "history" में लिखो (साल सहित)।
 4) भारत और विश्व से जुड़े 5 रोचक सामान्य ज्ञान (GK) बहुविकल्पीय प्रश्न सरल हिंदी में बनाओ।
@@ -38,7 +38,7 @@ ${wikiEvents.join('\n') || 'आज का सामान्य इतिहा�
 {
   "panchang": { "din": "...", "suvichar": "...", "tips": "..." },
   "items": [
-    { "rashi": "मेष", "text": "...", "career": "...", "love": "...", "health": "...", "color": "...", "number": "..." }
+    { "rashi": "मेष", "text": "...", "career": "...", "love": "...", "health": "...", "actionTip": "...", "moneyTip": "...", "color": "...", "number": "..." }
   ],
   "history": [
     { "year": "19XX", "event": "..." }
@@ -53,9 +53,9 @@ const sanObj = o => Array.isArray(o) ? o.map(sanObj) : (o && typeof o === 'objec
 
 for (const m of MODELS) {
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${K}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': K },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: 'application/json' }

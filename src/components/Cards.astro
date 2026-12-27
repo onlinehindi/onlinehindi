@@ -78,6 +78,27 @@ const col = Object.fromEntries(CATS.map(c => [c.k, c.c || '#d90429']));
             </div>
           );
         })()}
+        {(displayCatKey === 'Business' || displayCatKey === 'Auto') && (() => {
+          const txt = `${n.title || ''} ${n.summary || ''}`;
+          const bBadge = displayCatKey === 'Business'
+            ? (/सोना|चांदी|गोल्ड|सिल्वर|पेट्रोल|डीजल|gold|silver/i.test(txt)
+                ? { l: '🪙 सोना-चांदी / भाव', bg: 'var(--soft)', fg: '#b45309', br: 'rgba(180,83,9,.25)' }
+                : /शेयर|बाज़ार|बाजार|सेंसेक्स|निफ्टी|rbi|बैंक|sensex|nifty|ipo/i.test(txt)
+                  ? { l: '📈 बाज़ार / RBI', bg: 'var(--soft)', fg: '#0d9488', br: 'rgba(13,148,136,.25)' }
+                  : { l: '🏢 बिज़नेस', bg: 'var(--soft)', fg: 'var(--fg)', br: 'var(--br)' })
+            : (/ev|इलेक्ट्रिक|electric|चार्जिंग|रेंज/i.test(txt)
+                ? { l: '⚡ EV / इलेक्ट्रिक', bg: 'var(--soft)', fg: '#059669', br: 'rgba(5,150,105,.25)' }
+                : /बाइक|स्कूटर|मोटरसाइकिल|बजाज|हीरो|टीवीएस|रॉयल एनफील्ड|bike|scooter/i.test(txt)
+                  ? { l: '🏍️ बाइक / स्कूटर', bg: 'var(--soft)', fg: '#4f46e5', br: 'rgba(79,70,229,.25)' }
+                  : { l: '🚗 कार / SUV', bg: 'var(--soft)', fg: '#4f46e5', br: 'rgba(79,70,229,.25)' });
+          const btnCol = displayCatKey === 'Business' ? '#0d9488' : '#4f46e5';
+          return (
+            <div data-jpills style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;font-size:11.5px;line-height:1.35">
+              <span style={`padding:3px 8px;border-radius:99px;background:${bBadge.bg};color:${bBadge.fg};font-weight:700;border:1px solid ${bBadge.br}`}>{bBadge.l}</span>
+              <a href={newsPath(n)} style={`position:relative;z-index:2;margin-left:auto;padding:3px 10px;border-radius:99px;background:${btnCol};color:#fff;font-weight:700`}>पढ़ें →</a>
+            </div>
+          );
+        })()}
         <div class="ft">
           <a href={authorHref(author)} style="position:relative;z-index:2;font-weight:700;color:var(--fg)">✍️ {author.nameHi || author.name}</a>
           <span style="display:inline-flex;gap:6px;align-items:center">
