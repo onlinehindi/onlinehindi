@@ -1,22 +1,22 @@
 {
- "updated": "27/12/2026, 2:51:58 am",
+ "updated": "27/12/2026, 5:57:11 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,684",
-   "raw": 108684,
+   "v": "₹1,08,690",
+   "raw": 108690,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,555",
-   "raw": 99555,
+   "v": "₹99,560",
+   "raw": 99560,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,367",
-   "raw": 127367,
+   "v": "₹1,27,374",
+   "raw": 127374,
    "cat": "bullion"
   },
   {
@@ -26,12 +26,12 @@
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹99.45",
+   "v": "₹99.47",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.87",
+   "v": "₹118.86",
    "cat": "fx"
   },
   {
@@ -41,12 +41,12 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,80,339",
+   "v": "₹45,90,187",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,141.19",
+   "v": "82,179.2",
    "cat": "market"
   },
   {
@@ -63,10 +63,10 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 183,
+   "aqi": 191,
    "aqiText": "खराब"
   },
   {
@@ -74,47 +74,47 @@
    "temp": 22,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 137,
-   "aqiText": "मध्यम"
+   "aqi": 158,
+   "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 222,
+   "aqi": 230,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 223,
+   "aqi": 227,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 18,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 162,
+   "aqi": 165,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 19,
+   "temp": 18,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 152,
+   "aqi": 157,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Live] Bengaluru Strikers 66/10 v Srinagar Ke Veer 72/7 *",
-  "[Live] South Africa Women 157/9 v India Women 159/5 *",
   "[Result] Karnataka v Uttar Pradesh",
   "[Result] Tripura v Bengal",
-  "[Result] Vidarbha v Bihar"
+  "[Result] Vidarbha v Bihar",
+  "[Result] Gujarat v Mumbai",
+  "[Result] Hyderabad (India) v Jharkhand"
  ]
 }
