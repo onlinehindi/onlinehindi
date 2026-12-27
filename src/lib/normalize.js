@@ -164,7 +164,7 @@ export function normalize(raw) {
       image_type: imgType,
       image_source: imgSrc,
       is_breaking: !!r.is_breaking,
-      imageCredit: clean(r.imageCredit || ''),
+      imageCredit: clean(r.imageCredit || '').replace(/^स्रोत:\s*/i, '📷 फ़ोटो: '),
       imageSource: clean(r.imageSource || ''),
       imageLicense: clean(r.imageLicense || ''),
       source: clean(r.source || ''),

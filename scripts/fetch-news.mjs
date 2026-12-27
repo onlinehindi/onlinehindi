@@ -514,7 +514,7 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '', hin
         aiImg,
         imageSource,
         imageLicense,
-        imageCredit: aiImg ? 'AI-generated illustration' : (imageSource ? `स्रोत: ${imageSource}` : ''),
+        imageCredit: aiImg ? 'AI-generated illustration' : (imageSource ? `📷 फ़ोटो: ${imageSource}` : ''),
       };
     }
   }
