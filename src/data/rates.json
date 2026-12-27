@@ -1,5 +1,5 @@
 {
- "updated": "27/12/2026, 2:18:53 pm",
+ "updated": "27/12/2026, 2:56:22 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,24,367",
+   "v": "₹46,31,495",
    "cat": "market"
   },
   {
@@ -64,17 +64,17 @@
   {
    "city": "दिल्ली",
    "temp": 23,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 197,
+   "icon": "🌧️",
+   "label": "बारिश",
+   "aqi": 198,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
    "temp": 26,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 157,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 156,
    "aqiText": "खराब"
   },
   {
@@ -90,7 +90,7 @@
    "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 219,
+   "aqi": 218,
    "aqiText": "बेहद खराब"
   },
   {
@@ -98,7 +98,7 @@
    "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 172,
+   "aqi": 173,
    "aqiText": "खराब"
   },
   {
@@ -111,10 +111,10 @@
   }
  ],
  "cricket": [
-  "[Live] Karnataka 40/1 * v Uttar Pradesh 263/10",
-  "[Live] Tripura 240/9 v Bengal 38/2 *",
-  "[Live] Vidarbha 369/7 v Bihar 16/1 *",
+  "[Live] Karnataka 119/2 * v Uttar Pradesh 263/10",
+  "[Live] Tripura 240/9 v Bengal 79/3 *",
+  "[Live] Vidarbha 369/7 v Bihar 85/5 *",
   "[Live] Gujarat 346/9 v Mumbai 37/1 *",
-  "[Live] Hyderabad (India) 38 * v Jharkhand 388/10"
+  "[Live] Hyderabad (India) 78 * v Jharkhand 388/10"
  ]
 }
