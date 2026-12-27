@@ -146,9 +146,18 @@ export function normalize(raw) {
           benefit: clean(r.techInfo.benefit || '')
         }
       : null;
+    const matchInfo = (r.matchInfo && typeof r.matchInfo === 'object' && (r.matchInfo.series || r.matchInfo.teams || r.matchInfo.venueDate || r.matchInfo.highlight || r.matchInfo.upcoming))
+      ? {
+          series: clean(r.matchInfo.series || ''),
+          teams: clean(r.matchInfo.teams || ''),
+          venueDate: clean(r.matchInfo.venueDate || ''),
+          highlight: clean(r.matchInfo.highlight || ''),
+          upcoming: clean(r.matchInfo.upcoming || '')
+        }
+      : null;
     out.push({
       id, slug, title, summary, highlights, body, impact, faqs, tags, wc, readTime, cat,
-      location, deadline, explainer, jobInfo, techInfo,
+      location, deadline, explainer, jobInfo, techInfo, matchInfo,
       date: new Date(safeTs).toISOString(),
       published_at: new Date(safeTs).toISOString(),
       img, image_url: img || catCover(cat), ai: !!r.ai, aiImg: isAiImg,

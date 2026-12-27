@@ -280,6 +280,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
   "explainer": { "changed": "...", "impact": "...", "action": "..." },
   "jobInfo": { "org": "...", "post": "...", "vacancies": "...", "eligibility": "...", "age": "...", "fee": "...", "dates": "...", "selection": "...", "officialDomain": "..." },
   "techInfo": { "brand": "...", "price": "...", "launch": "...", "specs": "...", "benefit": "..." },
+  "matchInfo": { "series": "...", "teams": "...", "venueDate": "...", "highlight": "...", "upcoming": "..." },
   "imgQuery": "...",
   "isRealEvent": true,
   "isBreaking": false
@@ -303,6 +304,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 - explainer (वैकल्पिक): मुख्य नीति/नियम/बदलाव वाली खबर के लिए 3 छोटे बिंदु (changed, impact, action) भरें, वरना null लिखें।
 - jobInfo (वैकल्पिक): केवल सरकारी नौकरी/भर्ती/परीक्षा/एडमिट कार्ड/रिज़ल्ट वाली खबर हो तो भरें (केवल दिए गए तथ्यों से; officialDomain जैसे ssc.gov.in, upsc.gov.in, rrbapply.gov.in), वरना null लिखें।
 - techInfo (वैकल्पिक): केवल टेक्नोलॉजी/स्मार्टफोन/गैजेट/ऐप वाली खबर हो तो दिए गए तथ्यों से भरें (brand, price, launch, specs, benefit), वरना null लिखें; कोई कीमत या स्पेक्स अपनी तरफ से न गढ़ें।
+- matchInfo (वैकल्पिक): केवल खेल/मैच/सीरीज/IPL/वर्ल्ड कप वाली खबर हो तो दिए गए तथ्यों से भरें (series, teams, venueDate, highlight, upcoming), वरना null लिखें; कोई स्कोर या शेड्यूल अपनी तरफ से न गढ़ें।
 - imgQuery: मुख्य विषय/व्यक्ति/स्थान के 2-4 सरल अंग्रेज़ी शब्द (फोटो खोजने के लिए)।
 
 श्रेणी: ${c.h}
@@ -683,6 +685,15 @@ for (const c of orderedCats) {
           benefit: stripSource(r.techInfo.benefit || '')
         }
       : null;
+    const matchInfo = (r.matchInfo && typeof r.matchInfo === 'object' && (r.matchInfo.series || r.matchInfo.teams || r.matchInfo.venueDate || r.matchInfo.highlight || r.matchInfo.upcoming))
+      ? {
+          series: stripSource(r.matchInfo.series || ''),
+          teams: stripSource(r.matchInfo.teams || ''),
+          venueDate: stripSource(r.matchInfo.venueDate || ''),
+          highlight: stripSource(r.matchInfo.highlight || ''),
+          upcoming: stripSource(r.matchInfo.upcoming || '')
+        }
+      : null;
     const { img, aiImg, imageCredit, imageSource, imageLicense } = await resolveImage(r.imgQuery || c.k, uKey, r.isRealEvent !== false, c.k, `${a.title} ${t}`);
 
     seenUrlKey.add(uKey); seenSourceUrl.add(a.url); seenT.add(rk); seenT.add(norm(t)); n++;
@@ -693,6 +704,7 @@ for (const c of orderedCats) {
       ...(explainer ? { explainer } : {}),
       ...(jobInfo ? { jobInfo } : {}),
       ...(techInfo ? { techInfo } : {}),
+      ...(matchInfo ? { matchInfo } : {}),
       cat: finalCat, author_id: resolveAuthorIdForCategory(finalCat), date: a.date, published_at: a.date, ai: true,
       img, image_url: img || catCover(finalCat), aiImg,
       image_type: aiImg ? 'ai' : (isFallbackImg(img) ? 'own' : 'free-stock'),

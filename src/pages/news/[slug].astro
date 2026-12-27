@@ -177,6 +177,22 @@ const jsonld = [
     </section>
   )}
 
+  {n.matchInfo && (
+    <section id="matchBox" aria-label="मैच व टूर्नामेंट सार" style="border:1px solid var(--br);border-radius:14px;overflow:hidden;margin:18px 0;background:var(--card)">
+      <div style="background:linear-gradient(135deg,#14532d,#15803d);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;font-size:16.5px;font-weight:800">🏏 मैच व टूर्नामेंट सार</h2>
+        <span style="font-size:12px;opacity:.9">खेल विवरण</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--br)">
+        {n.matchInfo.series && <div style="padding:11px 14px;border-bottom:1px solid var(--br);border-right:1px solid var(--br);font-size:14.5px"><small style="display:block;font-size:12px;color:var(--mut);font-weight:700">सीरीज / टूर्नामेंट</small><b>{n.matchInfo.series}</b></div>}
+        {n.matchInfo.teams && <div style="padding:11px 14px;border-bottom:1px solid var(--br);font-size:14.5px"><small style="display:block;font-size:12px;color:var(--mut);font-weight:700">टीमें / खिलाड़ी</small><b>{n.matchInfo.teams}</b></div>}
+        {n.matchInfo.venueDate && <div style="padding:11px 14px;border-bottom:1px solid var(--br);border-right:1px solid var(--br);font-size:14.5px"><small style="display:block;font-size:12px;color:var(--mut);font-weight:700">तारीख / वेन्यू</small><b>{n.matchInfo.venueDate}</b></div>}
+        {n.matchInfo.highlight && <div style="padding:11px 14px;border-bottom:1px solid var(--br);font-size:14.5px"><small style="display:block;font-size:12px;color:var(--mut);font-weight:700">मुख्य रिकॉर्ड / स्कोर</small><b style="color:#15803d">{n.matchInfo.highlight}</b></div>}
+        {n.matchInfo.upcoming && <div style="padding:11px 14px;border-bottom:1px solid var(--br);font-size:14.5px"><small style="display:block;font-size:12px;color:var(--mut);font-weight:700">आगामी अपडेट</small><b>{n.matchInfo.upcoming}</b></div>}
+      </div>
+    </section>
+  )}
+
   <div id="impactBox" class="impactbox" hidden={!n.impact}>
     <h2>💡 आम आदमी पर असर व मुख्य विश्लेषण</h2>
     <p id="impactText">{n.impact || ''}</p>

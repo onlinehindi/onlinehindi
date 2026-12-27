@@ -22,7 +22,7 @@ const techAiCount = c.k === 'Tech' ? list.filter(n => /\bai\b|एआई|आर�
 const techCyberCount = c.k === 'Tech' ? list.filter(n => /साइबर|फ्रॉड|स्कैम|रैनसमवेयर|हैक|सुरक्षा|लीक|ओटीपी|पासवर्ड|scam|cyber|hack|privacy/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const khelCricketCount = c.k === 'Khel' ? list.filter(n => /टीम इंडिया|भारत|bcci|ipl|आईपीएल|wpl|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|नीरज|रणजी|कबड्डी|हॉकी|भारतीय/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const khelIplCount = c.k === 'Khel' ? list.filter(n => /शेड्यूल|सीरीज|सीरीज़|वर्ल्ड कप|world cup|ipl|आईपीएल|wpl|ऑक्शन|नीलामी|ट्रॉफी|चैंपियंस/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
-const khelOtherCount = c.k === 'Khel' ? list.filter(n => /फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|ऑस्ट्रेलिया|इंग्लैंड|न्यूजीलैंड|दक्षिण अफ्रीका|पाकिस्तान|बांग्लादेश|ओलंपिक|शतरंज|chess/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
+const khelOtherCount = c.k === 'Khel' ? list.filter(n => /फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|ऑस्ट्रेलिया|इंग्लैंड|न्यूजीलैंड|दक्षिण अफ्रीका|पाकिस्तान|बांग्लादेश|ओलंपिक|शतरंज|chess|मैनचेस्टर|लिवरपूल|रियल मैड्रिड|न्यूकैसल|बार्सिलोना|प्रीमियर लीग/i.test((n.title || '') + ' ' + (n.summary || ''))).length : 0;
 const khelScores = c.k === 'Khel' && Array.isArray(ratesData?.cricket) ? ratesData.cricket.slice(0, 3) : [];
 const subTabs = c.k === 'Sarkari'
   ? [
@@ -52,7 +52,7 @@ const subTabs = c.k === 'Sarkari'
               ? [
                   { k: 'all', l: '🔥 सभी', re: '' },
                   { k: 'national', l: '🇮🇳 राष्ट्रीय / टीम इंडिया', re: 'टीम इंडिया|भारत|bcci|ipl|आईपीएल|wpl|रोहित|विराट|गिल|सूर्यकुमार|बुमराह|मंधाना|नीरज|रणजी|कबड्डी|हॉकी|भारतीय' },
-                  { k: 'intl', l: '🌍 अंतरराष्ट्रीय खेल', re: 'फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|ऑस्ट्रेलिया|इंग्लैंड|न्यूजीलैंड|दक्षिण अफ्रीका|पाकिस्तान|बांग्लादेश|ओलंपिक|शतरंज|chess' },
+                  { k: 'intl', l: '🌍 अंतरराष्ट्रीय खेल', re: 'फुटबॉल|टेनिस|epl|champions league|fifa|wimbledon|grand slam|f1|ऑस्ट्रेलिया|इंग्लैंड|न्यूजीलैंड|दक्षिण अफ्रीका|पाकिस्तान|बांग्लादेश|ओलंपिक|शतरंज|chess|मैनचेस्टर|लिवरपूल|रियल मैड्रिड|न्यूकैसल|बार्सिलोना|प्रीमियर लीग' },
                   { k: 'sched', l: '📅 सीरीज / IPL / वर्ल्ड कप', re: 'शेड्यूल|सीरीज|सीरीज़|वर्ल्ड कप|world cup|ipl|आईपीएल|wpl|ऑक्शन|नीलामी|ट्रॉफी|चैंपियंस' }
                 ]
               : (c.k === 'Business'
