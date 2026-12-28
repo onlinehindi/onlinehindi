@@ -1,22 +1,22 @@
 {
- "updated": "28/12/2026, 6:00:59 am",
+ "updated": "28/12/2026, 9:15:47 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,266",
-   "raw": 108266,
+   "v": "₹1,07,416",
+   "raw": 107416,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,171",
-   "raw": 99171,
+   "v": "₹98,393",
+   "raw": 98393,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,27,330",
-   "raw": 127330,
+   "v": "₹1,24,854",
+   "raw": 124854,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,75,177",
+   "v": "₹45,10,045",
    "cat": "market"
   },
   {
@@ -51,12 +51,12 @@
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,280.4",
+   "v": "25,230.05",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.17",
+   "v": "$80.53",
    "cat": "market"
   }
  ],
@@ -64,57 +64,57 @@
   {
    "city": "दिल्ली",
    "temp": 15,
-   "icon": "🌦️",
-   "label": "बौछारें",
-   "aqi": 223,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 210,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 21,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 122,
+   "temp": 22,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 114,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
-   "icon": "🌧️",
-   "label": "बारिश",
-   "aqi": 196,
+   "temp": 17,
+   "icon": "🌫️",
+   "label": "कोहरा/धुंध",
+   "aqi": 192,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 195,
+   "aqi": 192,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 14,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 175,
+   "temp": 16,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 174,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 21,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 156,
+   "aqi": 155,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
   "[Result] Chennai Singams v Falcon Risers Hyderabad",
   "[Result] Srinagar Ke Veer v Tiigers Of Kolkata",
-  "[Live] Australia 228/10 v New Zealand 142/5 *",
-  "[Live] South Africa 83/2 & 247/10 * v England 267/10",
+  "[Live] Australia 228/10 v New Zealand 247/5 *",
+  "[Live] South Africa 247/10 & 83/2 * v England 267/10",
   "[Live] Burgher Recreation Club 142/10 v Badureliya Sports Club 77/6 *"
  ]
 }
