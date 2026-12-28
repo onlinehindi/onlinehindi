@@ -1,22 +1,22 @@
 {
- "updated": "28/12/2026, 4:53:00 pm",
+ "updated": "28/12/2026, 6:09:39 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,603",
-   "raw": 107603,
+   "v": "₹1,07,438",
+   "raw": 107438,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,564",
-   "raw": 98564,
+   "v": "₹98,414",
+   "raw": 98414,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,102",
-   "raw": 125102,
+   "v": "₹1,24,529",
+   "raw": 124529,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹44,94,915",
+   "v": "₹44,89,264",
    "cat": "market"
   },
   {
@@ -56,46 +56,46 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$81.05",
+   "v": "$81.06",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 18,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 190,
+   "aqi": 189,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 26,
+   "temp": 25,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 114,
+   "aqi": 115,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 23,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 184,
+   "aqi": 183,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 22,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 190,
+   "aqi": 189,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 20,
+   "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 169,
@@ -103,18 +103,18 @@
   },
   {
    "city": "भोपाल",
-   "temp": 26,
-   "icon": "🌧️",
-   "label": "बारिश",
+   "temp": 24,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 156,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Result] Chennai Singams v Falcon Risers Hyderabad",
+  "[Live] Chennai Singams v Falcon Risers Hyderabad 34/3 *",
   "[Result] Srinagar Ke Veer v Tiigers Of Kolkata",
   "[Live] Australia 228/10 v New Zealand 346/7 *",
-  "[Live] South Africa 234/3 & 247/10 * v England 267/10",
-  "[Live] Burgher Recreation Club 142/10 & 111/4 * v Badureliya Sports Club 179/10"
+  "[Live] South Africa 285/5 & 247/10 * v England 267/10",
+  "[Live] Burgher Recreation Club 111/4 & 142/10 * v Badureliya Sports Club 179/10"
  ]
 }
