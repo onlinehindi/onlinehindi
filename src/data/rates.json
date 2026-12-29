@@ -1,22 +1,22 @@
 {
- "updated": "29/12/2026, 3:12:04 pm",
+ "updated": "29/12/2026, 6:10:14 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,08,547",
-   "raw": 108547,
+   "v": "₹1,07,944",
+   "raw": 107944,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹99,429",
-   "raw": 99429,
+   "v": "₹98,877",
+   "raw": 98877,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,28,252",
-   "raw": 128252,
+   "v": "₹1,27,479",
+   "raw": 127479,
    "cat": "bullion"
   },
   {
@@ -41,80 +41,80 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,45,648",
+   "v": "₹45,19,161",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "81,926.62",
+   "v": "81,906.22",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,178.7",
+   "v": "25,274.85",
    "cat": "market"
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.84",
+   "v": "$79.89",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 17,
+   "temp": 13,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 169,
+   "aqi": 167,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 29,
+   "temp": 26,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 131,
+   "aqi": 138,
    "aqiText": "मध्यम"
   },
   {
    "city": "लखनऊ",
-   "temp": 22,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 187,
+   "temp": 19,
+   "icon": "🌧️",
+   "label": "बारिश",
+   "aqi": 196,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 24,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 188,
+   "aqi": 187,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 18,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 157,
+   "aqi": 155,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 24,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 162,
+   "temp": 22,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 160,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Live] Assam 156/2 * v Bengal 452/7",
-  "[Live] Karnataka 285/9 v Odisha 141/5 *",
-  "[Live] Tripura 276/8 v Uttar Pradesh 164/3 *",
-  "[Live] Railways 116 * v Bihar 250/9",
-  "[Live] Gujarat 346/7 v Services 92/6 *"
+  "[Live] Assam 346/10 * v Bengal 452/7",
+  "[Live] Karnataka 285/9 v Odisha 279/10 *",
+  "[Live] Tripura 276/8 v Uttar Pradesh 280/5 *",
+  "[Live] Railways 254/1 * v Bihar 250/9",
+  "[Live] Gujarat 346/7 v Services 177/9 *"
  ]
 }
