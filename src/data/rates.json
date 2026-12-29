@@ -1,47 +1,47 @@
 {
- "updated": "29/12/2026, 2:58:33 am",
+ "updated": "29/12/2026, 6:27:26 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,467",
-   "raw": 107467,
+   "v": "₹1,08,356",
+   "raw": 108356,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,440",
-   "raw": 98440,
+   "v": "₹99,254",
+   "raw": 99254,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,308",
-   "raw": 125308,
+   "v": "₹1,26,816",
+   "raw": 126816,
    "cat": "bullion"
   },
   {
    "n": "💵 USD → INR",
-   "v": "₹93.00",
+   "v": "₹93.53",
    "cat": "fx"
   },
   {
    "n": "💶 EUR → INR",
-   "v": "₹99.49",
+   "v": "₹99.87",
    "cat": "fx"
   },
   {
    "n": "💷 GBP → INR",
-   "v": "₹118.92",
+   "v": "₹119.47",
    "cat": "fx"
   },
   {
    "n": "🇦🇪 AED → INR",
-   "v": "₹25.32",
+   "v": "₹25.47",
    "cat": "fx"
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,35,354",
+   "v": "₹45,77,733",
    "cat": "market"
   },
   {
@@ -56,25 +56,25 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.19",
+   "v": "$80.1",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 11,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 157,
+   "aqi": 161,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 21,
+   "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 120,
+   "aqi": 125,
    "aqiText": "मध्यम"
   },
   {
@@ -82,7 +82,7 @@
    "temp": 16,
    "icon": "🌫️",
    "label": "कोहरा/धुंध",
-   "aqi": 184,
+   "aqi": 186,
    "aqiText": "खराब"
   },
   {
@@ -90,31 +90,31 @@
    "temp": 16,
    "icon": "🌫️",
    "label": "कोहरा/धुंध",
-   "aqi": 185,
+   "aqi": 190,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 12,
+   "temp": 10,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 152,
+   "aqi": 159,
    "aqiText": "खराब"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
-   "icon": "🌧️",
-   "label": "बारिश",
-   "aqi": 152,
+   "temp": 16,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 158,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Live] Srinagar Ke Veer 106/10 v Tiigers Of Kolkata 101/8 *",
   "[Result] Assam v Bengal",
   "[Result] Karnataka v Odisha",
   "[Result] Tripura v Uttar Pradesh",
-  "[Result] Railways v Bihar"
+  "[Result] Railways v Bihar",
+  "[Result] Gujarat v Services"
  ]
 }
