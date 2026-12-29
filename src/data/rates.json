@@ -1,22 +1,22 @@
 {
- "updated": "30/12/2026, 12:05:31 am",
+ "updated": "30/12/2026, 2:59:31 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,728",
-   "raw": 106728,
+   "v": "₹1,06,448",
+   "raw": 106448,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,763",
-   "raw": 97763,
+   "v": "₹97,507",
+   "raw": 97507,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,931",
-   "raw": 123931,
+   "v": "₹1,23,603",
+   "raw": 123603,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹44,73,335",
+   "v": "₹44,84,665",
    "cat": "market"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$79.15",
+   "v": "$78.72",
    "cat": "market"
   }
  ],
@@ -66,55 +66,55 @@
    "temp": 8,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 159,
+   "aqi": 156,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
    "temp": 23,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 151,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 153,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 187,
+   "aqi": 179,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 16,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 191,
+   "aqi": 192,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 9,
+   "temp": 7,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 132,
+   "aqi": 122,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 16,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 157,
+   "temp": 14,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 154,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
   "[Live] Chennai Singams 118/7 v Majhi Mumbai 109/7 *",
-  "[Live] South Africa Women 179/6 v India Women 72/3 *",
+  "[Live] South Africa Women 179/6 v India Women 150/9 *",
   "[Result] Falcon Risers Hyderabad v Tiigers Of Kolkata",
   "[Live] Australia 233/4 & 228/10 * v New Zealand 374/10",
-  "[Live] South Africa 247/10 & 428/10 v England 267/10 & 217/10 *"
+  "[Live] South Africa 428/10 & 247/10 v England 217/10 & 267/10 *"
  ]
 }
