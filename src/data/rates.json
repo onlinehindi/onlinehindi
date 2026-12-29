@@ -1,22 +1,22 @@
 {
- "updated": "29/12/2026, 9:08:16 pm",
+ "updated": "30/12/2026, 12:05:31 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,07,134",
-   "raw": 107134,
+   "v": "₹1,06,728",
+   "raw": 106728,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹98,135",
-   "raw": 98135,
+   "v": "₹97,763",
+   "raw": 97763,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,25,587",
-   "raw": 125587,
+   "v": "₹1,23,931",
+   "raw": 123931,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹44,99,815",
+   "v": "₹44,73,335",
    "cat": "market"
   },
   {
@@ -56,65 +56,65 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.05",
+   "v": "$79.15",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 10,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 162,
-   "aqiText": "खराब"
-  },
-  {
-   "city": "मुंबई",
-   "temp": 25,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 142,
-   "aqiText": "मध्यम"
-  },
-  {
-   "city": "लखनऊ",
-   "temp": 17,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 193,
-   "aqiText": "खराब"
-  },
-  {
-   "city": "पटना",
-   "temp": 19,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 188,
-   "aqiText": "खराब"
-  },
-  {
-   "city": "जयपुर",
-   "temp": 11,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 147,
-   "aqiText": "मध्यम"
-  },
-  {
-   "city": "भोपाल",
-   "temp": 19,
+   "temp": 8,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 159,
    "aqiText": "खराब"
+  },
+  {
+   "city": "मुंबई",
+   "temp": 23,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 151,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "लखनऊ",
+   "temp": 16,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 187,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "पटना",
+   "temp": 17,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 191,
+   "aqiText": "खराब"
+  },
+  {
+   "city": "जयपुर",
+   "temp": 9,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 132,
+   "aqiText": "मध्यम"
+  },
+  {
+   "city": "भोपाल",
+   "temp": 16,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 157,
+   "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Live] Assam 346/10 * v Bengal 452/7",
-  "[Live] Karnataka 285/9 v Odisha 279/10 *",
-  "[Live] Tripura 276/8 v Uttar Pradesh 280/5 *",
-  "[Live] Railways 254/1 * v Bihar 250/9",
-  "[Live] Gujarat 346/7 v Services 177/9 *"
+  "[Live] Chennai Singams 118/7 v Majhi Mumbai 109/7 *",
+  "[Live] South Africa Women 179/6 v India Women 72/3 *",
+  "[Result] Falcon Risers Hyderabad v Tiigers Of Kolkata",
+  "[Live] Australia 233/4 & 228/10 * v New Zealand 374/10",
+  "[Live] South Africa 247/10 & 428/10 v England 267/10 & 217/10 *"
  ]
 }
