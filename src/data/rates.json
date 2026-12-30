@@ -1,22 +1,22 @@
 {
- "updated": "30/12/2026, 6:03:46 pm",
+ "updated": "30/12/2026, 9:07:09 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,195",
-   "raw": 106195,
+   "v": "₹1,06,669",
+   "raw": 106669,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,274",
-   "raw": 97274,
+   "v": "₹97,709",
+   "raw": 97709,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,043",
-   "raw": 123043,
+   "v": "₹1,23,456",
+   "raw": 123456,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,49,581",
+   "v": "₹45,74,355",
    "cat": "market"
   },
   {
@@ -56,30 +56,30 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$76.81",
+   "v": "$76.92",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 14,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 156,
+   "aqi": 157,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 27,
+   "temp": 26,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 175,
+   "aqi": 180,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
+   "temp": 13,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 157,
@@ -87,34 +87,34 @@
   },
   {
    "city": "पटना",
-   "temp": 20,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 181,
+   "aqi": 173,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 16,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 99,
-   "aqiText": "संतोषजनक"
+   "aqi": 103,
+   "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 19,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 167,
+   "temp": 17,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 164,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Result] Falcon Risers Hyderabad v Tiigers Of Kolkata",
+  "[Live] Falcon Risers Hyderabad 126/4 * v Tiigers Of Kolkata 126/7",
   "[Result] South Africa Women v India Women",
-  "[Live] Australia 346/10 & 228/10 v New Zealand 27/1 & 374/10 *",
-  "[Live] Burgher Recreation Club 142/10 & 369/7 v Badureliya Sports Club 335/3 & 179/10 *",
-  "[Live] Colts Cricket Club 116/1 & 470/10 * v Kurunegala Youth Cricket Club 292/10 & 293/10"
+  "[Live] Burgher Recreation Club 142/10 & 369/7 v Badureliya Sports Club 179/10 & 335/3 *",
+  "[Live] Colts Cricket Club 470/10 & 116/1 * v Kurunegala Youth Cricket Club 293/10 & 292/10",
+  "[Live] Police Sports Club 227/10 & 176/10 * v Nugegoda Sports Welfare Club 428/10 & 193/6"
  ]
 }
