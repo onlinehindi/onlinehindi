@@ -1,22 +1,22 @@
 {
- "updated": "31/12/2026, 12:02:00 am",
+ "updated": "31/12/2026, 4:25:34 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,030",
-   "raw": 106030,
+   "v": "₹1,06,153",
+   "raw": 106153,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,124",
-   "raw": 97124,
+   "v": "₹97,236",
+   "raw": 97236,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,21,699",
-   "raw": 121699,
+   "v": "₹1,21,904",
+   "raw": 121904,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,32,509",
+   "v": "₹46,41,116",
    "cat": "market"
   },
   {
@@ -56,63 +56,61 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$76.98",
+   "v": "$77.43",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 11,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 157,
+   "temp": 9,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 156,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 25,
+   "temp": 24,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 157,
+   "aqi": 164,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 11,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 157,
+   "temp": 10,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 158,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 17,
+   "temp": 15,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 166,
+   "aqi": 161,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 11,
+   "temp": 10,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 106,
-   "aqiText": "मध्यम"
+   "aqi": 99,
+   "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 15,
-   "icon": "⛅",
-   "label": "हल्के बादल",
-   "aqi": 163,
+   "temp": 13,
+   "icon": "☀️",
+   "label": "साफ़",
+   "aqi": 168,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Live] Falcon Risers Hyderabad 135/5 * v Tiigers Of Kolkata 126/7",
-  "[Live] South Africa Women 97/1 * v India Women 134/7",
   "[Result] Adelaide Strikers v Melbourne Stars"
  ]
 }
