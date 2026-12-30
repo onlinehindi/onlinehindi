@@ -1,22 +1,22 @@
 {
- "updated": "30/12/2026, 9:07:09 pm",
+ "updated": "31/12/2026, 12:02:00 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
-   "v": "₹1,06,669",
-   "raw": 106669,
+   "v": "₹1,06,030",
+   "raw": 106030,
    "cat": "bullion"
   },
   {
    "n": "🏅 सोना 22K (10 ग्राम)",
-   "v": "₹97,709",
-   "raw": 97709,
+   "v": "₹97,124",
+   "raw": 97124,
    "cat": "bullion"
   },
   {
    "n": "🥈 चांदी (1 किलो)",
-   "v": "₹1,23,456",
-   "raw": 123456,
+   "v": "₹1,21,699",
+   "raw": 121699,
    "cat": "bullion"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,74,355",
+   "v": "₹45,32,509",
    "cat": "market"
   },
   {
@@ -56,14 +56,14 @@
   },
   {
    "n": "🛢️ क्रूड ऑयल",
-   "v": "$76.92",
+   "v": "$76.98",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 12,
+   "temp": 11,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 157,
@@ -71,15 +71,15 @@
   },
   {
    "city": "मुंबई",
-   "temp": 26,
+   "temp": 25,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 180,
+   "aqi": 157,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 13,
+   "temp": 11,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 157,
@@ -87,34 +87,32 @@
   },
   {
    "city": "पटना",
-   "temp": 18,
+   "temp": 17,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 173,
+   "aqi": 166,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 13,
+   "temp": 11,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 103,
+   "aqi": 106,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 17,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 164,
+   "aqi": 163,
    "aqiText": "खराब"
   }
  ],
  "cricket": [
-  "[Live] Falcon Risers Hyderabad 126/4 * v Tiigers Of Kolkata 126/7",
-  "[Result] South Africa Women v India Women",
-  "[Live] Burgher Recreation Club 142/10 & 369/7 v Badureliya Sports Club 179/10 & 335/3 *",
-  "[Live] Colts Cricket Club 470/10 & 116/1 * v Kurunegala Youth Cricket Club 293/10 & 292/10",
-  "[Live] Police Sports Club 227/10 & 176/10 * v Nugegoda Sports Welfare Club 428/10 & 193/6"
+  "[Live] Falcon Risers Hyderabad 135/5 * v Tiigers Of Kolkata 126/7",
+  "[Live] South Africa Women 97/1 * v India Women 134/7",
+  "[Result] Adelaide Strikers v Melbourne Stars"
  ]
 }
