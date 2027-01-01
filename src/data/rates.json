@@ -1,5 +1,5 @@
 {
- "updated": "1/1/2027, 9:14:15 am",
+ "updated": "1/1/2027, 11:34:56 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,17 +41,17 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,08,078",
+   "v": "₹46,01,845",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,115.24",
+   "v": "82,298.63",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,206.3",
+   "v": "25,283.35",
    "cat": "market"
   },
   {
@@ -63,57 +63,57 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 10,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 164,
+   "aqi": 165,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 26,
-   "icon": "⛅",
-   "label": "हल्के बादल",
+   "temp": 33,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 169,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 12,
+   "temp": 18,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 167,
+   "aqi": 169,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 15,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 167,
+   "aqi": 168,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 13,
+   "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 88,
+   "aqi": 85,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 15,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 92,
+   "aqi": 82,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Result] Madhesh Province v Nepal Police Club",
-  "[Result] Lumbini Province v Nepal APF Club",
-  "[Result] Melbourne Renegades v Sydney Sixers",
+  "[Live] Madhesh Province v Nepal Police Club 64 *",
+  "[Live] Lumbini Province 32 * v Nepal APF Club",
+  "[Live] Melbourne Renegades v Sydney Sixers 104/4 *",
   "[Result] Brisbane Heat v Hobart Hurricanes"
  ]
 }
