@@ -1,5 +1,5 @@
 {
- "updated": "1/1/2027, 9:08:55 pm",
+ "updated": "1/1/2027, 11:55:41 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹45,78,772",
+   "v": "₹45,89,391",
    "cat": "market"
   },
   {
@@ -63,10 +63,10 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 12,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 166,
+   "aqi": 165,
    "aqiText": "खराब"
   },
   {
@@ -74,47 +74,47 @@
    "temp": 27,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 245,
+   "aqi": 214,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 14,
+   "temp": 12,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 168,
+   "aqi": 166,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 15,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 171,
+   "aqi": 172,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 15,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 83,
+   "aqi": 89,
    "aqiText": "संतोषजनक"
   },
   {
    "city": "भोपाल",
-   "temp": 16,
+   "temp": 14,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 66,
+   "aqi": 68,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
   "[Live] Madhesh Province v Nepal Police Club 233/3 *",
   "[Live] Lumbini Province 83/10 v Nepal APF Club 42/1 *",
-  "[Live] Brisbane Heat 159/2 * v Hobart Hurricanes 155/7",
   "[Result] Central Districts v Canterbury",
-  "[Result] Northern Districts v Auckland"
+  "[Result] Northern Districts v Auckland",
+  "[Result] Wellington v Otago"
  ]
 }
