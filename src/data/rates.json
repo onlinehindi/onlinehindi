@@ -1,5 +1,5 @@
 {
- "updated": "1/1/2027, 11:34:56 am",
+ "updated": "1/1/2027, 12:20:31 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,17 +41,17 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹46,01,845",
+   "v": "₹46,17,141",
    "cat": "market"
   },
   {
    "n": "📈 सेंसेक्स",
-   "v": "82,298.63",
+   "v": "82,209.2",
    "cat": "market"
   },
   {
    "n": "📈 निफ्टी 50",
-   "v": "25,283.35",
+   "v": "25,317.7",
    "cat": "market"
   },
   {
@@ -63,7 +63,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 15,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 165,
@@ -95,7 +95,7 @@
   },
   {
    "city": "जयपुर",
-   "temp": 19,
+   "temp": 20,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 85,
@@ -103,17 +103,17 @@
   },
   {
    "city": "भोपाल",
-   "temp": 21,
-   "icon": "⛅",
-   "label": "हल्के बादल",
+   "temp": 22,
+   "icon": "☀️",
+   "label": "साफ़",
    "aqi": 82,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Madhesh Province v Nepal Police Club 64 *",
-  "[Live] Lumbini Province 32 * v Nepal APF Club",
-  "[Live] Melbourne Renegades v Sydney Sixers 104/4 *",
+  "[Live] Madhesh Province v Nepal Police Club 93/1 *",
+  "[Live] Lumbini Province 32/2 * v Nepal APF Club",
+  "[Live] Melbourne Renegades v Sydney Sixers 164/5 *",
   "[Result] Brisbane Heat v Hobart Hurricanes"
  ]
 }
