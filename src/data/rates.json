@@ -1,5 +1,5 @@
 {
- "updated": "2/1/2027, 8:07:37 pm",
+ "updated": "2/1/2027, 8:52:32 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,79,179",
+   "v": "₹43,73,087",
    "cat": "market"
   },
   {
@@ -79,7 +79,7 @@
    "temp": 28,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 232,
+   "aqi": 236,
    "aqiText": "बेहद खराब"
   },
   {
@@ -87,7 +87,7 @@
    "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 178,
+   "aqi": 179,
    "aqiText": "खराब"
   },
   {
@@ -95,12 +95,12 @@
    "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 192,
+   "aqi": 193,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 18,
+   "temp": 17,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 109,
@@ -117,7 +117,7 @@
  ],
  "cricket": [
   "[Live] Mumbai 330/4 * v Uttar Pradesh 327/8",
-  "[Live] Falcon Risers Hyderabad 137/5 * v Majhi Mumbai",
+  "[Live] Falcon Risers Hyderabad 137/5 v Majhi Mumbai 95/2 *",
   "[Live] Madhesh Province 170/10 v Nepal Police Club 317/8 & 75/3 *",
   "[Live] Lumbini Province 83/10 & 104/7 * v Nepal APF Club 187/10",
   "[Live] Vidarbha 263/4 * v Chhattisgarh 260/9"
