@@ -1,5 +1,5 @@
 {
- "updated": "2/1/2027, 10:00:14 am",
+ "updated": "2/1/2027, 11:59:41 am",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹44,13,869",
+   "v": "₹43,92,913",
    "cat": "market"
   },
   {
@@ -63,58 +63,58 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 13,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 177,
+   "aqi": 178,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 29,
+   "temp": 33,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 171,
+   "aqi": 172,
    "aqiText": "खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 15,
-   "icon": "☀️",
-   "label": "साफ़",
-   "aqi": 174,
+   "temp": 18,
+   "icon": "⛅",
+   "label": "हल्के बादल",
+   "aqi": 175,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 16,
+   "temp": 19,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 183,
+   "aqi": 185,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 18,
+   "temp": 21,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 103,
+   "aqi": 105,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 19,
-   "icon": "☀️",
-   "label": "साफ़",
+   "temp": 23,
+   "icon": "⛅",
+   "label": "हल्के बादल",
    "aqi": 75,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Mumbai v Uttar Pradesh 104/2 *",
+  "[Live] Mumbai v Uttar Pradesh 292/7 *",
   "[Result] Falcon Risers Hyderabad v Majhi Mumbai",
-  "[Live] Madhesh Province v Nepal Police Club 298/3 *",
-  "[Live] Lumbini Province 83/10 v Nepal APF Club 65/2 *",
+  "[Live] Madhesh Province 17/2 * v Nepal Police Club 317/8",
+  "[Live] Lumbini Province 83/10 v Nepal APF Club 143/4 *",
   "[Result] Central Districts v Canterbury"
  ]
 }
