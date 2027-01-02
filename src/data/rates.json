@@ -1,5 +1,5 @@
 {
- "updated": "2/1/2027, 2:03:07 pm",
+ "updated": "2/1/2027, 2:31:48 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,89,821",
+   "v": "₹43,90,631",
    "cat": "market"
   },
   {
@@ -66,12 +66,12 @@
    "temp": 19,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 178,
+   "aqi": 179,
    "aqiText": "खराब"
   },
   {
    "city": "मुंबई",
-   "temp": 35,
+   "temp": 34,
    "icon": "☀️",
    "label": "साफ़",
    "aqi": 173,
@@ -90,7 +90,7 @@
    "temp": 20,
    "icon": "☀️",
    "label": "साफ़",
-   "aqi": 187,
+   "aqi": 188,
    "aqiText": "खराब"
   },
   {
@@ -98,7 +98,7 @@
    "temp": 23,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 105,
+   "aqi": 106,
    "aqiText": "मध्यम"
   },
   {
@@ -106,15 +106,15 @@
    "temp": 25,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 74,
+   "aqi": 73,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
-  "[Live] Mumbai 134/1 * v Uttar Pradesh 327/8",
+  "[Live] Mumbai 185/2 * v Uttar Pradesh 327/8",
   "[Result] Falcon Risers Hyderabad v Majhi Mumbai",
-  "[Live] Madhesh Province 129/6 * v Nepal Police Club 317/8",
-  "[Live] Lumbini Province 83/10 & 28/2 * v Nepal APF Club 187/10",
+  "[Live] Madhesh Province 140/7 * v Nepal Police Club 317/8",
+  "[Live] Lumbini Province 83/10 & 32/3 * v Nepal APF Club 187/10",
   "[Result] Central Districts v Canterbury"
  ]
 }

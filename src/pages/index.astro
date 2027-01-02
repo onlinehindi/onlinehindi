@@ -122,20 +122,54 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
   {liveCluster && (
     <section id="liveUpdatesBox" aria-label="लाइव अपडेट्स" style="margin:16px 0;background:var(--card);border:1px solid var(--br);border-left:4px solid #dc2626;border-radius:14px;padding:14px 16px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <div style="display:flex;align-items:center;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <span style="display:inline-flex;align-items:center;gap:5px;background:#dc2626;color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px"><span class="dot" style="background:#fff"></span> LIVE अपडेट्स</span>
           <h2 style="margin:0;font-size:16.5px;font-weight:800">{liveCluster.label}</h2>
         </div>
-        <a class="more-lnk" href={newsPath(liveCluster.main)}>मुख्य रिपोर्ट पढ़ें →</a>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <a class="more-lnk" href="/rates/" style="font-size:12.5px">🛢️ क्रूड ऑयल & सोना भाव →</a>
+          <a class="more-lnk" href={newsPath(liveCluster.main)}>मुख्य रिपोर्ट पढ़ें →</a>
+        </div>
       </div>
       <div style="display:grid;gap:8px;border-left:2px solid var(--br);padding-left:12px">
-        {liveCluster.updates.map(u => (
-          <div style="font-size:13.8px;line-height:1.5">
-            <time datetime={u.date} data-rel="1" style="font-size:11.5px;font-weight:700;color:#dc2626;margin-right:6px">{fmtIST(u.date)}</time>
-            <a href={newsPath(u)} style="font-weight:700;color:var(--fg)">{u.title}</a>
+        {liveCluster.updates.slice(0, 4).map(u => {
+          const txt = `${u.title || ''} ${(u.tags || []).join(' ')}`;
+          const badge = /(भारत|भारतीय|दिल्ली|मोदी|जयशंकर|एडवाइजरी|नागरिक|विमान|उड़ान)/i.test(txt)
+            ? '🇮🇳 भारत असर'
+            : (/(तेल|क्रूड|पेट्रोल|डीज़ल|सोना|चांदी|बाज़ार|शेयर|रुपया|महंगाई)/i.test(txt) ? '🛢️ तेल/बाज़ार' : '');
+          return (
+            <div style="font-size:13.8px;line-height:1.5">
+              <time datetime={u.date} data-rel="1" style="font-size:11.5px;font-weight:700;color:#dc2626;margin-right:6px">{fmtIST(u.date)}</time>
+              {badge && <span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft);border:1px solid var(--br);margin-right:6px">{badge}</span>}
+              <a href={newsPath(u)} style="font-weight:700;color:var(--fg)">{u.title}</a>
+            </div>
+          );
+        })}
+        {liveCluster.updates.length > 4 && (
+          <div id="liveMoreWrap" hidden>
+            <div style="display:grid;gap:8px">
+            {liveCluster.updates.slice(4).map(u => {
+              const txt = `${u.title || ''} ${(u.tags || []).join(' ')}`;
+              const badge = /(भारत|भारतीय|दिल्ली|मोदी|जयशंकर|एडवाइजरी|नागरिक|विमान|उड़ान)/i.test(txt)
+                ? '🇮🇳 भारत असर'
+                : (/(तेल|क्रूड|पेट्रोल|डीज़ल|सोना|चांदी|बाज़ार|शेयर|रुपया|महंगाई)/i.test(txt) ? '🛢️ तेल/बाज़ार' : '');
+              return (
+                <div style="font-size:13.8px;line-height:1.5">
+                  <time datetime={u.date} data-rel="1" style="font-size:11.5px;font-weight:700;color:#dc2626;margin-right:6px">{fmtIST(u.date)}</time>
+                  {badge && <span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft);border:1px solid var(--br);margin-right:6px">{badge}</span>}
+                  <a href={newsPath(u)} style="font-weight:700;color:var(--fg)">{u.title}</a>
+                </div>
+              );
+            })}
+            </div>
           </div>
-        ))}
+        )}
       </div>
+      {liveCluster.updates.length > 4 && (
+        <button type="button" id="liveMoreBtn" class="lt" style="margin-top:10px;font-size:12.5px;padding:5px 12px" onclick="var w=document.getElementById('liveMoreWrap');if(w){w.hidden=!w.hidden;this.textContent=w.hidden?'सभी '+this.dataset.cnt+' अपडेट देखें ↓':'कम दिखाएं ↑'}" data-cnt={liveCluster.updates.length}>
+          सभी {liveCluster.updates.length} अपडेट देखें ↓
+        </button>
+      )}
     </section>
   )}
 

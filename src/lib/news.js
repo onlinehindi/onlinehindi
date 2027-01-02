@@ -102,14 +102,16 @@ const MEGA_TOPICS = [
  * Also caps any other repeated topic on the homepage to max 2 cards.
  */
 export function clusterLiveTopic(list = []) {
-  const recent = (Array.isArray(list) ? list : []).slice(0, 40);
+  const full = Array.isArray(list) ? list : [];
+  const recent = full.slice(0, 40);
   let live = null;
   let allTopicSlugs = new Set();
   for (const t of MEGA_TOPICS) {
-    const hits = recent.filter(n => t.re.test(`${n.title || ''} ${(n.tags || []).join(' ')}`));
-    if (hits.length >= 3) {
-      const main = hits.find(hasRealPhoto) || hits[0];
-      const others = hits.filter(n => n.slug !== main.slug);
+    const recentHits = recent.filter(n => t.re.test(`${n.title || ''} ${(n.tags || []).join(' ')}`));
+    if (recentHits.length >= 3) {
+      const allHits = full.filter(n => t.re.test(`${n.title || ''} ${(n.tags || []).join(' ')}`));
+      const main = recentHits.find(hasRealPhoto) || recentHits[0];
+      const others = allHits.filter(n => n.slug !== main.slug);
       if (others.length >= 2) {
         live = { label: t.label, main, updates: others.slice(0, 8) };
         allTopicSlugs = new Set(others.map(u => u.slug));
@@ -118,7 +120,7 @@ export function clusterLiveTopic(list = []) {
     }
   }
   const feed = [];
-  for (const cand of Array.isArray(list) ? list : []) {
+  for (const cand of full) {
     if (allTopicSlugs.has(cand.slug)) continue;
     const simCount = feed.slice(0, 24).filter(ex => titleSimilarity(ex.title, cand.title) >= 0.35).length;
     if (simCount >= 2 && feed.length < 24) continue;
