@@ -1,5 +1,5 @@
 {
- "updated": "2/1/2027, 8:52:32 pm",
+ "updated": "2/1/2027, 11:55:30 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,73,087",
+   "v": "₹44,50,184",
    "cat": "market"
   },
   {
@@ -68,7 +68,7 @@
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 15,
+   "temp": 13,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 181,
@@ -76,39 +76,39 @@
   },
   {
    "city": "मुंबई",
-   "temp": 28,
+   "temp": 27,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 236,
+   "aqi": 213,
    "aqiText": "बेहद खराब"
   },
   {
    "city": "लखनऊ",
-   "temp": 15,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 179,
+   "aqi": 182,
    "aqiText": "खराब"
   },
   {
    "city": "पटना",
-   "temp": 16,
+   "temp": 14,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 193,
+   "aqi": 198,
    "aqiText": "खराब"
   },
   {
    "city": "जयपुर",
-   "temp": 17,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
-   "aqi": 109,
+   "aqi": 105,
    "aqiText": "मध्यम"
   },
   {
    "city": "भोपाल",
-   "temp": 18,
+   "temp": 16,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 68,
@@ -117,8 +117,8 @@
  ],
  "cricket": [
   "[Live] Mumbai 330/4 * v Uttar Pradesh 327/8",
-  "[Live] Falcon Risers Hyderabad 137/5 v Majhi Mumbai 95/2 *",
-  "[Live] Madhesh Province 170/10 v Nepal Police Club 317/8 & 75/3 *",
+  "[Live] Falcon Risers Hyderabad 137/5 v Majhi Mumbai 133/6 *",
+  "[Live] Madhesh Province 170/10 v Nepal Police Club 75/3 & 317/8 *",
   "[Live] Lumbini Province 83/10 & 104/7 * v Nepal APF Club 187/10",
   "[Live] Vidarbha 263/4 * v Chhattisgarh 260/9"
  ]
