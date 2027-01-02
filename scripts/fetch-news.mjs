@@ -289,7 +289,7 @@ const rewrite = (a, c, contextText) => callAiJson(`तुम एक अनुभ
 कड़े नियम:
 - शुद्ध, स्वाभाविक भारतीय पत्रकारिता वाली हिंदी (दैनिक भास्कर / आज तक शैली) में लिखो — चाहे स्रोत हिंदी में हो या अंग्रेज़ी में (केवल देवनागरी लिपि, तमिल/गुरुमुखी/थाई अक्षर कभी मत मिलाओ)।
 - मशीनी अनुवाद से सख्ती से बचो ("सुविधाजनक तरीके से", "दिलचस्प रूप से", या अजीब passive वाक्य बिल्कुल मत लिखो)।
-- title: 8 से 13 शब्दों का तेज़, स्वाभाविक और क्लिक-योग्य शीर्षक (बिना झूठे clickbait के)। शीर्षक में संख्याएँ हमेशा अंकों में लिखो (जैसे "55 साल", "70 हजार", "10,000mAh"), शब्दों में ("पचपन साल") कभी नहीं। किसी वेबसाइट/चैनल/अखबार का नाम न हो।
+- title: 70 अक्षरों से छोटा (लगभग 8 से 12 शब्द), सीधा, तथ्यपरक और स्पष्ट शीर्षक (Google Discover के लिए—बिना झूठे clickbait या अधूरे सस्पेंस के)। शीर्षक में संख्याएँ हमेशा अंकों में लिखो (जैसे "55 साल", "70 हजार", "10,000mAh"), शब्दों में ("पचपन साल") कभी नहीं। किसी वेबसाइट/चैनल/अखबार का नाम न हो।
 - summary: 2 पूर्ण वाक्य (30-45 शब्द), हमेशा पूर्ण विराम (।) पर समाप्त हो, बीच में "..." न हो।
 - highlights: 3 सटीक मुख्य बिंदु (प्रत्येक में ठोस तथ्य)।
 - body: 150-200 शब्दों का सरल हिंदी समाचार लेख, अनुच्छेद ("\\n\\n" से अलग)। शुरुआत में 2 साफ़ वाक्यों की लीड लिखो जिसमें कौन, क्या, कहाँ और कब स्पष्ट हो। कम से कम 3 ठोस तथ्य शामिल करो और अंत में "खास बातें" शीर्षक के साथ 3 संक्षिप्त बुलेट बिंदु (- ...) जोड़ो।
@@ -413,23 +413,28 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '', hin
 
   if (q) {
     // 1. Copyright-free stock & public-domain sources ONLY (Pexels / Unsplash / Wikipedia / Wikimedia Commons)
+    const stockQueries = [...new Set([q, wikiBackupQ].filter(Boolean))];
     if (PEXELS) {
-      try {
-        const j = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
-          headers: { Authorization: PEXELS }, signal: AbortSignal.timeout(8000)
-        })).json();
-        remoteUrl = j?.photos?.[0]?.src?.large || '';
-        if (remoteUrl) { imageSource = 'Pexels'; imageLicense = 'Pexels Free License'; }
-      } catch {}
+      for (const sq of stockQueries) {
+        try {
+          const j = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(sq)}&orientation=landscape&per_page=1`, {
+            headers: { Authorization: PEXELS }, signal: AbortSignal.timeout(8000)
+          })).json();
+          remoteUrl = j?.photos?.[0]?.src?.large || '';
+          if (remoteUrl) { imageSource = 'Pexels'; imageLicense = 'Pexels Free License'; break; }
+        } catch {}
+      }
     }
     if (!remoteUrl && UNSPLASH) {
-      try {
-        const j = await (await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=1`, {
-          headers: { Authorization: `Client-ID ${UNSPLASH}` }, signal: AbortSignal.timeout(8000)
-        })).json();
-        remoteUrl = j?.results?.[0]?.urls?.regular || '';
-        if (remoteUrl) { imageSource = 'Unsplash'; imageLicense = 'Unsplash License'; }
-      } catch {}
+      for (const sq of stockQueries) {
+        try {
+          const j = await (await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(sq)}&orientation=landscape&per_page=1`, {
+            headers: { Authorization: `Client-ID ${UNSPLASH}` }, signal: AbortSignal.timeout(8000)
+          })).json();
+          remoteUrl = j?.results?.[0]?.urls?.regular || '';
+          if (remoteUrl) { imageSource = 'Unsplash'; imageLicense = 'Unsplash License'; break; }
+        } catch {}
+      }
     }
     const ARCHIVE_NOISE = /(?:19[0-8]\d|18\d\d|johnson|kennedy|nixon|reagan|swearing[_ -]?in|oath[_ -]?of[_ -]?office|assassination|signature|coat[_ -]?of[_ -]?arms|emblem|flag[_ -]?of|map[_ -]?of)/i;
     const qWords = q.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
@@ -478,23 +483,27 @@ async function resolveImage(imgQuery, slug, isRealEvent = true, catKey = '', hin
       }
     }
     if (!remoteUrl) {
-      try {
-        const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900&format=json`;
-        const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
-        let fallbackWm = '';
-        for (const p of Object.values(j?.query?.pages || {})) {
-          const ii = p?.imageinfo?.[0];
-          const uStr = ii?.url || '';
-          if (ARCHIVE_NOISE.test(uStr) || ARCHIVE_NOISE.test(String(p?.title || ''))) continue;
-          if (ii && /^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(uStr)) {
-            const ratio = (ii.width || 0) / (ii.height || 1);
-            if (ratio >= 1.15) { remoteUrl = ii.thumburl || uStr; break; }
-            if (!fallbackWm && ratio >= 0.75) fallbackWm = ii.thumburl || uStr;
+      for (const wq of stockQueries) {
+        try {
+          const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(wq)}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=900&format=json`;
+          const j = await (await fetch(u, { headers: { 'User-Agent': 'OnlineHindiBot/2.0 (contact@onlinehindi.in)' }, signal: AbortSignal.timeout(8000) })).json();
+          let fallbackWm = '', fallbackLic = '';
+          for (const p of Object.values(j?.query?.pages || {})) {
+            const ii = p?.imageinfo?.[0];
+            const uStr = ii?.url || '';
+            const lic = String(ii?.extmetadata?.LicenseShortName?.value || '').trim();
+            if (/non-free|fair use|all rights reserved|copyrighted/i.test(lic)) continue;
+            if (ARCHIVE_NOISE.test(uStr) || ARCHIVE_NOISE.test(String(p?.title || ''))) continue;
+            if (ii && /^image\/(jpeg|png|webp)$/i.test(ii.mime || '') && (ii.width || 0) >= 400 && !BAD_IMG.test(uStr)) {
+              const ratio = (ii.width || 0) / (ii.height || 1);
+              if (ratio >= 1.15) { remoteUrl = ii.thumburl || uStr; imageLicense = lic || 'CC / Public Domain'; break; }
+              if (!fallbackWm && ratio >= 0.75) { fallbackWm = ii.thumburl || uStr; fallbackLic = lic || 'CC / Public Domain'; }
+            }
           }
-        }
-        if (!remoteUrl && fallbackWm) remoteUrl = fallbackWm;
-        if (remoteUrl) { imageSource = 'Wikimedia Commons'; imageLicense = 'CC / Public Domain'; }
-      } catch {}
+          if (!remoteUrl && fallbackWm) { remoteUrl = fallbackWm; imageLicense = fallbackLic; }
+          if (remoteUrl) { imageSource = 'Wikimedia Commons'; if (!imageLicense) imageLicense = 'CC / Public Domain'; break; }
+        } catch {}
+      }
     }
     // 2. Pollinations AI fallback (category-wise clean editorial/3D/symbolic style, never depicts real faces/people)
     if (!remoteUrl) {

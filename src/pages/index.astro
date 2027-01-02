@@ -30,7 +30,8 @@ const topSide = rest.slice(0, 5);
 const feedItems = rest.slice(5, 11);
 const shownHeroSlugs = new Set([lead?.slug, ...topSide.map(n => n.slug)].filter(Boolean));
 const shownTopSlugs = new Set([...shownHeroSlugs, ...feedItems.map(n => n.slug)]);
-const duniyaItems = rest.filter(n => n.cat === 'Duniya' && !shownTopSlugs.has(n.slug)).slice(0, 10);
+const sarkariItems = rest.filter(n => n.cat === 'Sarkari' && !shownTopSlugs.has(n.slug)).slice(0, 4);
+const duniyaItems = rest.filter(n => n.cat === 'Duniya' && !shownTopSlugs.has(n.slug)).slice(0, 6);
 const photoItems = homeItems.filter(hasRealPhoto);
 const storyByCat = [...new Map(photoItems.map(n => [n.cat, n])).values()];
 const storyItems = (storyByCat.length >= 5 ? storyByCat : photoItems).slice(0, 7);
@@ -198,9 +199,16 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
     </section>
   )}
 
+  {sarkariItems.length > 0 && (
+    <section aria-label="सरकारी योजना और जॉब्स">
+      <div class="sh"><h2>💼 ताज़ा सरकारी जॉब्स & योजना</h2><a class="more-lnk" href="/category/sarkari-yojana-jobs/">सभी देखें →</a></div>
+      <Cards items={sarkariItems} showAds={false} />
+    </section>
+  )}
+
   {duniyaItems.length > 0 && (
     <section aria-label="दुनिया की बड़ी खबरें">
-      <div class="sh"><h2>🌍 दुनिया की टॉप 10 खबरें</h2><a class="more-lnk" href="/category/duniya/">सभी देखें →</a></div>
+      <div class="sh"><h2>🌍 दुनिया की प्रमुख खबरें</h2><a class="more-lnk" href="/category/duniya/">सभी देखें →</a></div>
       <Cards items={duniyaItems} showAds={false} />
     </section>
   )}
