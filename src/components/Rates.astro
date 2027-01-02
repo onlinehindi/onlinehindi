@@ -6,6 +6,32 @@ const cricket = (Array.isArray(r.cricket) ? r.cricket : []).filter(m =>
   (/\b(v|vs)\b/i.test(String(m)) || /\d+\/\d+|\*/.test(String(m)) || /\[(?:Live|Result)\]/i.test(String(m)))
 );
 const hasRates = Array.isArray(r.items) && r.items.length > 0;
+const dashRates = (() => {
+  if (!hasRates) return [];
+  const seen = new Set(), out = [];
+  const push = (it) => {
+    const k = String(it?.n || '').trim();
+    if (!k || seen.has(k)) return;
+    seen.add(k);
+    out.push(it);
+  };
+  const uniqByN = (arr) => {
+    const s = new Set();
+    return arr.filter(i => {
+      const k = String(i?.n || '').trim();
+      if (!k || s.has(k)) return false;
+      s.add(k);
+      return true;
+    });
+  };
+  const core = uniqByN(r.items.filter(i => !/क्रूड|crude|सेंसेक्स|निफ्टी|sensex|nifty/i.test(String(i?.n || ''))));
+  const crude = uniqByN(r.items.filter(i => /क्रूड|crude/i.test(String(i?.n || '')))).slice(0, 2);
+  const idx = uniqByN(r.items.filter(i => /सेंसेक्स|निफ्टी|sensex|nifty/i.test(String(i?.n || '')))).slice(0, 2);
+  core.slice(0, (crude.length || idx.length) ? 4 : 6).forEach(push);
+  crude.forEach(push);
+  idx.forEach(push);
+  return out;
+})();
 const upd = r.updated ? `${r.updated}${String(r.updated).includes('IST') ? '' : ' IST'}` : 'जल्द अपडेट';
 ---
 <aside class="sidecol">
@@ -25,7 +51,7 @@ const upd = r.updated ? `${r.updated}${String(r.updated).includes('IST') ? '' : 
       {hasRates && (
         <div data-sp="mkt">
           <div class="rl" id="sbRatesList">
-            {r.items.slice(0, 6).map(i => <div class="ri" data-rn={i.n}><span>{i.n}</span><b>{i.v}</b></div>)}
+            {dashRates.map(i => <div class="ri" data-rn={i.n}><span>{i.n}</span><b>{i.v}</b></div>)}
           </div>
           <small id="sbRatesUpd">अपडेट: {upd} · <a href="/rates/" style="color:var(--ac);font-weight:700">सोना कैलकुलेटर →</a></small>
         </div>

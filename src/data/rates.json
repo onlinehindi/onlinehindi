@@ -1,5 +1,5 @@
 {
- "updated": "2/1/2027, 7:40:32 pm",
+ "updated": "2/1/2027, 8:07:37 pm",
  "items": [
   {
    "n": "🥇 सोना 24K (10 ग्राम)",
@@ -41,7 +41,7 @@
   },
   {
    "n": "₿ बिटकॉइन",
-   "v": "₹43,86,004",
+   "v": "₹43,79,179",
    "cat": "market"
   },
   {
@@ -55,15 +55,20 @@
    "cat": "market"
   },
   {
-   "n": "🛢️ क्रूड ऑयल",
-   "v": "$80.64",
+   "n": "🛢️ ब्रेंट क्रूड ऑयल",
+   "v": "$90.26 (~₹8,455)",
+   "cat": "market"
+  },
+  {
+   "n": "🛢️ WTI क्रूड ऑयल",
+   "v": "$80.64 (~₹7,554)",
    "cat": "market"
   }
  ],
  "weather": [
   {
    "city": "दिल्ली",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 181,
@@ -79,7 +84,7 @@
   },
   {
    "city": "लखनऊ",
-   "temp": 16,
+   "temp": 15,
    "icon": "⛅",
    "label": "हल्के बादल",
    "aqi": 178,
@@ -103,17 +108,17 @@
   },
   {
    "city": "भोपाल",
-   "temp": 19,
-   "icon": "☀️",
-   "label": "साफ़",
+   "temp": 18,
+   "icon": "⛅",
+   "label": "हल्के बादल",
    "aqi": 68,
    "aqiText": "संतोषजनक"
   }
  ],
  "cricket": [
   "[Live] Mumbai 330/4 * v Uttar Pradesh 327/8",
-  "[Live] Falcon Risers Hyderabad 91/2 * v Majhi Mumbai",
-  "[Live] Madhesh Province 170/10 v Nepal Police Club 75/3 & 317/8 *",
+  "[Live] Falcon Risers Hyderabad 137/5 * v Majhi Mumbai",
+  "[Live] Madhesh Province 170/10 v Nepal Police Club 317/8 & 75/3 *",
   "[Live] Lumbini Province 83/10 & 104/7 * v Nepal APF Club 187/10",
   "[Live] Vidarbha 263/4 * v Chhattisgarh 260/9"
  ]

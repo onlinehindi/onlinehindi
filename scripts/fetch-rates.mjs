@@ -35,10 +35,15 @@ if (u) {
 }
 if (u && btc?.price) items.push({ n: '₿ बिटकॉइन', v: inr(btc.price * u), cat: 'market' });
 
-for (const [s, n, p] of [['^BSESN', '📈 सेंसेक्स', ''], ['^NSEI', '📈 निफ्टी 50', ''], ['CL=F', '🛢️ क्रूड ऑयल', '$']]) {
+for (const [s, n, p] of [['^BSESN', '📈 सेंसेक्स', ''], ['^NSEI', '📈 निफ्टी 50', ''], ['BZ=F', '🛢️ ब्रेंट क्रूड ऑयल', '$'], ['CL=F', '🛢️ WTI क्रूड ऑयल', '$']]) {
   const d = await j(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1d&range=1d`);
   const p0 = d?.chart?.result?.[0]?.meta?.regularMarketPrice;
-  if (p0) items.push({ n, v: p + p0.toLocaleString('en-IN', { maximumFractionDigits: 2 }), cat: 'market' });
+  if (p0) {
+    const val = p === '$'
+      ? `$${p0.toLocaleString('en-IN', { maximumFractionDigits: 2 })}${u ? ` (~${inr(p0 * u)})` : '/bbl'}`
+      : p + p0.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    items.push({ n, v: val, cat: 'market' });
+  }
 }
 
 // Live Weather + AQI for 6 major Indian cities via Open-Meteo (100% free, no key)
