@@ -88,3 +88,41 @@ export const tickerItems = (n = 6) => {
   }
   return uniq;
 };
+
+const MEGA_TOPICS = [
+  { label: 'ईरान-इज़राइल-अमेरिका संकट', re: /(ईरान|तेहरान|इज़राइल|इजराइल|नेतन्याहू|हिज़्बुल्लाह|हमास|होर्मुज|खामेनेई|मोजतबा|b-1b|मदर ऑफ ऑल|ऑपरेशन.*ट्रू)/i },
+  { label: 'रूस-यूक्रेन युद्ध अपडेट', re: /(रूस|यूक्रेन|पुतिन|जेलेंस्की|कीव|मॉस्को)/i },
+  { label: 'केंद्रीय बजट व टैक्स अपडेट', re: /(बजट|निर्मला सीतारमण|इनकम टैक्स|आयकर स्लैब|वित्त मंत्री)/i },
+  { label: 'चुनाव लाइव अपडेट्स', re: /(विधानसभा चुनाव|लोकसभा चुनाव|मतदान|चुनाव आयोग|एग्ज़िट पोल|मतगणना)/i }
+];
+
+/**
+ * Group a dominant breaking mega-topic (>=3 recent stories) so only 1 main story
+ * stays in the primary feed and all related updates appear in a separate Live Updates box.
+ * Also caps any other repeated topic on the homepage to max 2 cards.
+ */
+export function clusterLiveTopic(list = []) {
+  const recent = (Array.isArray(list) ? list : []).slice(0, 40);
+  let live = null;
+  let allTopicSlugs = new Set();
+  for (const t of MEGA_TOPICS) {
+    const hits = recent.filter(n => t.re.test(`${n.title || ''} ${(n.tags || []).join(' ')}`));
+    if (hits.length >= 3) {
+      const main = hits.find(hasRealPhoto) || hits[0];
+      const others = hits.filter(n => n.slug !== main.slug);
+      if (others.length >= 2) {
+        live = { label: t.label, main, updates: others.slice(0, 8) };
+        allTopicSlugs = new Set(others.map(u => u.slug));
+        break;
+      }
+    }
+  }
+  const feed = [];
+  for (const cand of Array.isArray(list) ? list : []) {
+    if (allTopicSlugs.has(cand.slug)) continue;
+    const simCount = feed.slice(0, 24).filter(ex => titleSimilarity(ex.title, cand.title) >= 0.35).length;
+    if (simCount >= 2 && feed.length < 24) continue;
+    feed.push(cand);
+  }
+  return { live, feed };
+}

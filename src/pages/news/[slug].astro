@@ -30,7 +30,22 @@ const fbImg = catCover(n.cat);
 const artImg = coverImg(n, 960, 540);
 const artSrcSet = imgSrcSet(n);
 const ogImg = new URL(n.img ? coverImg(n, 1200, 675) : '/og-image.png', site).href;
-const paras = (n.body || n.summary || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+const rawParas = (n.body || n.summary || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+const paras = (() => {
+  if (!(n.highlights?.length > 0)) return rawParas;
+  const out = [];
+  let skipDup = false;
+  for (const p of rawParas) {
+    const clean = p.replace(/^#+\s*/, '').replace(/\*\*/g, '').trim();
+    if (/^(?:खास बातें|मुख्य बातें|हाइलाइट्स)\s*[:：]?$/i.test(clean)) { skipDup = true; continue; }
+    if (skipDup) {
+      if (/^(?:[-•*]|\d+[.)])\s+/.test(p)) continue;
+      skipDup = false;
+    }
+    out.push(p);
+  }
+  return out;
+})();
 const isShort = !n.body || n.wc < 60;
 
 // Smart related stories: same category or overlapping tags first

@@ -4,7 +4,7 @@ import Cards from '../components/Cards.astro';
 import Rates from '../components/Rates.astro';
 import Share from '../components/Share.astro';
 import Newsletter from '../components/Newsletter.astro';
-import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES, dedupeArticles, hasRealPhoto } from '../lib/news.js';
+import { items, newsPath, catPath, coverImg, imgSrcSet, HERO_IMG_SIZES, dedupeArticles, hasRealPhoto, clusterLiveTopic } from '../lib/news.js';
 import { CATS, fmtIST } from '../cats.js';
 import { HAS_WA_CHANNEL, WA_CHANNEL_URL } from '../config/site.js';
 import { authorForArticle, authorHref } from '../data/authors.js';
@@ -19,24 +19,25 @@ const jsonld = [{
 }];
 
 const allItems = dedupeArticles(items);
+const { live: liveCluster, feed: homeItems } = clusterLiveTopic(allItems);
 const HERO_CATS = new Set(['Desh', 'Delhi', 'Duniya', 'Sarkari']);
-const lead = allItems.find(n => HERO_CATS.has(n.cat) && hasRealPhoto(n))
-  || allItems.find(hasRealPhoto)
-  || allItems[0];
+const lead = homeItems.find(n => HERO_CATS.has(n.cat) && hasRealPhoto(n))
+  || homeItems.find(hasRealPhoto)
+  || homeItems[0];
 const leadAuthor = lead ? authorForArticle(lead) : null;
-const rest = allItems.filter(n => n.slug !== lead?.slug);
+const rest = homeItems.filter(n => n.slug !== lead?.slug);
 const topSide = rest.slice(0, 5);
 const feedItems = rest.slice(5, 11);
 const shownHeroSlugs = new Set([lead?.slug, ...topSide.map(n => n.slug)].filter(Boolean));
 const shownTopSlugs = new Set([...shownHeroSlugs, ...feedItems.map(n => n.slug)]);
 const duniyaItems = rest.filter(n => n.cat === 'Duniya' && !shownTopSlugs.has(n.slug)).slice(0, 10);
-const photoItems = allItems.filter(hasRealPhoto);
+const photoItems = homeItems.filter(hasRealPhoto);
 const storyByCat = [...new Map(photoItems.map(n => [n.cat, n])).values()];
 const storyItems = (storyByCat.length >= 5 ? storyByCat : photoItems).slice(0, 7);
-const digestItems = allItems.slice(0, 10);
-const tabCats = CATS.filter(c => c.k !== 'Latest' && allItems.some(n => n.cat === c.k && !shownHeroSlugs.has(n.slug)));
+const digestItems = homeItems.slice(0, 10);
+const tabCats = CATS.filter(c => c.k !== 'Latest' && homeItems.some(n => n.cat === c.k && !shownHeroSlugs.has(n.slug)));
 const firstTab = tabCats[0];
-const firstTabList = firstTab ? allItems.filter(n => n.cat === firstTab.k && !shownHeroSlugs.has(n.slug)).slice(0, 3) : [];
+const firstTabList = firstTab ? homeItems.filter(n => n.cat === firstTab.k && !shownHeroSlugs.has(n.slug)).slice(0, 3) : [];
 const skipHeroUrls = [...shownHeroSlugs].map(s => `/news/${s}/`);
 
 const rashiList = Array.isArray(rf?.items) ? rf.items : [];
@@ -115,6 +116,26 @@ const homeQ = (Array.isArray(rf?.quiz) && rf.quiz[0]?.q && Array.isArray(rf.quiz
           </div>
         </div>
       )}
+    </section>
+  )}
+
+  {liveCluster && (
+    <section id="liveUpdatesBox" aria-label="लाइव अपडेट्स" style="margin:16px 0;background:var(--card);border:1px solid var(--br);border-left:4px solid #dc2626;border-radius:14px;padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-flex;align-items:center;gap:5px;background:#dc2626;color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px"><span class="dot" style="background:#fff"></span> LIVE अपडेट्स</span>
+          <h2 style="margin:0;font-size:16.5px;font-weight:800">{liveCluster.label}</h2>
+        </div>
+        <a class="more-lnk" href={newsPath(liveCluster.main)}>मुख्य रिपोर्ट पढ़ें →</a>
+      </div>
+      <div style="display:grid;gap:8px;border-left:2px solid var(--br);padding-left:12px">
+        {liveCluster.updates.map(u => (
+          <div style="font-size:13.8px;line-height:1.5">
+            <time datetime={u.date} data-rel="1" style="font-size:11.5px;font-weight:700;color:#dc2626;margin-right:6px">{fmtIST(u.date)}</time>
+            <a href={newsPath(u)} style="font-weight:700;color:var(--fg)">{u.title}</a>
+          </div>
+        ))}
+      </div>
     </section>
   )}
 

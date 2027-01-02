@@ -16,13 +16,15 @@ const [fx, au, ag, btc] = await Promise.all([
 const r = fx?.rates, u = r?.INR, items = [];
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 
+// India landed bullion factor: ~6% customs/import duty + 3% GST = 1.0918
+const INDIA_BULLION_TAX = 1.06 * 1.03;
 if (u && au?.price) {
-  const g24 = au.price * u / 31.1035 * 10;
+  const g24 = (au.price * u / 31.1035 * 10) * INDIA_BULLION_TAX;
   items.push({ n: '🥇 सोना 24K (10 ग्राम)', v: inr(g24), raw: Math.round(g24), cat: 'bullion' });
   items.push({ n: '🏅 सोना 22K (10 ग्राम)', v: inr(g24 * 0.916), raw: Math.round(g24 * 0.916), cat: 'bullion' });
 }
 if (u && ag?.price) {
-  const s1k = ag.price * u / 31.1035 * 1000;
+  const s1k = (ag.price * u / 31.1035 * 1000) * INDIA_BULLION_TAX;
   items.push({ n: '🥈 चांदी (1 किलो)', v: inr(s1k), raw: Math.round(s1k), cat: 'bullion' });
 }
 if (u) {
